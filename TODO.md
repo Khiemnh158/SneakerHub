@@ -107,4 +107,4 @@ Checklist này là kế hoạch; xem [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) 
 - [x] Rà các mẫu private key/token GitHub/mật khẩu trong chuỗi kết nối: không có kết quả khớp ở source được kiểm tra; đây là kiểm tra mẫu, không phải kiểm toán bảo mật toàn diện.
 - [x] Kiểm tra danh sách file Git: source và asset có trong Git; không có file trên 50 MB trong danh sách tracked đã kiểm tra.
 - [ ] Chưa chạy kiểm thử trình duyệt hoặc nghiệm thu database trong phiên upload này; thông tin đăng nhập/UI hoạt động là xác nhận của chủ dự án.
-- [ ] Hoàn thành upload chỉ được xác nhận khi SHA nhánh `main` trên GitHub trùng HEAD local; tra commit trên GitHub để xác minh.
+- [x] Upload đầy đủ source/assets và tài liệu lên repo Private `Khiemnh158/SneakerHub`, nhánh `main`; đã xác minh SHA remote khớp HEAD local bằng `git ls-remote`.
