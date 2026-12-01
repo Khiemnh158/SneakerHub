@@ -1,32 +1,29 @@
 # Bàn giao phát triển SneakerHub
 
-## Mục tiêu người dùng
+Cập nhật 01/12/2026. Repository Private: https://github.com/Khiemnh158/SneakerHub, nhánh `main`.
 
-Đưa toàn bộ source dự án lên GitHub của Khiemnh158, ghi chi tiết phần đã làm và TODO, sau đó tiếp tục cải thiện thiết kế website bằng Codex. Tên repo dự kiến `SneakerHub`, mặc định Private; repo chưa được tạo hoặc xác nhận tồn tại.
+## Phạm vi và hiện trạng
 
-## Nguồn và vị trí
+Chủ dự án yêu cầu lưu source lên repo GitHub mới và ghi chi tiết phần đã làm/TODO để tiếp tục phát triển. Chủ dự án xác nhận hiện có luồng đăng nhập và UI khách hàng. Source còn có mã giỏ hàng/checkout/đơn/wishlist/review nhưng chưa có kết quả nghiệm thu toàn bộ hành trình. Chưa có Admin và Staff. Lần bàn giao này bổ sung tài liệu, không triển khai các module mới.
 
-- Archive gốc: `webdaythethao_SneakerHub_V7_1_4_Hero_Zoom_FULL.zip`.
-- Workspace trên máy: `C:\Users\Khiem158\Documents\Codex\2026-12-01\new-chat-2\SneakerHub_V7_1_4`.
-- Solution: `webdaythethao.sln`; ứng dụng ASP.NET Core MVC 9.
-- Đọc `README.md` và `TODO.md` trước khi tiếp tục; giữ ảnh và video nguyên vẹn.
+Đọc `README.md`, `TODO.md`, `DEVELOPMENT_PLAN.md` trước khi viết thêm code. Tài liệu kế hoạch phân biệt rõ hiện trạng với chức năng đề xuất, có ma trận quyền, thứ tự triển khai và tiêu chí nghiệm thu.
 
-## Đã xác minh
+## Source và môi trường
 
-Build SDK 9.0.316 thành công, 0 warning/0 error. Restore thành công bằng cache `C:\Users\Khiem158\.nuget\packages` với CLI home cục bộ. Đã mở source trang chủ trong VS Code.
-
-Chạy ứng dụng thất bại ở khởi tạo LocalDB: SQL Network Interfaces error 50, automatic instance không tạo được trong môi trường thực thi. Chưa xác nhận runtime, database seed hoặc hành trình mua hàng. Không tự kết luận SQL Server trên máy hỏng chỉ từ giới hạn môi trường này.
-
-## Trở ngại GitHub
-
-Hai lần thao tác trình duyệt tới github.com bị từ chối; lần mới nhất báo saved permission/managed policy chặn network egress. Không dùng bề mặt khác, CLI, API hoặc tác vụ mới để lách hạn chế này. Chỉ tiếp tục upload sau khi người dùng thay đổi quyền và có xác nhận truy cập được. Chuẩn bị source local vẫn được phép. Không công bố repo/push thành công khi chưa có bằng chứng.
+- Bản gốc: `webdaythethao_SneakerHub_V7_1_4_Hero_Zoom_FULL.zip`.
+- Workspace hiện mở trong VS Code: `C:\Users\Khiem158\Documents\Codex\2026-12-01\new-chat-2\SneakerHub_V7_1_4`.
+- ASP.NET Core MVC/Razor, .NET 9, EF Core 9, SQL Server LocalDB; solution `webdaythethao.sln`.
+- `global.json` ghim SDK 9.0.316. Có launcher `RUN-SneakerHub.cmd`.
+- Build trước đó đạt 0 lỗi/0 cảnh báo; kết quả kiểm tra mới được ghi ở cuối TODO.
+- Lần chạy trước lỗi LocalDB tại `EnsureCreatedAsync`; cần xác minh lại trong phiên Windows của người phát triển. Không coi database bị hỏng hoặc tự xóa database để xử lý.
+- Giữ ảnh/video cần chạy ứng dụng. `.gitignore` loại build output, cache CLI, database, env và chứng chỉ; không commit secrets.
 
 ## Công việc tiếp theo
 
-1. Chẩn đoán startup/LocalDB và chạy đúng source hiện tại trước khi thay đổi UI.
-2. Kiểm tra các vấn đề P0 trong TODO, đặc biệt quyền xem trang checkout success và xử lý đồng thời tồn kho/voucher.
-3. Cải thiện thiết kế trang chủ, listing, detail, giỏ và checkout theo P1; ưu tiên chất lượng mobile, tính nhất quán và trải nghiệm mua hàng.
-4. Build và kiểm thử thực tế; cập nhật TODO với bằng chứng, không chỉ tick vì có mã.
-5. Khi GitHub đã được mở quyền, tạo repo mới Private đúng tài khoản và upload toàn bộ source/assets cùng tài liệu. Bỏ qua bin/obj/cache, database và bí mật theo .gitignore. Không ghi đè repo có sẵn.
+1. Chạy và nghiệm thu luồng khách hàng với DB demo, đặc biệt checkout success và xử lý đồng thời.
+2. Chốt mô hình user/role rồi tạo migration nâng cấp an toàn; hiện cookie chỉ cấp role Customer.
+3. Làm Admin quản lý sản phẩm/biến thể/ảnh/tồn kho; làm Staff xử lý chuỗi trạng thái đơn.
+4. Hoàn thiện thanh toán/vận chuyển, test phân quyền và toàn bộ hành trình theo `DEVELOPMENT_PLAN.md`.
+5. Mỗi thay đổi cập nhật TODO bằng kết quả thực tế; build pass không thay cho kiểm thử runtime.
 
-Không yêu cầu hoặc ghi lại mật khẩu GitHub, token hay bí mật người dùng trong tài liệu/commit. Chưa có yêu cầu deploy công khai hoặc tích hợp thanh toán thật.
+GitHub đã truy cập được và repo mới đã tạo trong phiên hiện tại; ghi chú hạn chế GitHub của phiên cũ không còn mô tả trạng thái hiện nay. Khi tiếp tục dùng git pull/push bình thường và không force-push hoặc ghi đè công việc người khác. Chưa có yêu cầu deploy website hoặc tích hợp thanh toán thật.

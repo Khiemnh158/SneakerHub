@@ -6,11 +6,19 @@ Website bán giày thể thao đa thương hiệu, phát triển bằng ASP.NET 
 
 - Đã giải nén toàn bộ source cùng ảnh/video và mở dự án trong VS Code trên máy người dùng.
 - Restore bằng package cache có sẵn và build thành công với .NET SDK 9.0.316: **0 lỗi, 0 cảnh báo**.
-- Chưa xác nhận chạy website thành công: tiến trình thử chạy dừng ở `EnsureCreatedAsync()` vì không truy cập/khởi tạo được LocalDB trong môi trường thực thi.
-- Chưa kiểm thử các luồng mua hàng bằng trình duyệt. Có mã chức năng không có nghĩa là đã nghiệm thu.
-- Chưa tạo repository hoặc push GitHub: quyền truy cập trình duyệt tới GitHub đang bị chặn.
+- Theo chủ dự án: hiện đã làm được luồng đăng nhập và UI phía khách hàng; đang tiếp tục phát triển website.
+- Source có thêm mã giỏ hàng, checkout, đơn hàng, wishlist và đánh giá; các luồng này chưa được nghiệm thu đầy đủ trong phiên kiểm tra này.
+- **Chưa có khu vực Admin và Staff**, chưa có tài khoản nội bộ, phân quyền quản trị hoặc màn hình vận hành đơn hàng/tồn kho.
+- Lần chạy thử trước gặp lỗi khởi tạo LocalDB tại `EnsureCreatedAsync()`; cần kiểm tra lại trong phiên Windows của người phát triển. Chưa có kết quả kiểm thử trình duyệt mới để kết luận lỗi đã được giải quyết.
+- Repository Private đã tạo: [Khiemnh158/SneakerHub](https://github.com/Khiemnh158/SneakerHub). Trạng thái đồng bộ cần đối chiếu với commit trên nhánh `main`.
 
 Chi tiết chức năng, bằng chứng và công việc tiếp theo nằm trong [TODO.md](TODO.md). Bàn giao tiếp tục phát triển ở [CODEX_HANDOFF.md](CODEX_HANDOFF.md).
+
+## Hướng phát triển
+
+Ưu tiên hoàn thiện nền tảng tài khoản và phân quyền Customer/Admin/Staff, sau đó làm Admin quản lý danh mục/sản phẩm/biến thể/tồn kho/tài khoản; làm Staff xác nhận, xử lý và giao đơn. Tiếp theo hoàn thiện checkout, trạng thái thanh toán, kiểm thử toàn bộ hành trình và chuẩn bị triển khai. Các đề xuất này là kế hoạch, chưa được triển khai.
+
+Xem [kế hoạch Admin, Staff và phân quyền](DEVELOPMENT_PLAN.md) để biết phạm vi từng vai trò, thay đổi dữ liệu dự kiến, thứ tự triển khai và tiêu chí nghiệm thu.
 
 ## Chức năng hiện có trong source
 

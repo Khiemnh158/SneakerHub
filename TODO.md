@@ -2,7 +2,7 @@
 
 Cập nhật: 01/12/2026 (giờ Việt Nam). `[x]` ở phần chức năng chỉ xác nhận có triển khai trong source; chỉ các mục kiểm chứng mới xác nhận đã thực thi.
 
-## Đã thực hiện trong phiên làm việc
+## Đã chuẩn bị source và môi trường (lịch sử bàn giao)
 
 - [x] Tìm đúng archive V7.1.4 trên máy và giải nén sang thư mục riêng, không ghi đè các bản cũ.
 - [x] Đọc csproj, Program.cs, cấu hình khởi chạy và chuỗi kết nối mặc định.
@@ -13,9 +13,33 @@ Cập nhật: 01/12/2026 (giờ Việt Nam). `[x]` ở phần chức năng chỉ
 - [x] Thử chạy profile HTTP; ghi nhận lỗi SQL Network Interfaces 50 / LocalDB không tạo được automatic instance, tại Program.cs dòng khởi tạo database.
 - [x] Tạo `RUN-SneakerHub.cmd` để người dùng chạy trong phiên Windows; chưa xác nhận launcher chạy thành công.
 - [x] Chuẩn bị `.gitignore`, README, TODO và tài liệu bàn giao Codex.
-- [ ] Tạo repo riêng `Khiemnh158/SneakerHub` và upload source: bị chặn bởi quyền truy cập GitHub đã lưu.
+- [x] Tạo repo Private `Khiemnh158/SneakerHub` ngày 01/12/2026 trong tab GitHub của chủ dự án. Upload source được theo dõi bằng nhánh `main` và commit remote.
 - [x] Khởi tạo Git local nhánh `main`, kiểm tra `.gitignore` bỏ qua cache và build output.
-- [ ] Chuyển sang tác vụ Codex: công cụ `list_projects` và `create_thread` đều trả lỗi `Codex app tool request failed`; chưa tạo tác vụ. Có sẵn `CODEX_HANDOFF.md` để tiếp tục khi kết nối hoạt động.
+
+## Tiến độ theo chủ dự án và kiểm tra source
+
+- [x] Luồng đăng nhập và UI khách hàng: chủ dự án xác nhận đã làm được.
+- [x] Có mã chức năng khách hàng như bảng dưới; cần nghiệm thu thực tế trước khi đánh dấu hoàn thành nghiệp vụ.
+- [x] Rà lại `AccountController`, `CheckoutController`, `OrderController`, `ReviewController`, model, DbContext và cấu hình để lập kế hoạch phát triển.
+- [x] Viết `DEVELOPMENT_PLAN.md`: phạm vi Customer/Admin/Staff, ma trận quyền, thay đổi dữ liệu dự kiến, lộ trình và tiêu chí nghiệm thu.
+- [ ] Hoàn thiện toàn bộ hành trình khách hàng và kiểm thử end-to-end với database.
+- [ ] Admin: chưa có implementation.
+- [ ] Staff: chưa có implementation.
+
+## TODO Admin/Staff ưu tiên
+
+Checklist này là kế hoạch; xem [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) để biết chi tiết và điều kiện nghiệm thu từng mốc.
+
+- [ ] P0: mô hình tài khoản nội bộ, role Customer/Admin/Staff, policy server, khóa tài khoản/thu hồi phiên và bootstrap Admin bằng secret.
+- [ ] P0: Area/route/layout riêng cho Admin và Staff; kiểm thử truy cập trực tiếp URL và gọi POST trái quyền.
+- [ ] P0: migration dữ liệu có backup; bảo vệ trang checkout success, cạnh tranh tồn/voucher và gửi đơn lặp.
+- [ ] P1 Admin: thương hiệu, danh mục, sản phẩm, giá, ảnh, SKU/size/màu, trạng thái bán.
+- [ ] P1 Admin: nhập/điều chỉnh tồn có lịch sử; quản lý đơn, khách, nhân viên và quyền.
+- [ ] P1 Admin: voucher, kiểm duyệt review, nội dung campaign, dashboard và audit log.
+- [ ] P1 Staff: hàng đợi đơn, tìm/lọc, xác nhận, đóng gói, giao, hoàn thành và ghi mã vận đơn.
+- [ ] P1 Staff: hủy theo quyền/trạng thái, hoàn tồn đúng một lần, ghi người thao tác/thời gian/lý do.
+- [ ] P2: trạng thái thanh toán riêng, cổng thanh toán sandbox/webhook, phí ship thực tế, hỗ trợ khách.
+- [ ] P2: integration test ba vai trò, CI, cấu hình staging, backup và chuẩn bị triển khai.
 
 ## Chức năng đã có mã
 
@@ -75,3 +99,12 @@ Cập nhật: 01/12/2026 (giờ Việt Nam). `[x]` ở phần chức năng chỉ
 - README/TODO phản ánh đúng kết quả; các mục chưa chạy giữ trạng thái chưa kiểm chứng.
 - Source trên GitHub khớp commit local; chỉ đánh dấu sau khi kiểm tra remote thành công.
 
+
+
+## Kiểm tra trước upload GitHub — 01/12/2026
+
+- [x] Build lại `dotnet build .\webdaythethao.sln --no-restore --nologo` với SDK đã ghim: **0 lỗi, 0 cảnh báo**.
+- [x] Rà các mẫu private key/token GitHub/mật khẩu trong chuỗi kết nối: không có kết quả khớp ở source được kiểm tra; đây là kiểm tra mẫu, không phải kiểm toán bảo mật toàn diện.
+- [x] Kiểm tra danh sách file Git: source và asset có trong Git; không có file trên 50 MB trong danh sách tracked đã kiểm tra.
+- [ ] Chưa chạy kiểm thử trình duyệt hoặc nghiệm thu database trong phiên upload này; thông tin đăng nhập/UI hoạt động là xác nhận của chủ dự án.
+- [ ] Hoàn thành upload chỉ được xác nhận khi SHA nhánh `main` trên GitHub trùng HEAD local; tra commit trên GitHub để xác minh.
