@@ -1,0 +1,11 @@
+@model List<Wishlist>
+@{ ViewData["Title"]="Yêu thích"; }
+<section class="account-shell container-wide">
+    @await Html.PartialAsync("_AccountNav", "wishlist")
+    <div class="account-main-v4">
+        <header class="account-page-head"><span class="eyebrow">SAVED PAIRS</span><h1>SẢN PHẨM<br/><em>YÊU THÍCH.</em></h1><p>Những đôi bạn đã lưu để quay lại bất cứ lúc nào.</p></header>
+        <div class="wishlist-v4-head"><span>@Model.Count sản phẩm</span><a asp-controller="Product" asp-action="Index">TIẾP TỤC KHÁM PHÁ →</a></div>
+        @if(Model.Any()){<div class="product-grid product-grid--premium wishlist-grid-v4">@foreach(var x in Model){@await Html.PartialAsync("_ProductCard",x.Product)}</div>}
+        else{<div class="wishlist-empty-v4"><span>♡</span><h2>CHƯA LƯU ĐÔI NÀO</h2><p>Bấm biểu tượng yêu thích ở trang chi tiết để tạo danh sách của riêng bạn.</p><a class="btn btn-dark" asp-controller="Product" asp-action="Index">KHÁM PHÁ GIÀY →</a></div>}
+    </div>
+</section>

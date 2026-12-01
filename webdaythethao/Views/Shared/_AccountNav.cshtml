@@ -1,0 +1,18 @@
+@model string
+<aside class="account-nav account-nav--v4">
+    <div class="account-nav__head">
+        <span>MEMBER AREA</span>
+        <h2>TÀI KHOẢN</h2>
+        <p>@User.Identity?.Name</p>
+    </div>
+    <nav>
+        <a class="@(Model=="profile"?"active":"")" asp-controller="Account" asp-action="Profile"><span>01</span> Tổng quan & hồ sơ</a>
+        <a class="@(Model=="addresses"?"active":"")" asp-controller="Account" asp-action="Addresses"><span>02</span> Địa chỉ của tôi</a>
+        <a class="@(Model=="orders"?"active":"")" asp-controller="Order" asp-action="MyOrders"><span>03</span> Đơn hàng</a>
+        <a class="@(Model=="wishlist"?"active":"")" asp-controller="Wishlist" asp-action="Index"><span>04</span> Yêu thích</a>
+        <a class="@(Model=="password"?"active":"")" asp-controller="Account" asp-action="ChangePassword"><span>05</span> Đổi mật khẩu</a>
+    </nav>
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <button class="account-logout" type="submit">ĐĂNG XUẤT →</button>
+    </form>
+</aside>

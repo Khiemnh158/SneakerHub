@@ -1,0 +1,85 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Cửa hàng giày";
+    var title = string.IsNullOrWhiteSpace(Model.Gender) ? "TẤT CẢ GIÀY" : Model.Gender == "Nu" ? "GIÀY NỮ" : Model.Gender == "TreEm" ? "GIÀY TRẺ EM" : "GIÀY NAM";
+    var from = Model.TotalItems == 0 ? 0 : (Model.CurrentPage - 1) * Model.PageSize + 1;
+    var to = Math.Min(Model.CurrentPage * Model.PageSize, Model.TotalItems);
+}
+<section class="shop-head shop-head--premium container-wide reveal">
+    <div class="breadcrumbs"><a asp-controller="Home" asp-action="Index">Trang chủ</a><span>/</span><span>Giày</span></div>
+    <div class="shop-title-row">
+        <div><span class="eyebrow eyebrow--dark">SNEAKERHUB / SHOP</span><h1>@title</h1><p>Khám phá giày đa thương hiệu cho chạy bộ, sân đấu, tập luyện và phong cách hằng ngày.</p></div>
+        <div class="shop-count"><strong>@Model.TotalItems</strong><span>SẢN PHẨM</span></div>
+    </div>
+</section>
+
+<section class="shop-toolbar shop-toolbar--premium container-wide">
+    <div class="quick-links">
+        <a class="@(string.IsNullOrWhiteSpace(Model.Category) ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender">TẤT CẢ</a>
+        <a class="@(Model.Category == "running" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="running">CHẠY BỘ</a>
+        <a class="@(Model.Category == "football" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="football">BÓNG ĐÁ</a>
+        <a class="@(Model.Category == "basketball" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="basketball">BÓNG RỔ</a>
+        <a class="@(Model.Category == "lifestyle" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="lifestyle">LIFESTYLE</a>
+    </div>
+    <button class="filter-toggle filter-toggle--premium" type="button" data-filter-toggle><span>LỌC & SẮP XẾP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path></svg></button>
+</section>
+
+<div class="shop-layout shop-layout--premium container-wide">
+    <div class="filter-backdrop" data-filter-close></div>
+    <aside class="filter-panel filter-panel--premium" data-filter-panel>
+        <div class="filter-head"><div><span class="eyebrow eyebrow--dark">REFINE</span><strong>LỌC & SẮP XẾP</strong></div><button type="button" data-filter-close aria-label="Đóng bộ lọc">×</button></div>
+        <form method="get">
+            <input type="hidden" name="gender" value="@Model.Gender" />
+            <label class="filter-field"><span>TÌM KIẾM</span><input name="search" value="@Model.Search" placeholder="Tên giày, thương hiệu..." /></label>
+            <label class="filter-field"><span>THƯƠNG HIỆU</span><select name="brand"><option value="">Tất cả thương hiệu</option>@foreach (var b in Model.Brands) { if (Model.Brand == b.Slug) { <option value="@b.Slug" selected>@b.Name</option> } else { <option value="@b.Slug">@b.Name</option> } }</select></label>
+            <label class="filter-field"><span>LOẠI GIÀY</span><select name="category"><option value="">Tất cả loại giày</option>@foreach (var c in Model.Categories) { if (Model.Category == c.Slug) { <option value="@c.Slug" selected>@c.Name</option> } else { <option value="@c.Slug">@c.Name</option> } }</select></label>
+            <label class="filter-field"><span>SIZE</span><input name="size" value="@Model.Size" placeholder="VD: 42" /></label>
+            <div class="price-row"><label class="filter-field"><span>GIÁ TỪ</span><input type="number" name="minPrice" value="@Model.MinPrice" placeholder="0" /></label><label class="filter-field"><span>ĐẾN</span><input type="number" name="maxPrice" value="@Model.MaxPrice" placeholder="5.000.000" /></label></div>
+            <label class="filter-field"><span>SẮP XẾP</span><select name="sort">
+                @if (string.IsNullOrWhiteSpace(Model.Sort) || Model.Sort == "new") { <option value="new" selected>Mới nhất</option> } else { <option value="new">Mới nhất</option> }
+                @if (Model.Sort == "best") { <option value="best" selected>Bán chạy</option> } else { <option value="best">Bán chạy</option> }
+                @if (Model.Sort == "price-asc") { <option value="price-asc" selected>Giá thấp → cao</option> } else { <option value="price-asc">Giá thấp → cao</option> }
+                @if (Model.Sort == "price-desc") { <option value="price-desc" selected>Giá cao → thấp</option> } else { <option value="price-desc">Giá cao → thấp</option> }
+            </select></label>
+            <button class="btn btn-dark w-full" type="submit">ÁP DỤNG BỘ LỌC →</button>
+            <a class="filter-reset" asp-action="Index" asp-route-gender="@Model.Gender">XÓA BỘ LỌC</a>
+        </form>
+    </aside>
+
+    <section class="shop-products">
+        @if (!string.IsNullOrWhiteSpace(Model.Search) || !string.IsNullOrWhiteSpace(Model.Brand) || !string.IsNullOrWhiteSpace(Model.Category) || !string.IsNullOrWhiteSpace(Model.Size) || Model.MinPrice.HasValue || Model.MaxPrice.HasValue)
+        {
+            <div class="active-filter-note"><span>ĐANG HIỂN THỊ KẾT QUẢ ĐÃ LỌC</span><a asp-action="Index" asp-route-gender="@Model.Gender">XÓA TẤT CẢ ×</a></div>
+        }
+        @if (Model.TotalItems > 0)
+        {
+            <div class="page-result-line"><span>HIỂN THỊ @from–@to / @Model.TotalItems SẢN PHẨM</span><span>TRANG @Model.CurrentPage / @Model.TotalPages</span></div>
+        }
+        <div class="product-grid product-grid--premium">@foreach (var p in Model.Products) { @await Html.PartialAsync("_ProductCard", p) }</div>
+        @if (!Model.Products.Any())
+        {
+            <div class="empty-state"><span>NO RESULTS</span><h2>CHƯA TÌM THẤY ĐÔI PHÙ HỢP</h2><p>Thử bỏ bớt điều kiện lọc hoặc tìm bằng từ khóa khác.</p><a class="btn btn-dark" asp-action="Index" asp-route-gender="@Model.Gender">XEM TẤT CẢ GIÀY →</a></div>
+        }
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="shop-pagination" aria-label="Phân trang sản phẩm">
+                @if (Model.CurrentPage > 1)
+                {
+                    <a class="pagination-arrow" asp-action="Index" asp-route-search="@Model.Search" asp-route-gender="@Model.Gender" asp-route-brand="@Model.Brand" asp-route-category="@Model.Category" asp-route-sport="@Model.Sport" asp-route-size="@Model.Size" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(Model.CurrentPage-1)">← TRƯỚC</a>
+                }
+                else { <span class="pagination-arrow disabled">← TRƯỚC</span> }
+                <div class="pagination-pages">
+                    @for (var i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <a class="@(i == Model.CurrentPage ? "active" : "")" asp-action="Index" asp-route-search="@Model.Search" asp-route-gender="@Model.Gender" asp-route-brand="@Model.Brand" asp-route-category="@Model.Category" asp-route-sport="@Model.Sport" asp-route-size="@Model.Size" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@i">@i</a>
+                    }
+                </div>
+                @if (Model.CurrentPage < Model.TotalPages)
+                {
+                    <a class="pagination-arrow" asp-action="Index" asp-route-search="@Model.Search" asp-route-gender="@Model.Gender" asp-route-brand="@Model.Brand" asp-route-category="@Model.Category" asp-route-sport="@Model.Sport" asp-route-size="@Model.Size" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(Model.CurrentPage+1)">SAU →</a>
+                }
+                else { <span class="pagination-arrow disabled">SAU →</span> }
+            </nav>
+        }
+    </section>
+</div>

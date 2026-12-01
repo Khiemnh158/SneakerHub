@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef0f0"/><stop offset="1" stop-color="#dfe4e4"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter><linearGradient id="upper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9adb0"/><stop offset=".7" stop-color="#222"/></linearGradient></defs>
+<rect width="1200" height="1200" fill="url(#bg)"/>
+<ellipse cx="610" cy="790" rx="395" ry="52" fill="#000" opacity=".16" filter="url(#shadow)"/>
+<g transform="translate(0 0)">
+<path d="M210 675 C275 644 330 595 382 510 C414 457 475 430 538 452 L684 500 C744 519 787 553 837 599 L987 708 C1030 740 1018 799 964 811 L366 825 C291 824 225 792 194 744 C175 715 182 690 210 675Z" fill="url(#upper)"/>
+<path d="M220 724 C324 743 421 747 553 744 L961 723 C1008 721 1043 748 1037 779 C1032 806 1006 823 970 829 L365 848 C277 848 210 818 187 774 C172 745 185 724 220 724Z" fill="#f7f7f5"/>
+<path d="M368 535 C457 500 550 505 638 538" fill="none" stroke="#fff" stroke-width="18" opacity=".82"/>
+<path d="M420 565 L620 650 M462 536 L658 620 M512 520 L700 591" stroke="#fff" stroke-width="13" opacity=".88"/>
+<path d="M708 556 C758 585 802 623 839 662" fill="none" stroke="#111" stroke-width="25" opacity=".65"/>
+<path d="M293 705 C348 667 400 626 431 570" fill="none" stroke="#111" stroke-width="16" opacity=".38"/>
+<circle cx="462" cy="590" r="10" fill="#fff"/><circle cx="505" cy="610" r="10" fill="#fff"/><circle cx="548" cy="630" r="10" fill="#fff"/>
+</g>
+<text x="54" y="104" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" fill="#111">Converse</text>
+<text x="54" y="151" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#555">Run Star Trainer · Silver</text>
+</svg>

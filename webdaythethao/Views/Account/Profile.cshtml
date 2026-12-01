@@ -1,0 +1,26 @@
+@model Customer
+@{ ViewData["Title"]="Tài khoản"; var joined=Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy"); var defaultAddress=Model.Addresses.OrderByDescending(a=>a.IsDefault).FirstOrDefault(); }
+<section class="account-shell container-wide">
+    @await Html.PartialAsync("_AccountNav", "profile")
+    <div class="account-main-v4">
+        <header class="account-hero-v4"><span class="eyebrow">MEMBER SINCE @Model.CreatedAt.Year</span><h1>XIN CHÀO,<br/><em>@Model.FullName.ToUpper()</em></h1><p>Quản lý thông tin và tiếp tục hành trình cùng SneakerHub.</p></header>
+        <div class="account-quick-grid">
+            <a asp-controller="Order" asp-action="MyOrders"><span>ORDER HISTORY</span><strong>ĐƠN HÀNG CỦA TÔI</strong><b>→</b></a>
+            <a asp-controller="Wishlist" asp-action="Index"><span>SAVED PAIRS</span><strong>SẢN PHẨM YÊU THÍCH</strong><b>→</b></a>
+            <a asp-action="Addresses"><span>DELIVERY</span><strong>ĐỊA CHỈ GIAO HÀNG</strong><b>→</b></a>
+        </div>
+        <section class="account-section-v4"><div class="account-section-head"><div><span>PROFILE</span><h2>THÔNG TIN CÁ NHÂN</h2></div><small>Thông tin dùng khi đặt hàng</small></div>
+            <form asp-action="UpdateProfile" method="post" class="profile-form-v4">
+                <label><span>HỌ VÀ TÊN</span><input name="FullName" value="@Model.FullName" required/></label>
+                <label><span>EMAIL</span><input value="@Model.Email" disabled/></label>
+                <label><span>SỐ ĐIỆN THOẠI</span><input name="Phone" value="@Model.Phone" required/></label>
+                <label><span>THAM GIA TỪ</span><input value="@joined" disabled/></label>
+                <div class="profile-actions"><button class="btn btn-dark" type="submit">LƯU THAY ĐỔI</button><a class="btn btn-outline" asp-action="ChangePassword">ĐỔI MẬT KHẨU</a></div>
+            </form>
+        </section>
+        <section class="account-section-v4"><div class="account-section-head"><div><span>DEFAULT DELIVERY</span><h2>ĐỊA CHỈ ƯU TIÊN</h2></div><a asp-action="Addresses">QUẢN LÝ ĐỊA CHỈ →</a></div>
+            @if(defaultAddress is not null){<article class="default-address-card"><div><span>@(defaultAddress.IsDefault?"MẶC ĐỊNH":"ĐÃ LƯU")</span><h3>@defaultAddress.ReceiverName</h3><p>@defaultAddress.Phone</p></div><p>@defaultAddress.Street, @defaultAddress.Ward, @defaultAddress.District, @defaultAddress.Province</p></article>}
+            else{<div class="account-empty-inline"><strong>CHƯA CÓ ĐỊA CHỈ ĐÃ LƯU</strong><p>Lưu địa chỉ để checkout nhanh hơn.</p><a asp-action="Addresses">THÊM ĐỊA CHỈ →</a></div>}
+        </section>
+    </div>
+</section>

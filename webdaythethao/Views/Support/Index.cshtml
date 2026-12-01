@@ -1,0 +1,40 @@
+@{ ViewData["Title"] = "Hỗ trợ khách hàng"; }
+<section class="support-hero">
+    <div class="container-wide support-hero__inner">
+        <span class="eyebrow">SNEAKERHUB SERVICE</span>
+        <h1>HỖ TRỢ<br/><em>KHÁCH HÀNG.</em></h1>
+        <p>Mọi thông tin quan trọng về tra cứu đơn, thanh toán, giao hàng và đổi size nằm ở một nơi.</p>
+    </div>
+</section>
+<section class="support-index container-wide">
+    <a href="#tracking"><span>01</span><strong>TRA CỨU ĐƠN</strong><small>Mã đơn + số điện thoại</small></a>
+    <a href="#payment"><span>02</span><strong>THANH TOÁN</strong><small>COD & chuyển khoản</small></a>
+    <a href="#shipping"><span>03</span><strong>GIAO HÀNG</strong><small>Phí & thời gian dự kiến</small></a>
+    <a href="#exchange"><span>04</span><strong>ĐỔI SIZE / ĐỔI TRẢ</strong><small>Điều kiện & quy trình</small></a>
+</section>
+<section class="support-content container-wide">
+    <article id="tracking" class="support-block">
+        <div class="support-block__no">01</div>
+        <div class="support-block__title"><span>ORDER STATUS</span><h2>TRA CỨU ĐƠN HÀNG</h2></div>
+        <div class="support-block__copy">
+            <p>Khách vãng lai có thể kiểm tra đơn bằng <strong>mã đơn hàng</strong> và <strong>số điện thoại</strong> đã dùng khi checkout.</p>
+            <p>Thành viên đã đăng nhập có thể xem toàn bộ lịch sử trong mục Đơn hàng của tôi.</p>
+            <div class="support-actions"><a class="btn btn-dark" asp-controller="Order" asp-action="Track">TRA CỨU NGAY →</a>@if(User.Identity?.IsAuthenticated==true){<a class="btn btn-outline" asp-controller="Order" asp-action="MyOrders">ĐƠN CỦA TÔI</a>}</div>
+        </div>
+    </article>
+    <article id="payment" class="support-block">
+        <div class="support-block__no">02</div>
+        <div class="support-block__title"><span>PAYMENT</span><h2>THANH TOÁN</h2></div>
+        <div class="support-block__copy"><h3>COD — Thanh toán khi nhận hàng</h3><p>Thanh toán trực tiếp cho đơn vị giao hàng khi nhận sản phẩm.</p><h3>Chuyển khoản</h3><p>Sau khi tạo đơn, hệ thống hiển thị thông tin chuyển khoản demo và mã đơn dùng làm nội dung thanh toán.</p><div class="support-note">Không chuyển tiền ngoài thông tin hiển thị trong trang xác nhận đơn hàng.</div></div>
+    </article>
+    <article id="shipping" class="support-block">
+        <div class="support-block__no">03</div>
+        <div class="support-block__title"><span>DELIVERY</span><h2>GIAO HÀNG</h2></div>
+        <div class="support-block__copy"><h3>Giao hàng tiêu chuẩn</h3><p>Thời gian dự kiến 2–5 ngày làm việc tùy khu vực. Đơn hàng được xử lý theo trạng thái: Chờ xác nhận → Đang xử lý → Đang giao → Hoàn thành.</p><h3>Miễn phí giao hàng</h3><p>Đơn đạt ngưỡng <strong>2.000.000đ</strong> sau giảm giá được miễn phí giao hàng. Với đơn dưới ngưỡng, hệ thống tính tự động theo khu vực với mức <strong>5.000đ/km</strong> dựa trên khoảng cách quy ước từ điểm xử lý gần nhất.</p></div>
+    </article>
+    <article id="exchange" class="support-block">
+        <div class="support-block__no">04</div>
+        <div class="support-block__title"><span>SIZE & RETURN</span><h2>ĐỔI SIZE / ĐỔI TRẢ</h2></div>
+        <div class="support-block__copy"><h3>Điều kiện đổi size</h3><p>Sản phẩm còn nguyên trạng, chưa qua sử dụng ngoài mục đích thử size, còn hộp và phụ kiện đi kèm.</p><h3>Quy trình</h3><p>Chuẩn bị mã đơn, tên sản phẩm và size muốn đổi. SneakerHub kiểm tra tồn kho size thay thế trước khi xác nhận.</p><div class="support-note">Nội dung hỗ trợ trong bài tập là quy trình mô phỏng; trạng thái và tồn kho được xử lý trong hệ thống demo.</div></div>
+    </article>
+</section>

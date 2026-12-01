@@ -1,0 +1,25 @@
+@model LoginViewModel
+@{ ViewData["Title"]="Đăng nhập"; }
+<section class="auth-v4">
+    <div class="auth-v4__form">
+        <div class="auth-form-inner">
+            <a class="auth-back" asp-controller="Home" asp-action="Index">← TRANG CHỦ</a>
+            <span class="eyebrow">SNEAKERHUB MEMBER</span>
+            <h1>CHÀO MỪNG<br/>TRỞ LẠI.</h1>
+            <p class="auth-lead">Đăng nhập để giữ giỏ hàng, lưu yêu thích và theo dõi đơn nhanh hơn.</p>
+            <form method="post" class="auth-form-v4">
+                <div asp-validation-summary="ModelOnly" class="validation"></div>
+                <input asp-for="ReturnUrl" type="hidden"/>
+                <label><span>EMAIL</span><input asp-for="Email" autocomplete="email" placeholder="you@example.com"/><small asp-validation-for="Email"></small></label>
+                <label><span>MẬT KHẨU</span><input asp-for="Password" autocomplete="current-password" placeholder="••••••••"/><small asp-validation-for="Password"></small></label>
+                <div class="auth-options"><label class="check-line"><input asp-for="RememberMe"/> Ghi nhớ đăng nhập</label><span>Bảo mật bằng cookie đăng nhập</span></div>
+                <button class="btn btn-dark auth-main-btn" type="submit">ĐĂNG NHẬP →</button>
+            </form>
+            <div class="auth-switch-v4"><span>CHƯA CÓ TÀI KHOẢN?</span><a asp-action="Register">TẠO TÀI KHOẢN MIỄN PHÍ →</a></div>
+        </div>
+    </div>
+    <div class="auth-v4__visual auth-login-visual">
+        <div class="auth-visual-copy"><span>MEMBER BENEFITS</span><h2>YOUR PAIR.<br/><em>YOUR MOVE.</em></h2><ul><li>Lưu sản phẩm yêu thích</li><li>Quản lý địa chỉ giao hàng</li><li>Xem & hủy đơn đủ điều kiện</li><li>Đánh giá sản phẩm đã mua</li></ul></div>
+        <img src="/images/campaigns/auth-shoe.svg" alt="SneakerHub shoe"/>
+    </div>
+</section>

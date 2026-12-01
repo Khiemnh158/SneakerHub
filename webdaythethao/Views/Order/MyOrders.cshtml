@@ -1,0 +1,10 @@
+@model List<Order>
+@{ ViewData["Title"]="Đơn hàng của tôi"; }
+<section class="account-shell container-wide">
+    @await Html.PartialAsync("_AccountNav", "orders")
+    <div class="account-main-v4">
+        <header class="account-page-head"><span class="eyebrow">ORDER HISTORY</span><h1>ĐƠN HÀNG<br/><em>CỦA TÔI.</em></h1><p>Theo dõi trạng thái và xem lại từng đôi giày đã đặt.</p></header>
+        @if(!Model.Any()){<div class="orders-empty-v4"><span>00</span><h2>CHƯA CÓ ĐƠN HÀNG</h2><p>Đơn đầu tiên của bạn sẽ xuất hiện ở đây.</p><a class="btn btn-dark" asp-controller="Product" asp-action="Index">MUA SẮM NGAY →</a></div>}
+        else{<div class="orders-v4">@foreach(var o in Model){var status=o.Status switch{OrderStatus.ChoXacNhan=>"CHỜ XÁC NHẬN",OrderStatus.DangXuLy=>"ĐANG XỬ LÝ",OrderStatus.DangGiao=>"ĐANG GIAO",OrderStatus.HoanThanh=>"HOÀN THÀNH",OrderStatus.DaHuy=>"ĐÃ HỦY",_=>o.Status.ToString().ToUpper()};<article class="order-card-v4"><div class="order-card-v4__top"><div><span>MÃ ĐƠN</span><strong>@o.OrderCode</strong></div><div><span>NGÀY ĐẶT</span><strong>@o.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</strong></div><span class="order-status-v4 status-@o.Status.ToString().ToLower()">@status</span></div><div class="order-card-v4__body"><div class="order-preview-images">@foreach(var item in o.Items.Take(3)){<img src="@item.ImageUrl" alt="@item.ProductName"/>}@if(o.Items.Count>3){<span>+@(o.Items.Count-3)</span>}</div><div class="order-card-summary"><span>@o.Items.Sum(i=>i.Quantity) sản phẩm</span><strong>@o.TotalAmount.ToString("N0")đ</strong></div><a class="order-view-btn" asp-action="Detail" asp-route-id="@o.Id">XEM CHI TIẾT →</a></div></article>}</div>}
+    </div>
+</section>

@@ -1,0 +1,202 @@
+@model CheckoutViewModel
+@{ ViewData["Title"]="Thanh toán"; }
+<section class="checkout-v4 container-wide">
+    <div class="checkout-v4__main">
+        <div class="checkout-v4__top"><a asp-controller="Cart" asp-action="Index">← GIỎ HÀNG</a><span>SECURE CHECKOUT</span></div>
+        <header class="checkout-title"><span class="eyebrow eyebrow--dark">FINAL STEP</span><h1>THANH<br/><em>TOÁN.</em></h1><p>Kiểm tra địa chỉ để hệ thống tự tính phí giao hàng, sau đó chọn phương thức thanh toán phù hợp.</p></header>
+        @if(User.Identity?.IsAuthenticated!=true){<div class="guest-checkout-banner"><div><span>GUEST CHECKOUT</span><strong>KHÔNG CẦN TÀI KHOẢN</strong></div><p>Sau khi đặt, dùng mã đơn + số điện thoại để tra cứu.</p><a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Checkout">ĐĂNG NHẬP →</a></div>}
+        @if(User.Identity?.IsAuthenticated==true && Model.SavedAddresses.Any()){
+            <section class="checkout-step checkout-address-picker"><div class="checkout-step__head"><span>01</span><div><small>SAVED DELIVERY</small><h2>CHỌN ĐỊA CHỈ ĐÃ LƯU</h2></div></div><div class="saved-address-picker">@foreach(var a in Model.SavedAddresses){<button type="button" class="saved-address-option @(a.IsDefault?"is-default":"")" data-name="@a.ReceiverName" data-phone="@a.Phone" data-street="@a.Street" data-ward="@a.Ward" data-district="@a.District" data-province="@a.Province"><span>@(a.IsDefault?"MẶC ĐỊNH":"ĐÃ LƯU")</span><strong>@a.ReceiverName</strong><small>@a.Phone</small><p>@a.Street, @a.Ward, @a.District, @a.Province</p></button>}</div></section>
+        }
+        <form method="post" class="checkout-form-v4" data-checkout-form novalidate>
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+            <section class="checkout-step"><div class="checkout-step__head"><span>02</span><div><small>CONTACT</small><h2>THÔNG TIN NGƯỜI NHẬN</h2></div></div><div class="checkout-fields two"><label><span>HỌ VÀ TÊN</span><input asp-for="ReceiverName" required autocomplete="name"/><small asp-validation-for="ReceiverName" data-field-error="ReceiverName"></small></label><label><span>SỐ ĐIỆN THOẠI</span><input asp-for="Phone" required autocomplete="tel" inputmode="tel"/><small asp-validation-for="Phone" data-field-error="Phone"></small></label><label class="full"><span>EMAIL</span><input asp-for="Email" autocomplete="email"/><small asp-validation-for="Email" data-field-error="Email"></small></label></div></section>
+            <section class="checkout-step"><div class="checkout-step__head"><span>03</span><div><small>DELIVERY</small><h2>ĐỊA CHỈ GIAO HÀNG</h2></div></div><div class="checkout-fields two"><label class="full"><span>SỐ NHÀ, ĐƯỜNG</span><input asp-for="Street" required autocomplete="street-address"/><small asp-validation-for="Street" data-field-error="Street"></small></label><label><span>PHƯỜNG/XÃ</span><input asp-for="Ward" required autocomplete="address-level3"/><small asp-validation-for="Ward" data-field-error="Ward"></small></label><label><span>QUẬN/HUYỆN</span><input asp-for="District" required list="district-suggestions" autocomplete="address-level2"/><small asp-validation-for="District" data-field-error="District"></small></label><label class="full"><span>TỈNH/THÀNH PHỐ</span><input asp-for="Province" required list="province-suggestions" autocomplete="address-level1"/><small asp-validation-for="Province" data-field-error="Province"></small></label></div>@if(User.Identity?.IsAuthenticated==true){<label class="check-line checkout-save"><input asp-for="SaveAddress"/> Lưu địa chỉ này cho lần mua sau</label>}</section>
+            <datalist id="province-suggestions"><option value="Hà Nội"></option><option value="TP Hồ Chí Minh"></option><option value="Đà Nẵng"></option><option value="Hải Phòng"></option><option value="Cần Thơ"></option><option value="Quảng Ninh"></option><option value="Bắc Ninh"></option><option value="Hưng Yên"></option><option value="Hải Dương"></option><option value="Đồng Nai"></option><option value="Bình Dương"></option></datalist>
+            <datalist id="district-suggestions"><option value="Hoàn Kiếm"></option><option value="Ba Đình"></option><option value="Cầu Giấy"></option><option value="Đống Đa"></option><option value="Hai Bà Trưng"></option><option value="Thanh Xuân"></option><option value="Hà Đông"></option><option value="Quận 1"></option><option value="Quận 3"></option><option value="Quận 7"></option><option value="Bình Thạnh"></option><option value="Thủ Đức"></option><option value="Hải Châu"></option><option value="Sơn Trà"></option><option value="Hồng Bàng"></option><option value="Ninh Kiều"></option></datalist>
+            <section class="checkout-step"><div class="checkout-step__head"><span>04</span><div><small>SHIPPING</small><h2>PHƯƠNG THỨC GIAO HÀNG</h2></div></div>
+                <div class="shipping-choice-v7" data-shipping-card>
+                    <div class="shipping-choice-v7__icon">↗</div>
+                    <div><span>STANDARD DELIVERY</span><strong>GIAO HÀNG THEO KHU VỰC</strong><p data-shipping-message>@(Model.Summary?.ShippingMessage ?? "Nhập quận/huyện và tỉnh/thành để tính phí tự động.")</p><small>5.000đ/km · khoảng cách quy ước từ điểm xử lý gần nhất · đơn từ 2.000.000đ sau giảm giá được miễn phí.</small></div>
+                    <div class="shipping-choice-v7__price"><b data-shipping-fee>@(Model.Summary?.ShippingCalculated==true ? (Model.Summary.ShippingFee==0?"MIỄN PHÍ":Model.Summary.ShippingFee.ToString("N0")+"đ") : "ĐANG TÍNH")</b><span data-shipping-distance>@(Model.Summary?.ShippingDistanceKm>0 ? Model.Summary.ShippingDistanceKm.ToString("0.#")+" km" : "2–5 ngày")</span></div>
+                </div>
+            </section>
+            <section class="checkout-step"><div class="checkout-step__head"><span>05</span><div><small>PAYMENT</small><h2>PHƯƠNG THỨC THANH TOÁN</h2></div></div>
+                <div class="payment-options-v7" data-payment-options>
+                    <label><input asp-for="PaymentMethod" type="radio" value="COD"/><span class="payment-radio"></span><i>COD</i><div><strong>THANH TOÁN KHI NHẬN HÀNG</strong><small>Thanh toán trực tiếp cho đơn vị giao hàng khi nhận sản phẩm.</small></div></label>
+                    <label><input asp-for="PaymentMethod" type="radio" value="BankTransfer"/><span class="payment-radio"></span><i>BK</i><div><strong>CHUYỂN KHOẢN NGÂN HÀNG</strong><small>Nhận thông tin chuyển khoản sau khi tạo đơn thành công.</small></div></label>
+                    <label><input asp-for="PaymentMethod" type="radio" value="BankQr"/><span class="payment-radio"></span><i>QR</i><div><strong>QR NGÂN HÀNG</strong><small>Quét mã QR demo sau khi đơn hàng được tạo.</small></div></label>
+                    <label><input asp-for="PaymentMethod" type="radio" value="MoMo"/><span class="payment-radio"></span><i>M</i><div><strong>VÍ MOMO</strong><small>Mô phỏng bước chuyển sang cổng thanh toán MoMo sandbox.</small></div></label>
+                    <label class="payment-wide"><input asp-for="PaymentMethod" type="radio" value="Card"/><span class="payment-radio"></span><i>▰</i><div><strong>THẺ NGÂN HÀNG</strong><small>Mô phỏng thanh toán thẻ. Thông tin demo không được gửi và không được lưu.</small></div></label>
+                </div>
+                <div class="payment-demo-panels payment-demo-panels-v7">
+                    <div class="payment-demo-panel" data-payment-panel="BankTransfer"><span>CHUYỂN KHOẢN DEMO</span><strong>SNEAKERHUB DEMO · 0000000000</strong><p>Thông tin minh họa cho bài tập lớn, không chuyển tiền thật.</p></div>
+                    <div class="payment-demo-panel payment-demo-qr" data-payment-panel="BankQr"><img src="~/images/payment/sneakerhub-demo-qr.png" alt="QR thanh toán demo"/><div><span>QR DEMO</span><strong>QUÉT ĐỂ MÔ PHỎNG THANH TOÁN</strong><p>QR không liên kết tài khoản ngân hàng thật.</p></div></div>
+                    <div class="payment-demo-panel" data-payment-panel="MoMo"><span>MOMO SANDBOX</span><strong>MÔ PHỎNG CỔNG THANH TOÁN</strong><p>Khi triển khai thật cần Merchant ID và API của MoMo.</p></div>
+                    <div class="payment-demo-panel" data-payment-panel="Card"><span>THẺ DEMO</span><div class="demo-card-fields"><input type="text" placeholder="Số thẻ demo" inputmode="numeric"/><input type="text" placeholder="MM/YY"/><input type="text" placeholder="CVV" inputmode="numeric"/></div><p>Thông tin chỉ minh họa giao diện và không được gửi lên máy chủ.</p></div>
+                </div>
+            </section>
+            <section class="checkout-step"><div class="checkout-step__head"><span>06</span><div><small>OPTIONAL</small><h2>GHI CHÚ</h2></div></div><label class="checkout-note"><textarea asp-for="Note" rows="3" placeholder="Ví dụ: giao giờ hành chính..."></textarea></label></section>
+            <button class="btn btn-dark checkout-place-order" type="submit">XÁC NHẬN ĐẶT HÀNG →</button>
+        </form>
+    </div>
+    @if(Model.Summary is not null){<aside class="checkout-summary-v4"><span class="summary-kicker">YOUR ORDER</span><h2>ĐƠN HÀNG<br/>CỦA BẠN</h2><div class="checkout-mini-items">@foreach(var i in Model.Summary.Cart.Items){var img=i.ProductVariant.Product.Images.OrderBy(x=>x.DisplayOrder).FirstOrDefault(x=>x.ColorName==i.ProductVariant.ColorName)?.ImageUrl??i.ProductVariant.Product.Images.FirstOrDefault()?.ImageUrl; <article><div class="checkout-mini-image"><img src="@img" alt="@i.ProductVariant.Product.Name"/><span>@i.Quantity</span></div><div><strong>@i.ProductVariant.Product.Name</strong><small>@i.ProductVariant.ColorName · Size @i.ProductVariant.Size</small></div><b>@(((i.ProductVariant.Product.CurrentPrice+i.ProductVariant.ExtraPrice)*i.Quantity).ToString("N0"))đ</b></article>}</div><div class="checkout-summary-lines"><div><span>Tạm tính</span><strong>@Model.Summary.Subtotal.ToString("N0")đ</strong></div><div class="discount"><span>Giảm giá</span><strong>-@Model.Summary.Discount.ToString("N0")đ</strong></div><div><span>Giao hàng</span><strong data-summary-shipping>@(Model.Summary.ShippingCalculated ? (Model.Summary.ShippingFee==0?"MIỄN PHÍ":Model.Summary.ShippingFee.ToString("N0")+"đ") : "THEO KHU VỰC")</strong></div></div><div class="checkout-summary-total"><span>TỔNG</span><strong data-order-total>@Model.Summary.Total.ToString("N0")đ</strong></div><div class="checkout-trust"><span>✓ Phí giao hàng tính 5.000đ/km theo khu vực</span><span>✓ Miễn phí khi đơn sau giảm từ 2.000.000đ</span><span>✓ Kiểm tra tồn kho trước khi tạo đơn</span></div></aside>}
+</section>
+@section Scripts{
+<script>
+(() => {
+    const money = value => new Intl.NumberFormat('vi-VN').format(Math.round(Number(value) || 0)) + 'đ';
+    const feeEl = document.querySelector('[data-shipping-fee]');
+    const distanceEl = document.querySelector('[data-shipping-distance]');
+    const messageEl = document.querySelector('[data-shipping-message]');
+    const summaryFee = document.querySelector('[data-summary-shipping]');
+    const totalEl = document.querySelector('[data-order-total]');
+    const province = document.getElementById('Province');
+    const district = document.getElementById('District');
+    let shippingTimer;
+    const freeByValue = @((Model.Summary?.FreeShippingRemaining ?? 1m) <= 0 ? "true" : "false");
+
+    const estimateShipping = async () => {
+        if (!province?.value.trim() || !district?.value.trim()) {
+            if (freeByValue) {
+                if (feeEl) feeEl.textContent = 'MIỄN PHÍ';
+                if (distanceEl) distanceEl.textContent = 'FREE SHIPPING';
+                if (messageEl) messageEl.textContent = 'Đơn từ 2.000.000đ sau giảm giá được miễn phí vận chuyển.';
+                if (summaryFee) summaryFee.textContent = 'MIỄN PHÍ';
+            } else {
+                if (feeEl) feeEl.textContent = 'NHẬP KHU VỰC';
+                if (distanceEl) distanceEl.textContent = '2–5 ngày';
+                if (messageEl) messageEl.textContent = 'Nhập quận/huyện và tỉnh/thành để tính phí tự động.';
+                if (summaryFee) summaryFee.textContent = 'THEO KHU VỰC';
+            }
+            return;
+        }
+        try {
+            const url = '@Url.Action("EstimateShipping","Checkout")' + '?province=' + encodeURIComponent(province.value) + '&district=' + encodeURIComponent(district.value);
+            const response = await fetch(url, { credentials: 'same-origin' });
+            if (!response.ok) return;
+            const data = await response.json();
+            const feeText = data.isFree ? 'MIỄN PHÍ' : money(data.fee);
+            if (feeEl) feeEl.textContent = feeText;
+            if (distanceEl) distanceEl.textContent = data.isFree ? 'FREE SHIPPING' : `${data.distanceKm} km`;
+            if (messageEl) messageEl.textContent = data.message;
+            if (summaryFee) summaryFee.textContent = feeText;
+            if (totalEl) totalEl.textContent = money(data.total);
+        } catch {}
+    };
+
+    const queueShipping = () => {
+        window.clearTimeout(shippingTimer);
+        shippingTimer = window.setTimeout(estimateShipping, 280);
+    };
+
+    province?.addEventListener('input', queueShipping);
+    district?.addEventListener('input', queueShipping);
+    province?.addEventListener('change', estimateShipping);
+    district?.addEventListener('change', estimateShipping);
+
+    document.querySelectorAll('.saved-address-option').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.saved-address-option').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected');
+        const map={ReceiverName:'name',Phone:'phone',Street:'street',Ward:'ward',District:'district',Province:'province'};
+        Object.entries(map).forEach(([id,key]) => { const el=document.getElementById(id); if(el){ el.value=btn.dataset[key]||''; el.dispatchEvent(new Event('input',{bubbles:true})); } });
+        estimateShipping();
+    }));
+
+    const radios=[...document.querySelectorAll('[data-payment-options] input[type="radio"]')];
+    const panels=[...document.querySelectorAll('[data-payment-panel]')];
+    const sync=() => {
+        const value=radios.find(x=>x.checked)?.value;
+        panels.forEach(x=>x.classList.toggle('active',x.dataset.paymentPanel===value));
+    };
+    radios.forEach(x=>x.addEventListener('change',sync));
+    sync();
+
+    const form=document.querySelector('[data-checkout-form]');
+    const requiredFields=[
+        ['ReceiverName','Vui lòng nhập họ và tên người nhận.'],
+        ['Phone','Vui lòng nhập số điện thoại.'],
+        ['Street','Vui lòng nhập số nhà, tên đường.'],
+        ['Ward','Vui lòng nhập phường/xã.'],
+        ['District','Vui lòng nhập quận/huyện.'],
+        ['Province','Vui lòng nhập tỉnh/thành phố.']
+    ];
+
+    const errorNode=id=>form?.querySelector(`[data-field-error="${id}"]`);
+    const clearField=id=>{
+        const field=document.getElementById(id);
+        const error=errorNode(id);
+        field?.classList.remove('checkout-input-error','input-validation-error');
+        if(error && !error.classList.contains('field-validation-error')) error.textContent='';
+    };
+    const setFieldError=(id,message)=>{
+        const field=document.getElementById(id);
+        const error=errorNode(id);
+        field?.classList.add('checkout-input-error');
+        if(error){ error.textContent=message; error.classList.add('checkout-field-error-visible'); }
+    };
+    const focusInvalid=field=>{
+        if(!field) return;
+        const step=field.closest('.checkout-step');
+        document.querySelectorAll('.checkout-step--attention').forEach(x=>x.classList.remove('checkout-step--attention'));
+        step?.classList.add('checkout-step--attention');
+        field.scrollIntoView({behavior:'smooth',block:'center'});
+        window.setTimeout(()=>field.focus({preventScroll:true}),420);
+        window.setTimeout(()=>step?.classList.remove('checkout-step--attention'),1800);
+    };
+    const validateCheckout=()=>{
+        if(!form) return true;
+        requiredFields.forEach(([id])=>clearField(id));
+        clearField('Email');
+        let first=null;
+        requiredFields.forEach(([id,message])=>{
+            const field=document.getElementById(id);
+            if(field && !field.value.trim()){
+                setFieldError(id,message);
+                first ??= field;
+            }
+        });
+        const phone=document.getElementById('Phone');
+        if(phone?.value.trim()){
+            const normalized=phone.value.replace(/[\s.()-]/g,'');
+            if(!/^(?:\+84|0)\d{9,10}$/.test(normalized)){
+                setFieldError('Phone','Số điện thoại chưa đúng định dạng.');
+                first ??= phone;
+            }
+        }
+        const email=document.getElementById('Email');
+        if(email?.value.trim() && email.validity.typeMismatch){
+            setFieldError('Email','Email chưa đúng định dạng.');
+            first ??= email;
+        }
+        if(first){ focusInvalid(first); return false; }
+        return true;
+    };
+
+    form?.addEventListener('submit',event=>{
+        if(!validateCheckout()) event.preventDefault();
+    });
+    requiredFields.map(x=>x[0]).concat('Email').forEach(id=>{
+        const field=document.getElementById(id);
+        field?.addEventListener('input',()=>{
+            field.classList.remove('checkout-input-error','input-validation-error');
+            const error=errorNode(id);
+            if(error){ error.textContent=''; error.classList.remove('checkout-field-error-visible','field-validation-error'); }
+        });
+    });
+
+    const serverInvalid=form?.querySelector('.input-validation-error');
+    if(serverInvalid){
+        window.setTimeout(()=>focusInvalid(serverInvalid),120);
+    } else {
+        const serverMessage=form?.querySelector('.field-validation-error:not(:empty)');
+        if(serverMessage){
+            const field=document.getElementById(serverMessage.getAttribute('data-valmsg-for')||'');
+            window.setTimeout(()=>focusInvalid(field),120);
+        }
+    }
+
+    if (province?.value && district?.value) estimateShipping();
+})();
+</script>
+}

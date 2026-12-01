@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>@ViewData["Title"] - SneakerHub</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/premium.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="announcement-bar">
+        <div class="announcement-inner">
+            <span>MIỄN PHÍ GIAO HÀNG TỪ 2.000.000Đ</span>
+            <span class="announcement-center">ĐỔI SIZE DỄ DÀNG</span>
+            <a asp-controller="Order" asp-action="Track">THEO DÕI ĐƠN HÀNG →</a>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="utility-bar container-wide">
+            <span>Giày thể thao đa thương hiệu</span>
+            <div class="utility-links">
+                <a asp-controller="Order" asp-action="Track">Tra cứu đơn</a>
+                <a asp-controller="Support" asp-action="Index">Trợ giúp</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Account" asp-action="Profile">Xin chào, @User.Identity.Name</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register">Đăng ký thành viên</a>
+                }
+            </div>
+        </div>
+
+        <div class="main-nav container-wide">
+            <a class="brand-mark" asp-controller="Home" asp-action="Index" aria-label="SneakerHub - Trang chủ">
+                <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="brand-word">SNEAKER<span>HUB</span></span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Điều hướng chính">
+                <div class="nav-item mega-parent">
+                    <a asp-controller="Product" asp-action="Index" asp-route-gender="Nam">NAM</a>
+                    <div class="mega-menu">@await Html.PartialAsync("_MegaMenu", "Nam")</div>
+                </div>
+                <div class="nav-item mega-parent">
+                    <a asp-controller="Product" asp-action="Index" asp-route-gender="Nu">NỮ</a>
+                    <div class="mega-menu">@await Html.PartialAsync("_MegaMenu", "Nu")</div>
+                </div>
+                <div class="nav-item mega-parent">
+                    <a asp-controller="Product" asp-action="Index" asp-route-gender="TreEm">TRẺ EM</a>
+                    <div class="mega-menu">@await Html.PartialAsync("_MegaMenu", "TreEm")</div>
+                </div>
+                <a asp-controller="Product" asp-action="Index" asp-route-category="running">THỂ THAO</a>
+                <a asp-controller="Product" asp-action="Index">THƯƠNG HIỆU</a>
+                <a asp-controller="Product" asp-action="Index" asp-route-sort="new">HÀNG MỚI</a>
+                <a class="nav-sale" asp-controller="Product" asp-action="Index" asp-route-maxPrice="3000000">SALE</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form class="header-search" asp-controller="Product" asp-action="Index" method="get">
+                    <input name="search" aria-label="Tìm kiếm" placeholder="Tìm giày..." />
+                    <button type="submit" aria-label="Tìm kiếm">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16 21 21"></path></svg>
+                    </button>
+                </form>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="icon-btn" asp-controller="Wishlist" asp-action="Index" aria-label="Yêu thích">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+                    </a>
+                    <a class="icon-btn" asp-controller="Account" asp-action="Profile" aria-label="Tài khoản">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.8-4.2 3.3-6.3 7.5-6.3s6.7 2.1 7.5 6.3"></path></svg>
+                    </a>
+                }
+                else
+                {
+                    <a class="icon-btn" asp-controller="Account" asp-action="Login" aria-label="Đăng nhập">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.8-4.2 3.3-6.3 7.5-6.3s6.7 2.1 7.5 6.3"></path></svg>
+                    </a>
+                }
+                <a class="icon-btn cart-icon" asp-controller="Cart" asp-action="Index" aria-label="Giỏ hàng">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.4 13H5.4L4 7Z"></path><path d="M8 8V6a4 4 0 0 1 8 0v2"></path></svg>
+                    <span class="cart-bubble">@await Component.InvokeAsync("CartCount")</span>
+                </a>
+                <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-label="Mở menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu-backdrop" data-mobile-menu-close></div>
+    <aside class="mobile-menu" aria-hidden="true" data-mobile-menu>
+        <div class="mobile-menu__head">
+            <a class="brand-mark" asp-controller="Home" asp-action="Index" aria-label="SneakerHub - Trang chủ">
+                <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="brand-word">SNEAKER<span>HUB</span></span>
+            </a>
+            <button type="button" data-mobile-menu-close aria-label="Đóng menu">×</button>
+        </div>
+        <form class="mobile-menu__search" asp-controller="Product" asp-action="Index" method="get">
+            <input name="search" placeholder="Tìm giày..." aria-label="Tìm giày" />
+            <button type="submit">TÌM →</button>
+        </form>
+        <nav class="mobile-menu__nav" aria-label="Điều hướng di động">
+            <a asp-controller="Product" asp-action="Index" asp-route-gender="Nam"><span>01</span><strong>NAM</strong><b>→</b></a>
+            <a asp-controller="Product" asp-action="Index" asp-route-gender="Nu"><span>02</span><strong>NỮ</strong><b>→</b></a>
+            <a asp-controller="Product" asp-action="Index" asp-route-gender="TreEm"><span>03</span><strong>TRẺ EM</strong><b>→</b></a>
+            <a asp-controller="Product" asp-action="Index" asp-route-category="running"><span>04</span><strong>THỂ THAO</strong><b>→</b></a>
+            <a asp-controller="Product" asp-action="Index"><span>05</span><strong>THƯƠNG HIỆU</strong><b>→</b></a>
+            <a asp-controller="Product" asp-action="Index" asp-route-sort="new"><span>06</span><strong>HÀNG MỚI</strong><b>→</b></a>
+            <a class="mobile-menu__sale" asp-controller="Product" asp-action="Index" asp-route-maxPrice="3000000"><span>07</span><strong>SALE</strong><b>→</b></a>
+        </nav>
+        <div class="mobile-menu__account">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Account" asp-action="Profile">TÀI KHOẢN CỦA TÔI</a>
+                <a asp-controller="Wishlist" asp-action="Index">SẢN PHẨM YÊU THÍCH</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">ĐĂNG NHẬP</a>
+                <a asp-controller="Account" asp-action="Register">ĐĂNG KÝ THÀNH VIÊN</a>
+            }
+            <a asp-controller="Order" asp-action="Track">TRA CỨU ĐƠN HÀNG</a>
+            <a asp-controller="Support" asp-action="Index">HỖ TRỢ</a>
+        </div>
+    </aside>
+
+    @if (TempData["Success"] is string s)
+    {
+        <div class="toast-message toast-success">@s</div>
+    }
+    @if (TempData["Error"] is string e)
+    {
+        <div class="toast-message toast-error">@e</div>
+    }
+
+    <main>@RenderBody()</main>
+
+    <section class="member-banner">
+        <div>
+            <strong>TRỞ THÀNH THÀNH VIÊN & NHẬN ƯU ĐÃI</strong>
+            <span>Giữ giỏ hàng, lưu yêu thích và theo dõi đơn dễ hơn.</span>
+        </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-light" asp-controller="Account" asp-action="Profile">TÀI KHOẢN CỦA TÔI →</a>
+        }
+        else
+        {
+            <a class="btn btn-light" asp-controller="Account" asp-action="Register">ĐĂNG KÝ MIỄN PHÍ →</a>
+        }
+    </section>
+
+    <footer id="footer" class="site-footer">
+        <div class="footer-grid container-wide">
+            <div><h4>SẢN PHẨM</h4><a asp-controller="Product" asp-action="Index" asp-route-gender="Nam">Giày nam</a><a asp-controller="Product" asp-action="Index" asp-route-gender="Nu">Giày nữ</a><a asp-controller="Product" asp-action="Index" asp-route-gender="TreEm">Giày trẻ em</a><a asp-controller="Product" asp-action="Index" asp-route-sort="new">Hàng mới về</a></div>
+            <div><h4>THỂ THAO</h4><a asp-controller="Product" asp-action="Index" asp-route-category="running">Chạy bộ</a><a asp-controller="Product" asp-action="Index" asp-route-category="football">Bóng đá</a><a asp-controller="Product" asp-action="Index" asp-route-category="basketball">Bóng rổ</a><a asp-controller="Product" asp-action="Index" asp-route-category="lifestyle">Lifestyle</a></div>
+            <div><h4>THƯƠNG HIỆU</h4><a asp-controller="Product" asp-action="Index" asp-route-brand="nike">Nike</a><a asp-controller="Product" asp-action="Index" asp-route-brand="adidas">Adidas</a><a asp-controller="Product" asp-action="Index" asp-route-brand="puma">Puma</a><a asp-controller="Product" asp-action="Index" asp-route-brand="new-balance">New Balance</a><a asp-controller="Product" asp-action="Index" asp-route-brand="asics">ASICS</a><a asp-controller="Product" asp-action="Index" asp-route-brand="vans">Vans</a></div>
+            <div><h4>HỖ TRỢ</h4><a asp-controller="Order" asp-action="Track">Tra cứu đơn</a><a asp-controller="Support" asp-action="Index" asp-fragment="payment">Thanh toán</a><a asp-controller="Support" asp-action="Index" asp-fragment="shipping">Giao hàng</a><a asp-controller="Support" asp-action="Index" asp-fragment="exchange">Đổi size / Đổi trả</a></div>
+            <div class="footer-social"><h4>THEO DÕI CHÚNG TÔI</h4><a class="facebook-link" href="https://www.facebook.com/khiem.158" target="_blank" rel="noopener noreferrer" aria-label="Facebook SneakerHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.7 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5H17V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V13h2.8v8h3.4Z"></path></svg><span><strong>Facebook</strong><small>SneakerHub Community</small></span></a></div>
+        </div>
+        <div class="footer-bottom">Chính sách bảo mật · Điều khoản sử dụng · © 2026 SneakerHub</div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/premium.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

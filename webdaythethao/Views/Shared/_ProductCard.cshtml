@@ -1,0 +1,52 @@
+@model Product
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@using webdaythethao.Data
+@inject ApplicationDbContext Db
+@{
+    var orderedImages = Model.Images.OrderBy(i => i.DisplayOrder).ToList();
+    var image = orderedImages.FirstOrDefault(i => i.IsPrimary)?.ImageUrl ?? orderedImages.FirstOrDefault()?.ImageUrl ?? "/images/products/placeholder.svg";
+    var secondary = orderedImages.Skip(1).FirstOrDefault()?.ImageUrl ?? image;
+    var colors = Model.Variants.Select(v => v.ColorName).Distinct().Count();
+    var returnUrl = Context.Request.Path + Context.Request.QueryString + $"#product-{Model.Id}";
+    var isWishlisted = false;
+    if (User.Identity?.IsAuthenticated == true && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var customerId))
+    {
+        isWishlisted = await Db.Wishlists.AnyAsync(w => w.CustomerId == customerId && w.ProductId == Model.Id);
+    }
+}
+<article id="product-@Model.Id" class="product-card product-card--premium reveal">
+    <div class="product-card__media-wrap">
+        <a class="product-card__media product-link" asp-controller="Product" asp-action="Detail" asp-route-slug="@Model.Slug" asp-route-returnUrl="@returnUrl">
+            @if (Model.IsNew) { <span class="product-badge">MỚI</span> }
+            @if (Model.SalePrice.HasValue) { <span class="product-sale-badge">SALE</span> }
+            <img class="product-img product-img--primary" src="@image" alt="@Model.Name" loading="lazy" />
+            <img class="product-img product-img--secondary" src="@secondary" alt="" loading="lazy" aria-hidden="true" />
+        </a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form class="card-wishlist @(isWishlisted ? "is-saved" : "")" asp-controller="Wishlist" asp-action="Toggle" method="post" data-wishlist-form>
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button type="submit" aria-label="@(isWishlisted ? $"Bỏ {Model.Name} khỏi yêu thích" : $"Thêm {Model.Name} vào yêu thích")" aria-pressed="@(isWishlisted ? "true" : "false")">@(isWishlisted ? "♥" : "♡")</button>
+            </form>
+        }
+        else
+        {
+            <a class="card-wishlist" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" aria-label="Đăng nhập để lưu yêu thích">♡</a>
+        }
+        <a class="quick-view product-link" asp-controller="Product" asp-action="Detail" asp-route-slug="@Model.Slug" asp-route-returnUrl="@returnUrl">XEM CHI TIẾT →</a>
+    </div>
+    <div class="product-card__body">
+        <div class="product-card__price">
+            @if (Model.SalePrice.HasValue)
+            {
+                <strong>@Model.SalePrice.Value.ToString("N0")đ</strong><del>@Model.BasePrice.ToString("N0")đ</del>
+            }
+            else { <strong>@Model.BasePrice.ToString("N0")đ</strong> }
+        </div>
+        <a class="product-card__name product-link" asp-controller="Product" asp-action="Detail" asp-route-slug="@Model.Slug" asp-route-returnUrl="@returnUrl">@Model.Name</a>
+        <div class="product-card__meta">@Model.Brand.Name · @Model.Category.Name</div>
+        <div class="product-card__foot"><span>@colors màu</span><span>@Model.Gender</span></div>
+    </div>
+</article>

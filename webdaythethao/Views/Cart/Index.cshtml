@@ -1,0 +1,153 @@
+@model CartSummaryViewModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var totalQty = Model.Cart.Items.Sum(i => i.Quantity);
+    var progressPercent = Model.FreeShippingThreshold <= 0 ? 100m : Math.Min(100m, (Model.Subtotal - Model.Discount) / Model.FreeShippingThreshold * 100m);
+}
+
+<section class="cart-hero container-wide">
+    <span class="eyebrow eyebrow--dark">YOUR BAG</span>
+    <div class="cart-hero__row">
+        <h1>GIỎ HÀNG</h1>
+        <span>@totalQty sản phẩm</span>
+    </div>
+</section>
+
+<section class="cart-page cart-page--premium container-wide">
+    <div class="cart-main">
+        @if (!Model.Cart.Items.Any())
+        {
+            <div class="empty-state empty-cart-premium">
+                <span class="empty-cart-premium__number">00</span>
+                <div>
+                    <h2>GIỎ HÀNG ĐANG TRỐNG.</h2>
+                    <p>Bắt đầu với một đôi giày phù hợp cho buổi chạy, trận đấu hoặc phong cách mỗi ngày.</p>
+                    <div class="empty-actions">
+                        <a class="btn btn-dark" asp-controller="Product" asp-action="Index" asp-route-gender="Nam">KHÁM PHÁ GIÀY NAM →</a>
+                        <a class="btn btn-outline" asp-controller="Product" asp-action="Index" asp-route-gender="Nu">GIÀY NỮ →</a>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="shipping-progress shipping-progress--premium">
+                <div class="shipping-progress__copy">
+                    @if (Model.FreeShippingRemaining > 0)
+                    {
+                        <span>MIỄN PHÍ VẬN CHUYỂN</span>
+                        <p>Thêm <strong>@Model.FreeShippingRemaining.ToString("N0")đ</strong> nữa để được miễn phí giao hàng.</p>
+                    }
+                    else
+                    {
+                        <span>FREE SHIPPING UNLOCKED</span>
+                        <p>✓ Đơn hàng của bạn đã được <strong>miễn phí vận chuyển.</strong></p>
+                    }
+                </div>
+                <div class="shipping-progress__value">@Math.Round(progressPercent)%</div>
+                <div class="progress"><span style="width:@(progressPercent)%"></span></div>
+            </div>
+
+            <div class="cart-list-heading">
+                <span>SẢN PHẨM</span><span>THÔNG TIN</span><span>SỐ LƯỢNG</span>
+            </div>
+
+            @foreach (var item in Model.Cart.Items)
+            {
+                var p = item.ProductVariant.Product;
+                var image = p.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault(i => i.ColorName == item.ProductVariant.ColorName)?.ImageUrl ?? p.Images.FirstOrDefault()?.ImageUrl;
+                var unitPrice = p.CurrentPrice + item.ProductVariant.ExtraPrice;
+                var lineTotal = unitPrice * item.Quantity;
+
+                <article class="cart-item cart-item--premium">
+                    <a class="cart-item__image" asp-controller="Product" asp-action="Detail" asp-route-slug="@p.Slug">
+                        <img src="@image" alt="@p.Name" />
+                        @if (p.IsNew)
+                        {
+                            <span>NEW</span>
+                        }
+                    </a>
+
+                    <div class="cart-item__info">
+                        <div class="cart-item__brand">@p.Brand.Name</div>
+                        <a asp-controller="Product" asp-action="Detail" asp-route-slug="@p.Slug"><h3>@p.Name</h3></a>
+                        <div class="cart-item__variant-current"><span>@item.ProductVariant.ColorName</span><span>SIZE @item.ProductVariant.Size</span></div>
+                        <strong class="cart-item__price">@unitPrice.ToString("N0")đ</strong>
+
+                        <details class="cart-variant-editor">
+                            <summary>ĐỔI MÀU / SIZE</summary>
+                            <form asp-action="ChangeVariant" method="post" class="variant-change">
+                                <input type="hidden" name="itemId" value="@item.Id" />
+                                <select name="variantId" onchange="this.form.submit()" aria-label="Đổi màu và size">
+                                    @foreach (var v in p.Variants.OrderBy(v => v.ColorName).ThenBy(v => v.Size))
+                                    {
+                                        <option value="@v.Id" selected="@(v.Id == item.ProductVariantId)" disabled="@(v.StockQuantity <= 0)">
+                                            @v.ColorName · Size @v.Size @(v.StockQuantity <= 0 ? "— Hết" : $"— còn {v.StockQuantity}")
+                                        </option>
+                                    }
+                                </select>
+                            </form>
+                        </details>
+                    </div>
+
+                    <div class="cart-item__actions">
+                        <form asp-action="Update" method="post" class="qty-form qty-form--premium">
+                            <input type="hidden" name="itemId" value="@item.Id" />
+                            <button name="quantity" value="@(item.Quantity - 1)" aria-label="Giảm số lượng">−</button>
+                            <span>@item.Quantity</span>
+                            <button name="quantity" value="@(item.Quantity + 1)" aria-label="Tăng số lượng">+</button>
+                        </form>
+                        <strong class="cart-item__line-total">@lineTotal.ToString("N0")đ</strong>
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="itemId" value="@item.Id" />
+                            <button class="link-button cart-remove" type="submit">XÓA</button>
+                        </form>
+                    </div>
+                </article>
+            }
+
+            <div class="cart-continue">
+                <a asp-controller="Product" asp-action="Index">← TIẾP TỤC MUA SẮM</a>
+                <span>Giỏ hàng cập nhật tồn kho theo từng màu và size.</span>
+            </div>
+        }
+    </div>
+
+    @if (Model.Cart.Items.Any())
+    {
+        <aside class="order-summary order-summary--premium">
+            <div class="summary-kicker">CHECKOUT / SUMMARY</div>
+            <h2>TÓM TẮT ĐƠN HÀNG</h2>
+
+            <div class="summary-row"><span>Tạm tính</span><strong>@Model.Subtotal.ToString("N0")đ</strong></div>
+            <div class="summary-row"><span>Giảm giá</span><strong class="summary-discount">-@Model.Discount.ToString("N0")đ</strong></div>
+            <div class="summary-row"><span>Phí giao hàng</span><strong>@(Model.FreeShippingRemaining <= 0 ? "MIỄN PHÍ" : "TÍNH THEO KHU VỰC")</strong></div>
+
+            <div class="summary-rule"></div>
+            <div class="summary-total"><span>@(Model.FreeShippingRemaining <= 0 ? "TỔNG" : "TẠM TÍNH")</span><strong>@Model.Total.ToString("N0")đ</strong></div>
+            <small class="summary-tax">@(Model.FreeShippingRemaining <= 0 ? "Đơn đã đủ điều kiện miễn phí giao hàng." : "Phí giao hàng sẽ tự tính theo quận/huyện tại bước thanh toán, 5.000đ/km.")</small>
+
+            <form asp-action="ApplyVoucher" method="post" class="voucher-form voucher-form--premium">
+                <label>MÃ GIẢM GIÁ</label>
+                <div><input name="code" placeholder="VD: WELCOME10" /><button>ÁP DỤNG</button></div>
+                @if (!string.IsNullOrWhiteSpace(Model.VoucherMessage))
+                {
+                    <p>✓ @Model.VoucherMessage</p>
+                }
+            </form>
+
+            <a class="btn btn-dark w-full checkout-cta" asp-controller="Checkout" asp-action="Index">THANH TOÁN →</a>
+
+            <div class="summary-trust">
+                <span>✓ COD / CHUYỂN KHOẢN</span>
+                <span>✓ THEO DÕI ĐƠN HÀNG</span>
+                <span>✓ ĐỔI SIZE DỄ DÀNG</span>
+            </div>
+
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <p class="guest-note">Bạn có thể thanh toán vãng lai hoặc <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Cart">đăng nhập</a> để lưu lịch sử đơn và địa chỉ.</p>
+            }
+        </aside>
+    }
+</section>

@@ -1,0 +1,14 @@
+@model Order
+@{
+    ViewData["Title"]="Chi tiết đơn hàng";
+    var status=Model.Status switch{OrderStatus.ChoXacNhan=>"CHỜ XÁC NHẬN",OrderStatus.DangXuLy=>"ĐANG XỬ LÝ",OrderStatus.DangGiao=>"ĐANG GIAO",OrderStatus.HoanThanh=>"HOÀN THÀNH",OrderStatus.DaHuy=>"ĐÃ HỦY",_=>Model.Status.ToString().ToUpper()};
+    var payment=Model.PaymentMethod switch{PaymentMethod.COD=>"Thanh toán khi nhận hàng",PaymentMethod.BankTransfer=>"Chuyển khoản ngân hàng",PaymentMethod.BankQr=>"QR ngân hàng",PaymentMethod.MoMo=>"MoMo demo",PaymentMethod.Card=>"Thẻ demo",_=>Model.PaymentMethod.ToString()};
+}
+<section class="order-detail-v4 container-wide">
+    <div class="order-detail-v4__top"><a asp-action="MyOrders">← ĐƠN HÀNG CỦA TÔI</a><span>ORDER DETAIL</span></div>
+    <header class="order-detail-head"><div><span>MÃ ĐƠN</span><h1>@Model.OrderCode</h1><p>@Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy · HH:mm")</p></div><span class="order-status-v4 status-@Model.Status.ToString().ToLower()">@status</span></header>
+    <div class="order-detail-grid">
+        <div class="order-detail-products"><h2>SẢN PHẨM</h2>@foreach(var i in Model.Items){<article><img src="@i.ImageUrl" alt="@i.ProductName"/><div><strong>@i.ProductName</strong><span>@i.VariantText</span><small>Số lượng: @i.Quantity</small></div><b>@((i.UnitPrice*i.Quantity).ToString("N0"))đ</b></article>}</div>
+        <aside class="order-detail-side"><section><span>GIAO ĐẾN</span><h3>@Model.ReceiverName</h3><p>@Model.Phone</p><p>@Model.ShippingAddress</p></section><section><span>THANH TOÁN</span><h3>@payment</h3><p>Phương thức đã chọn khi tạo đơn.</p></section><section class="order-price-summary"><div><span>Tạm tính</span><b>@Model.Subtotal.ToString("N0")đ</b></div><div><span>Giảm giá</span><b>-@Model.DiscountAmount.ToString("N0")đ</b></div><div><span>Giao hàng</span><b>@(Model.ShippingFee==0?"MIỄN PHÍ":Model.ShippingFee.ToString("N0")+"đ")</b></div><div class="total"><span>TỔNG</span><b>@Model.TotalAmount.ToString("N0")đ</b></div></section>@if(Model.Status==OrderStatus.ChoXacNhan){<form asp-action="Cancel" method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-outline w-full" type="submit" onclick="return confirm('Hủy đơn hàng này?')">HỦY ĐƠN HÀNG</button></form>}</aside>
+    </div>
+</section>

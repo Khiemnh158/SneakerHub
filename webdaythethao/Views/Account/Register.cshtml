@@ -1,0 +1,26 @@
+@model RegisterViewModel
+@{ ViewData["Title"]="Đăng ký"; }
+<section class="auth-v4 auth-v4--register">
+    <div class="auth-v4__form">
+        <div class="auth-form-inner">
+            <a class="auth-back" asp-controller="Home" asp-action="Index">← TRANG CHỦ</a>
+            <span class="eyebrow">JOIN SNEAKERHUB</span>
+            <h1>TẠO TÀI<br/>KHOẢN.</h1>
+            <p class="auth-lead">Một tài khoản cho giỏ hàng, địa chỉ, yêu thích và lịch sử đơn.</p>
+            <form method="post" class="auth-form-v4 auth-form-v4--register">
+                <div asp-validation-summary="ModelOnly" class="validation"></div>
+                <label><span>HỌ VÀ TÊN</span><input asp-for="FullName" placeholder="Nguyễn Văn A"/><small asp-validation-for="FullName"></small></label>
+                <label><span>EMAIL</span><input asp-for="Email" placeholder="you@example.com"/><small asp-validation-for="Email"></small></label>
+                <label><span>SỐ ĐIỆN THOẠI</span><input asp-for="Phone" placeholder="09xxxxxxxx"/><small asp-validation-for="Phone"></small></label>
+                <label><span>MẬT KHẨU</span><input asp-for="Password" placeholder="Tối thiểu 6 ký tự"/><small asp-validation-for="Password"></small></label>
+                <label><span>NHẬP LẠI MẬT KHẨU</span><input asp-for="ConfirmPassword" placeholder="Nhập lại mật khẩu"/><small asp-validation-for="ConfirmPassword"></small></label>
+                <button class="btn btn-dark auth-main-btn" type="submit">ĐĂNG KÝ MIỄN PHÍ →</button>
+            </form>
+            <div class="auth-switch-v4"><span>ĐÃ LÀ THÀNH VIÊN?</span><a asp-action="Login">ĐĂNG NHẬP →</a></div>
+        </div>
+    </div>
+    <div class="auth-v4__visual auth-register-visual">
+        <div class="auth-visual-copy"><span>MOVE WITH US</span><h2>JOIN THE<br/><em>MOVEMENT.</em></h2><p>Tìm đôi giày phù hợp cho từng bước chạy, trận đấu và phong cách của bạn.</p></div>
+        <img src="/images/campaigns/auth-shoe.svg" alt="SneakerHub shoe"/>
+    </div>
+</section>

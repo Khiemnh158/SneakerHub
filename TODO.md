@@ -1,0 +1,77 @@
+# TODO và kết quả kiểm chứng
+
+Cập nhật: 01/12/2026 (giờ Việt Nam). `[x]` ở phần chức năng chỉ xác nhận có triển khai trong source; chỉ các mục kiểm chứng mới xác nhận đã thực thi.
+
+## Đã thực hiện trong phiên làm việc
+
+- [x] Tìm đúng archive V7.1.4 trên máy và giải nén sang thư mục riêng, không ghi đè các bản cũ.
+- [x] Đọc csproj, Program.cs, cấu hình khởi chạy và chuỗi kết nối mặc định.
+- [x] Mở thư mục SneakerHub_V7_1_4 và file `Views/Home/Index.cshtml` trong VS Code; xác nhận qua giao diện.
+- [x] Xác định SDK mặc định dẫn đến yêu cầu reference pack không có trong cache.
+- [x] Thêm `global.json` chọn SDK 9.0.316 và dùng thư mục CLI home cục bộ để tránh lỗi ghi vào thư mục người dùng.
+- [x] Restore từ package cache sẵn có trên máy; build thành công: 0 warning, 0 error.
+- [x] Thử chạy profile HTTP; ghi nhận lỗi SQL Network Interfaces 50 / LocalDB không tạo được automatic instance, tại Program.cs dòng khởi tạo database.
+- [x] Tạo `RUN-SneakerHub.cmd` để người dùng chạy trong phiên Windows; chưa xác nhận launcher chạy thành công.
+- [x] Chuẩn bị `.gitignore`, README, TODO và tài liệu bàn giao Codex.
+- [ ] Tạo repo riêng `Khiemnh158/SneakerHub` và upload source: bị chặn bởi quyền truy cập GitHub đã lưu.
+- [x] Khởi tạo Git local nhánh `main`, kiểm tra `.gitignore` bỏ qua cache và build output.
+- [ ] Chuyển sang tác vụ Codex: công cụ `list_projects` và `create_thread` đều trả lỗi `Codex app tool request failed`; chưa tạo tác vụ. Có sẵn `CODEX_HANDOFF.md` để tiếp tục khi kết nối hoạt động.
+
+## Chức năng đã có mã
+
+| Trạng thái | Chức năng | Bằng chứng | Mức xác minh |
+| --- | --- | --- | --- |
+| [x] | Hero/campaign video, khối nổi bật, sản phẩm mới, danh mục và thương hiệu | `Views/Home/Index.cshtml`, `Controllers/HomeController.cs` | Đã xem source trang chủ; chưa xem website chạy |
+| [x] | Bộ lọc, tìm kiếm, sắp xếp và phân trang 10 sản phẩm | `Controllers/ProductController.cs: Index` | Đã đọc logic; chưa chạy với DB |
+| [x] | Chi tiết, biến thể, sản phẩm liên quan, previous/next | `Controllers/ProductController.cs: Detail`, `Views/Product/Detail.cshtml` | Đã đọc controller; cần kiểm tra UI |
+| [x] | Đăng ký/đăng nhập, hash mật khẩu, cookie, merge giỏ khách | `Controllers/AccountController.cs`, `Program.cs` | Đã đọc logic; chưa kiểm thử |
+| [x] | Hồ sơ, địa chỉ mặc định, xóa địa chỉ, đổi mật khẩu | `Controllers/AccountController.cs` | Đã đọc logic; chưa kiểm thử |
+| [x] | Giỏ hàng, số lượng, đổi biến thể, xóa, voucher | `Controllers/CartController.cs`, `Services/CartService.cs` | Đã đọc controller; service cần kiểm thử sâu |
+| [x] | Checkout, tồn kho, tạo đơn, lưu địa chỉ | `Controllers/CheckoutController.cs` | Đã đọc logic; chưa kiểm thử cạnh tranh |
+| [x] | Ước tính phí ship và ngưỡng freeship | `Services/ShippingService.cs` | Đã đọc bảng quy ước và công thức |
+| [x] | Lịch sử, chi tiết theo chủ đơn, hủy đơn và tra cứu | `Controllers/OrderController.cs` | Đã đọc logic; chưa kiểm thử |
+| [x] | Đánh giá có điều kiện đã mua, cập nhật đánh giá | `Controllers/ReviewController.cs` | Đã đọc logic; chưa kiểm thử |
+| [x] | Wishlist và trang hỗ trợ | `Controllers/WishlistController.cs`, `Controllers/SupportController.cs` | Có controller; hỗ trợ là view tĩnh |
+| [x] | Entity, chỉ mục duy nhất, seed và tài nguyên CSS/JS/ảnh/video | `Data/`, `Models/`, `wwwroot/` | Đã build toàn dự án; chưa kiểm tra mọi asset trong trình duyệt |
+
+## P0 — chạy được và bảo vệ dữ liệu trước khi mở rộng
+
+- [ ] Khởi chạy từ phiên Windows có quyền LocalDB; xác minh instance `MSSQLLocalDB`, database demo và lỗi cụ thể trước khi sửa cấu hình.
+- [ ] Xác nhận HTTP 200 ở trang chủ, sản phẩm, ảnh, CSS/JS, video; giữ log startup phục vụ chẩn đoán.
+- [ ] Kiểm thử đăng ký → đăng nhập → chọn size/màu → thêm giỏ → checkout → xem/tra cứu đơn.
+- [ ] Kiểm tra `CheckoutController.Success`: hiện tìm đơn bằng mã và trả nguyên order, chưa thấy điều kiện chủ sở hữu hoặc xác thực bổ sung. Thiết kế lại quyền xem và tránh lộ địa chỉ/điện thoại qua mã đơn.
+- [ ] Kiểm tra transaction/concurrency cho tồn kho, voucher, hủy đơn và mã đơn; bổ sung bảo vệ khỏi oversell, dùng voucher vượt giới hạn hoặc va chạm mã.
+- [ ] Kiểm tra CSRF và ràng buộc quyền ở mọi thao tác ghi; xác minh ID giỏ, item, biến thể và đơn đều thuộc phạm vi người dùng.
+- [ ] Kiểm tra UTF-8 thực tế bằng trình duyệt: một số nội dung tiếng Việt hiển thị sai trong đầu ra đọc file; phân biệt lỗi hiển thị terminal với byte nguồn trước khi chỉnh hàng loạt.
+
+## P1 — cải thiện thiết kế và trải nghiệm
+
+- [ ] Chụp baseline trang chủ, listing, detail, giỏ, checkout ở desktop và mobile khi chạy được.
+- [ ] Chuẩn hóa token màu, font, spacing, radius, trạng thái nút và typography.
+- [ ] Cải thiện header/nav/search/menu mobile, vị trí giỏ hàng và tài khoản.
+- [ ] Điều chỉnh hero: crop/zoom theo breakpoint, độ tương phản chữ, CTA rõ mục đích, fallback poster, bật/tắt âm thanh và giảm chuyển động.
+- [ ] Chuẩn hóa product card: tỉ lệ ảnh, giá gốc/giá sale, nhãn, wishlist và trạng thái hết hàng.
+- [ ] Cải thiện bộ lọc mobile, chip bộ lọc đang áp dụng, reset, trạng thái không có kết quả và phân trang.
+- [ ] Trang detail: gallery/zoom, size/màu có tồn kho, bảng size, CTA và phản hồi thao tác.
+- [ ] Checkout: lỗi sát trường nhập, tổng tiền rõ, ước tính phí vận chuyển minh bạch, loading và chặn gửi lặp.
+- [ ] Hỗ trợ bàn phím, focus visible, label, alt text và reduced-motion.
+- [ ] Giảm CSS chồng lặp trong `premium.css`; xác minh thứ tự override trước khi tách file.
+- [ ] Tối ưu ảnh/video, lazy loading ngoài màn hình và tránh layout shift; đo thay vì tự công bố điểm hiệu năng.
+
+## P2 — hoàn thiện nghiệp vụ và triển khai
+
+- [ ] Kiểm kê phương thức thanh toán đang có; phân biệt rõ QR demo với thanh toán thực. Chỉ tích hợp cổng thật khi có yêu cầu và môi trường sandbox phù hợp.
+- [ ] Xác định nhu cầu quản trị sản phẩm/tồn kho/đơn; chưa thấy Admin controller trong bộ source hiện tại.
+- [ ] Chuyển từ EnsureCreated sang EF migrations có kế hoạch khi schema cần nâng cấp; không xóa DB người dùng để áp dụng thay đổi.
+- [ ] Bổ sung test có ý nghĩa cho phí ship, voucher, phân quyền đơn và cạnh tranh tồn kho.
+- [ ] Thiết lập CI restore/build/test sau khi repo được tạo, không khai báo test pass khi chưa chạy.
+- [ ] Chuẩn bị cấu hình deploy, HTTPS, secret và database production; thực hiện deploy khi người dùng yêu cầu.
+
+## Tiêu chí hoàn thành vòng cải thiện đầu
+
+- Build thành công và website chạy được với database demo.
+- Có ảnh trước/sau ở desktop/mobile và kết quả kiểm tra luồng mua hàng.
+- Không làm mất ảnh/video, không thay cấu trúc backend ngoài phạm vi cần thiết.
+- README/TODO phản ánh đúng kết quả; các mục chưa chạy giữ trạng thái chưa kiểm chứng.
+- Source trên GitHub khớp commit local; chỉ đánh dấu sau khi kiểm tra remote thành công.
+

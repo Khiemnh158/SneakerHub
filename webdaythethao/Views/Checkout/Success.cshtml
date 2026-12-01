@@ -1,0 +1,23 @@
+@model Order
+@{
+    ViewData["Title"]="Đặt hàng thành công";
+    var method=Model.PaymentMethod switch
+    {
+        PaymentMethod.COD=>"THANH TOÁN KHI NHẬN HÀNG",
+        PaymentMethod.BankTransfer=>"CHUYỂN KHOẢN NGÂN HÀNG",
+        PaymentMethod.BankQr=>"QR NGÂN HÀNG",
+        PaymentMethod.MoMo=>"MOMO DEMO",
+        PaymentMethod.Card=>"THẺ DEMO",
+        _=>Model.PaymentMethod.ToString()
+    };
+}
+<section class="success-v4">
+    <div class="success-v4__mark">✓</div><span class="eyebrow">ORDER CREATED</span><h1>CẢM ƠN<br/><em>BẠN.</em></h1><p>Đơn hàng đã được ghi nhận và tồn kho đã được cập nhật.</p>
+    <div class="success-code"><span>MÃ ĐƠN</span><strong>@Model.OrderCode</strong><small>Hãy lưu mã này để tra cứu đơn.</small></div>
+    <div class="success-info"><div><span>NGƯỜI NHẬN</span><strong>@Model.ReceiverName</strong></div><div><span>TỔNG THANH TOÁN</span><strong>@Model.TotalAmount.ToString("N0")đ</strong></div><div><span>PHƯƠNG THỨC</span><strong>@method</strong></div></div>
+    @if(Model.PaymentMethod==PaymentMethod.BankTransfer){<div class="bank-box-v4"><span>CHUYỂN KHOẢN DEMO</span><strong>SNEAKERHUB DEMO · 0000000000</strong><p>Nội dung: <b>@Model.OrderCode</b> · Không chuyển tiền thật vào thông tin minh họa.</p></div>}
+    @if(Model.PaymentMethod==PaymentMethod.BankQr){<div class="success-payment-demo"><img src="~/images/payment/sneakerhub-demo-qr.png" alt="QR thanh toán demo"/><div><span>QR DEMO</span><strong>@Model.OrderCode</strong><p>QR chỉ mô phỏng luồng thanh toán của bài tập lớn.</p></div></div>}
+    @if(Model.PaymentMethod==PaymentMethod.MoMo){<div class="bank-box-v4"><span>MOMO SANDBOX DEMO</span><strong>ĐƠN @Model.OrderCode</strong><p>Luồng minh họa đã tạo đơn. Tích hợp thanh toán thật cần tài khoản merchant và API MoMo.</p></div>}
+    @if(Model.PaymentMethod==PaymentMethod.Card){<div class="bank-box-v4"><span>CARD PAYMENT DEMO</span><strong>KHÔNG LƯU THÔNG TIN THẺ</strong><p>Phần thẻ trong bài chỉ mô phỏng giao diện cổng thanh toán.</p></div>}
+    <div class="success-actions-v4"><a class="btn btn-dark" asp-controller="Product" asp-action="Index">TIẾP TỤC MUA SẮM →</a>@if(User.Identity?.IsAuthenticated==true){<a class="btn btn-outline" asp-controller="Order" asp-action="MyOrders">ĐƠN HÀNG CỦA TÔI</a>}else{<a class="btn btn-outline" asp-controller="Order" asp-action="Track">TRA CỨU ĐƠN</a>}</div>
+</section>

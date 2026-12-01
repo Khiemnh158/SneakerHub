@@ -1,0 +1,16 @@
+@model Customer
+@{ ViewData["Title"]="Địa chỉ của tôi"; }
+<section class="account-shell container-wide">
+    @await Html.PartialAsync("_AccountNav", "addresses")
+    <div class="account-main-v4">
+        <header class="account-page-head"><span class="eyebrow">DELIVERY BOOK</span><h1>ĐỊA CHỈ<br/><em>CỦA TÔI.</em></h1><p>Chọn địa chỉ mặc định hoặc thêm địa chỉ mới để checkout nhanh hơn.</p></header>
+        <div class="address-layout-v4">
+            <section class="saved-addresses-v4"><div class="account-section-head"><div><span>SAVED</span><h2>ĐỊA CHỈ ĐÃ LƯU</h2></div><small>@Model.Addresses.Count địa chỉ</small></div>
+                @if(Model.Addresses.Any()){
+                    <div class="address-card-list">@foreach(var a in Model.Addresses.OrderByDescending(x=>x.IsDefault).ThenByDescending(x=>x.Id)){<article class="address-card-v4 @(a.IsDefault?"is-default":"")"><div class="address-card-v4__top"><span>@(a.IsDefault?"MẶC ĐỊNH":"ĐÃ LƯU")</span><strong>@a.ReceiverName</strong></div><p>@a.Phone</p><p>@a.Street, @a.Ward, @a.District, @a.Province</p><div class="address-card-v4__actions">@if(!a.IsDefault){<form asp-action="SetDefaultAddress" method="post"><input type="hidden" name="id" value="@a.Id"/><button type="submit">ĐẶT MẶC ĐỊNH</button></form>}<form asp-action="DeleteAddress" method="post"><input type="hidden" name="id" value="@a.Id"/><button class="danger-link" type="submit" onclick="return confirm('Xóa địa chỉ này?')">XÓA</button></form></div></article>}</div>
+                } else {<div class="account-empty-inline"><strong>CHƯA CÓ ĐỊA CHỈ</strong><p>Thêm địa chỉ đầu tiên ở biểu mẫu bên cạnh.</p></div>}
+            </section>
+            <section class="address-add-v4"><span>NEW ADDRESS</span><h2>THÊM ĐỊA CHỈ</h2><form asp-action="AddAddress" method="post"><label><span>NGƯỜI NHẬN</span><input name="ReceiverName" required/></label><label><span>SỐ ĐIỆN THOẠI</span><input name="Phone" required/></label><label><span>SỐ NHÀ, ĐƯỜNG</span><input name="Street" required/></label><div class="address-form-row"><label><span>PHƯỜNG/XÃ</span><input name="Ward" required/></label><label><span>QUẬN/HUYỆN</span><input name="District" required/></label></div><label><span>TỈNH/THÀNH PHỐ</span><input name="Province" required/></label><label class="check-line"><input name="IsDefault" type="checkbox" value="true"/> Đặt làm địa chỉ mặc định</label><button class="btn btn-dark w-full" type="submit">LƯU ĐỊA CHỈ →</button></form></section>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,211 @@
+@model ProductDetailViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = Model.Product.Name;
+    var p = Model.Product;
+    var colors = p.Variants.GroupBy(v => new { v.ColorName, v.ColorHex }).Select(g => g.Key).ToList();
+    var defaultColor = colors.FirstOrDefault()?.ColorName ?? "";
+    var vjson = JsonSerializer.Serialize(p.Variants.Select(v => new { v.Id, v.ColorName, v.ColorHex, v.Size, v.StockQuantity }));
+    var ijson = JsonSerializer.Serialize(p.Images.OrderBy(i => i.DisplayOrder).Select(i => new { i.ImageUrl, i.ColorName, i.AltText }));
+    var approvedReviews = p.Reviews.Where(r => r.IsApproved).OrderByDescending(r => r.CreatedAt).ToList();
+    var avg = approvedReviews.Any() ? approvedReviews.Average(r => r.Rating) : 0;
+    var reviewCount = approvedReviews.Count;
+    var backUrl = Model.ReturnUrl ?? Url.Action("Index", "Product", new { category = p.Category.Slug }) ?? "/Product";
+    var detailReturnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<div class="detail-page" data-product-detail>
+    <div class="detail-nav-strip">
+        <a class="detail-back" href="@backUrl">← QUAY LẠI DANH SÁCH</a>
+        <div class="detail-product-nav">
+            @if (Model.PreviousProduct is not null)
+            {
+                <a asp-controller="Product" asp-action="Detail" asp-route-slug="@Model.PreviousProduct.Slug" asp-route-returnUrl="@Model.ReturnUrl">← @Model.PreviousProduct.Name</a>
+            }
+            @if (Model.NextProduct is not null)
+            {
+                <a asp-controller="Product" asp-action="Detail" asp-route-slug="@Model.NextProduct.Slug" asp-route-returnUrl="@Model.ReturnUrl">@Model.NextProduct.Name →</a>
+            }
+        </div>
+    </div>
+
+    <div class="detail-shell">
+        <section class="detail-gallery" data-gallery aria-label="Thư viện ảnh sản phẩm">
+            @foreach (var image in p.Images.Where(i => i.ColorName == defaultColor).OrderBy(i => i.DisplayOrder))
+            {
+                <div class="gallery-cell">
+                    <img src="@image.ImageUrl" alt="@image.AltText" />
+                    <span class="gallery-zoom-hint">DI CHUỘT ĐỂ PHÓNG TO CHI TIẾT</span>
+                </div>
+            }
+        </section>
+
+        <aside class="detail-buybox">
+            <div class="detail-buybox__inner">
+                <div class="detail-breadcrumbs">
+                    <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    <span>/</span>
+                    <a asp-controller="Product" asp-action="Index" asp-route-category="@p.Category.Slug">@p.Category.Name</a>
+                    <span>/</span>
+                    <span>@p.Name</span>
+                </div>
+
+                <div class="detail-kicker-row">
+                    <span class="detail-brand">@p.Brand.Name</span>
+                    @if (p.IsNew) { <span class="detail-new">NEW</span> }
+                </div>
+
+                <h1>@p.Name</h1>
+                <p class="detail-short">@p.ShortDescription</p>
+
+                <div class="detail-price-row">
+                    <div class="detail-price">
+                        @if (p.SalePrice.HasValue)
+                        {
+                            <strong>@p.SalePrice.Value.ToString("N0")đ</strong>
+                            <del>@p.BasePrice.ToString("N0")đ</del>
+                        }
+                        else { <strong>@p.BasePrice.ToString("N0")đ</strong> }
+                    </div>
+                    <a class="rating-line" href="#reviews">
+                        @if (avg > 0) { <span>★ @avg.ToString("0.0")</span><small>@reviewCount đánh giá</small> }
+                        else { <span>☆ Mới</span><small>Chưa có đánh giá</small> }
+                    </a>
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <div class="option-block option-block--color">
+                    <div class="option-title"><span>MÀU SẮC</span><strong data-color-label>@defaultColor</strong></div>
+                    <div class="color-options">
+                        @foreach (var c in colors)
+                        {
+                            <button type="button" class="color-swatch @(c.ColorName == defaultColor ? "active" : "")" data-color="@c.ColorName" style="--swatch:@c.ColorHex" aria-label="Màu @c.ColorName" aria-pressed="@(c.ColorName == defaultColor ? "true" : "false")"><span></span></button>
+                        }
+                    </div>
+                </div>
+
+                <div class="option-block option-block--size">
+                    <div class="option-title"><span>CHỌN KÍCH CỠ</span><a href="#size-guide" data-size-guide-link>Hướng dẫn chọn size ↓</a></div>
+                    <div class="size-grid" data-size-grid></div>
+                    <div class="stock-note" data-stock-note>Chọn size để kiểm tra tồn kho.</div>
+                </div>
+
+                <form asp-controller="Cart" asp-action="Add" method="post" class="detail-add-form" data-add-form>
+                    <input type="hidden" name="variantId" data-variant-id />
+                    <input type="hidden" name="quantity" value="1" />
+                    <input type="hidden" name="returnUrl" value="@detailReturnUrl" />
+                    <button class="btn btn-dark add-cart-btn" disabled data-add-button>CHỌN SIZE ĐỂ THÊM VÀO GIỎ</button>
+                </form>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-controller="Wishlist" asp-action="Toggle" method="post" data-wishlist-form>
+                        <input type="hidden" name="productId" value="@p.Id" />
+                        <input type="hidden" name="returnUrl" value="@detailReturnUrl" />
+                        <button class="wishlist-btn @(Model.IsWishlisted ? "is-saved" : "")" type="submit" aria-pressed="@(Model.IsWishlisted ? "true" : "false")">
+                            <span class="wishlist-heart">@(Model.IsWishlisted ? "♥" : "♡")</span>
+                            <span>@(Model.IsWishlisted ? "ĐÃ LƯU YÊU THÍCH" : "THÊM VÀO YÊU THÍCH")</span>
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a class="wishlist-btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@detailReturnUrl"><span class="wishlist-heart">♡</span><span>ĐĂNG NHẬP ĐỂ LƯU YÊU THÍCH</span></a>
+                }
+
+                <div class="benefit-list">
+                    <div><span>01</span><p><b>Miễn phí vận chuyển</b><small>Cho đơn từ 2.000.000đ.</small></p></div>
+                    <div><span>02</span><p><b>Đổi size dễ dàng</b><small>Đổi size theo điều kiện hỗ trợ của cửa hàng.</small></p></div>
+                    <div><span>03</span><p><b>Tồn kho theo biến thể</b><small>Mỗi màu và size có số lượng riêng.</small></p></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<section class="product-story container-wide">
+    <div class="product-story__heading"><span class="eyebrow eyebrow--dark">PRODUCT / DETAILS</span><h2>ĐƯỢC THIẾT KẾ<br />ĐỂ CHUYỂN ĐỘNG.</h2></div>
+    <div class="product-story__copy">
+        <div><h3>THÔNG TIN SẢN PHẨM</h3><p>@p.Description</p></div>
+        <div><h3>CHỌN THEO MỤC ĐÍCH</h3><p>@p.Category.Name · @p.Sport. Ưu tiên cảm giác vừa chân, độ ổn định và nhu cầu sử dụng thực tế thay vì chỉ chọn theo ngoại hình.</p></div>
+    </div>
+</section>
+
+<section id="size-guide" class="size-guide-section container-wide">
+    <div class="size-guide-head"><div><span class="eyebrow eyebrow--dark">FIT GUIDE</span><h2>HƯỚNG DẪN CHỌN SIZE</h2></div><p>Đo chiều dài bàn chân từ gót đến đầu ngón dài nhất rồi đối chiếu bảng dưới đây.</p></div>
+    <div class="size-guide-grid">
+        <div class="size-measure-steps">
+            <article><span>01</span><div><strong>ĐẶT CHÂN LÊN GIẤY</strong><p>Đứng thẳng và dồn trọng lượng tự nhiên lên bàn chân.</p></div></article>
+            <article><span>02</span><div><strong>ĐÁNH DẤU HAI ĐẦU</strong><p>Đánh dấu điểm gót và đầu ngón chân dài nhất.</p></div></article>
+            <article><span>03</span><div><strong>ĐO THEO CM</strong><p>Đo khoảng cách giữa hai điểm và dùng số đo lớn hơn nếu hai chân lệch nhau.</p></div></article>
+        </div>
+        <div class="size-table-wrap">
+            <table class="size-table">
+                <thead><tr><th>Chiều dài bàn chân</th><th>Size gợi ý</th></tr></thead>
+                <tbody>
+                    <tr><td>23.5 cm</td><td>38</td></tr><tr><td>24.0 cm</td><td>39</td></tr><tr><td>24.5 cm</td><td>40</td></tr><tr><td>25.0 cm</td><td>40.5</td></tr>
+                    <tr><td>25.5 cm</td><td>41</td></tr><tr><td>26.0 cm</td><td>42</td></tr><tr><td>26.5 cm</td><td>42.5</td></tr><tr><td>27.0 cm</td><td>43</td></tr><tr><td>27.5 cm</td><td>44</td></tr>
+                </tbody>
+            </table>
+            <div class="size-disclaimer"><strong>Lưu ý</strong><p>Bảng size chỉ mang tính gợi ý. Form giày, độ rộng bàn chân, tất sử dụng và thiết kế từng dòng sản phẩm có thể làm kích cỡ phù hợp khác nhau. Khi có điều kiện, nên thử trực tiếp trước khi quyết định.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section detail-related container-wide">
+    <div class="section-head section-head--large"><div><span class="eyebrow eyebrow--dark">MORE TO EXPLORE</span><h2>BẠN CÓ THỂ SẼ THÍCH</h2></div><a class="text-link" asp-controller="Product" asp-action="Index">XEM TẤT CẢ →</a></div>
+    <div class="product-rail product-rail--premium">@foreach (var x in Model.RelatedProducts) { @await Html.PartialAsync("_ProductCard", x) }</div>
+</section>
+
+<section id="reviews" class="reviews reviews--premium container-wide">
+    <div class="reviews-head">
+        <div><span class="eyebrow eyebrow--dark">REAL FEEDBACK</span><h2>ĐÁNH GIÁ SẢN PHẨM</h2></div>
+        <div class="reviews-score"><strong>@(avg > 0 ? avg.ToString("0.0") : "—")</strong><span>/ 5</span><small>@reviewCount đánh giá từ khách đã mua</small></div>
+    </div>
+
+    @if (Model.CanReview)
+    {
+        <form asp-controller="Review" asp-action="Add" method="post" class="review-form review-form--premium">
+            <input type="hidden" name="productId" value="@p.Id" />
+            <input type="hidden" name="slug" value="@p.Slug" />
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+            <div class="review-form-title"><strong>@(Model.ExistingReview is null ? "VIẾT ĐÁNH GIÁ CỦA BẠN" : "CẬP NHẬT ĐÁNH GIÁ")</strong><span>Chỉ mở cho khách có đơn hàng đã hoàn thành.</span></div>
+            <label>SỐ SAO
+                <select name="rating">
+                    @for (var star = 5; star >= 1; star--)
+                    {
+                        var label = star==5?"Tuyệt vời":star==4?"Tốt":star==3?"Ổn":star==2?"Chưa tốt":"Không hài lòng";
+                        if (Model.ExistingReview?.Rating == star) { <option value="@star" selected>@star - @label</option> }
+                        else { <option value="@star">@star - @label</option> }
+                    }
+                </select>
+            </label>
+            <label>NHẬN XÉT<textarea name="content" required maxlength="1000" placeholder="Chia sẻ trải nghiệm thật của bạn...">@Model.ExistingReview?.Content</textarea></label>
+            <button class="btn btn-dark">@(Model.ExistingReview is null ? "GỬI ĐÁNH GIÁ →" : "LƯU ĐÁNH GIÁ →")</button>
+        </form>
+    }
+    else
+    {
+        <div class="review-locked">
+            <div><span>VERIFIED BUYER</span><strong>ĐÁNH GIÁ SAU KHI MUA</strong><p>@Model.ReviewMessage</p></div>
+            @if (User.Identity?.IsAuthenticated != true) { <a class="btn btn-outline" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@detailReturnUrl">ĐĂNG NHẬP →</a> }
+            else { <a class="btn btn-outline" asp-controller="Order" asp-action="MyOrders">XEM ĐƠN HÀNG →</a> }
+        </div>
+    }
+
+    <div class="review-list review-list--premium">
+        @if (!approvedReviews.Any()) { <div class="review-empty"><strong>CHƯA CÓ ĐÁNH GIÁ</strong><p>Đánh giá sẽ xuất hiện khi khách đã mua và đơn hàng hoàn thành.</p></div> }
+        @foreach (var r in approvedReviews)
+        {
+            <article><div class="review-user"><strong>@r.Customer.FullName</strong><span>ĐÃ MUA HÀNG</span></div><div class="review-stars">@(new string('★', r.Rating))</div><p>@r.Content</p><small>@r.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</small></article>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        window.productVariants = @Html.Raw(vjson);
+        window.productImages = @Html.Raw(ijson);
+    </script>
+}

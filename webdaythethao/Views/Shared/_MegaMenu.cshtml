@@ -1,0 +1,19 @@
+@model string
+@{ var label = Model == "Nu" ? "NỮ" : Model == "TreEm" ? "TRẺ EM" : "NAM"; }
+<div class="mega-inner container-wide">
+    <div class="mega-column mega-featured">
+        <h5>NỔI BẬT</h5>
+        <a class="mega-all" asp-controller="Product" asp-action="Index" asp-route-gender="@Model">TẤT CẢ GIÀY @label →</a>
+        <a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-sort="new">Hàng mới về</a>
+        <a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-sort="best">Bán chạy nhất</a>
+        <a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-maxPrice="3000000">Sale</a>
+        <div class="mega-trend"><span>ĐANG HOT</span><b>Running 2026</b></div>
+    </div>
+    <div class="mega-column"><h5>LOẠI GIÀY</h5><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-category="running">Giày chạy bộ</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-category="football">Giày bóng đá</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-category="basketball">Giày bóng rổ</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-category="lifestyle">Giày Lifestyle</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-category="training">Giày Training</a></div>
+    <div class="mega-column"><h5>THỂ THAO</h5><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-sport="Running">Running</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-sport="Football">Football</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-sport="Basketball">Basketball</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-sport="Training">Training</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-sport="Tennis">Tennis</a></div>
+    <div class="mega-column"><h5>THƯƠNG HIỆU</h5><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-brand="nike">Nike</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-brand="adidas">Adidas</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-brand="puma">Puma</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-brand="new-balance">New Balance</a><a asp-controller="Product" asp-action="Index" asp-route-gender="@Model" asp-route-brand="asics">ASICS</a></div>
+    <a class="mega-promo" asp-controller="Product" asp-action="Index" asp-route-gender="@Model">
+        <div class="mega-promo__media"><img src="/images/products/real/white-pink.webp" alt="Giày nổi bật" /></div>
+        <span>NEW SEASON / @label</span><strong>FIND YOUR NEXT PAIR</strong><b>KHÁM PHÁ →</b>
+    </a>
+</div>
