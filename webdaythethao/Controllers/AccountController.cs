@@ -47,7 +47,7 @@ public class AccountController : Controller
     }
 
     [HttpGet]
-    public IActionResult Register() => View(new RegisterViewModel());
+    public IActionResult Register(string? returnUrl = null) => View(new RegisterViewModel { ReturnUrl = returnUrl });
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel m)
@@ -67,7 +67,9 @@ public class AccountController : Controller
         await SignIn(c, true);
         await cart.MergeGuestCartToCustomerAsync(c.Id);
         TempData["Success"] = "Đăng ký thành công. Chào mừng bạn đến SneakerHub!";
-        return RedirectToAction(nameof(Profile));
+        return !string.IsNullOrWhiteSpace(m.ReturnUrl) && Url.IsLocalUrl(m.ReturnUrl)
+            ? Redirect(m.ReturnUrl)
+            : RedirectToAction(nameof(Profile));
     }
 
     [Authorize, HttpPost, ValidateAntiForgeryToken]

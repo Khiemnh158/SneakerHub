@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using webdaythethao.Data;
@@ -22,6 +23,7 @@ public class CheckoutController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Customer")]
     public async Task<IActionResult> Index()
     {
         var summary = await cart.GetSummaryAsync();
@@ -65,6 +67,7 @@ public class CheckoutController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = "Customer")]
     public async Task<IActionResult> Index(CheckoutViewModel model)
     {
         var summary = await cart.GetSummaryAsync();

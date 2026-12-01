@@ -1,26 +1,20 @@
 @model RegisterViewModel
-@{ ViewData["Title"]="Đăng ký"; }
-<section class="auth-v4 auth-v4--register">
-    <div class="auth-v4__form">
-        <div class="auth-form-inner">
-            <a class="auth-back" asp-controller="Home" asp-action="Index">← TRANG CHỦ</a>
-            <span class="eyebrow">JOIN SNEAKERHUB</span>
-            <h1>TẠO TÀI<br/>KHOẢN.</h1>
-            <p class="auth-lead">Một tài khoản cho giỏ hàng, địa chỉ, yêu thích và lịch sử đơn.</p>
-            <form method="post" class="auth-form-v4 auth-form-v4--register">
-                <div asp-validation-summary="ModelOnly" class="validation"></div>
-                <label><span>HỌ VÀ TÊN</span><input asp-for="FullName" placeholder="Nguyễn Văn A"/><small asp-validation-for="FullName"></small></label>
-                <label><span>EMAIL</span><input asp-for="Email" placeholder="you@example.com"/><small asp-validation-for="Email"></small></label>
-                <label><span>SỐ ĐIỆN THOẠI</span><input asp-for="Phone" placeholder="09xxxxxxxx"/><small asp-validation-for="Phone"></small></label>
-                <label><span>MẬT KHẨU</span><input asp-for="Password" placeholder="Tối thiểu 6 ký tự"/><small asp-validation-for="Password"></small></label>
-                <label><span>NHẬP LẠI MẬT KHẨU</span><input asp-for="ConfirmPassword" placeholder="Nhập lại mật khẩu"/><small asp-validation-for="ConfirmPassword"></small></label>
-                <button class="btn btn-dark auth-main-btn" type="submit">ĐĂNG KÝ MIỄN PHÍ →</button>
-            </form>
-            <div class="auth-switch-v4"><span>ĐÃ LÀ THÀNH VIÊN?</span><a asp-action="Login">ĐĂNG NHẬP →</a></div>
-        </div>
-    </div>
-    <div class="auth-v4__visual auth-register-visual">
-        <div class="auth-visual-copy"><span>MOVE WITH US</span><h2>JOIN THE<br/><em>MOVEMENT.</em></h2><p>Tìm đôi giày phù hợp cho từng bước chạy, trận đấu và phong cách của bạn.</p></div>
-        <img src="/images/campaigns/auth-shoe.svg" alt="SneakerHub shoe"/>
-    </div>
+@{ ViewData["Title"]="Tạo tài khoản"; }
+<section class="member-scene member-scene--register">
+    <div class="member-scene__art"><div class="member-scene__headline"><span class="cinema-kicker">EVERY STEP IS A NEW STORY</span><h2>Phong cách riêng.<br/><em>Bắt đầu từ đây.</em></h2></div><img src="/images/showcase/air270.webp" alt="Nike Air Max 270 White" width="1600" height="2000"/><div class="member-art-footer"><span>SNEAKERHUB / MEMBER</span><p>Yêu thích. Lưu lại. Tiếp tục chuyển động.</p></div></div>
+    <div class="member-scene__form"><div class="member-form-inner">
+        <a class="member-back" asp-controller="Product" asp-action="Index">Tiếp tục khám phá cửa hàng</a>
+        <nav class="member-tabs" aria-label="Tài khoản"><a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Đăng nhập</a><a class="active" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl" aria-current="page">Tạo tài khoản</a></nav>
+        <span class="cinema-kicker">GIA NHẬP SNEAKERHUB</span><h1>Câu chuyện của bạn.<br/>Đôi giày của bạn.</h1><p class="member-lead">Một tài khoản cho giỏ hàng, yêu thích và những hành trình tiếp theo.</p>
+        <form asp-action="Register" method="post" class="member-form" data-member-form>
+            <input asp-for="ReturnUrl" type="hidden"/>
+            <div asp-validation-summary="ModelOnly" class="validation member-validation" role="alert"></div>
+            <div class="member-field"><label asp-for="FullName">Họ và tên</label><input asp-for="FullName" autocomplete="name" placeholder="Họ và tên của bạn" required/><span asp-validation-for="FullName"></span></div>
+            <div class="member-field"><label asp-for="Email">Email</label><input asp-for="Email" type="email" autocomplete="email" placeholder="ban@example.com" required/><span asp-validation-for="Email"></span></div>
+            <div class="member-field"><label asp-for="Phone">Số điện thoại</label><input asp-for="Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại của bạn" required/><span asp-validation-for="Phone"></span></div>
+            <div class="member-password-row"><div class="member-field"><label asp-for="Password">Mật khẩu</label><div class="member-password"><input asp-for="Password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" minlength="6" required/><button type="button" data-password-toggle="Password" aria-controls="Password" aria-pressed="false">Hiện</button></div><span asp-validation-for="Password"></span></div><div class="member-field"><label asp-for="ConfirmPassword">Nhập lại mật khẩu</label><input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required/><span asp-validation-for="ConfirmPassword"></span></div></div>
+            <button class="cinema-button cinema-button--light member-submit" type="submit" data-submit-label="Đang tạo tài khoản…">Tạo tài khoản</button>
+        </form>
+        <p class="member-switch">Đã là thành viên? <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Đăng nhập</a></p><a class="member-help" asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a>
+    </div></div>
 </section>

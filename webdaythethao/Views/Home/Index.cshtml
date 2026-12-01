@@ -1,112 +1,64 @@
 @model HomeViewModel
-@{ ViewData["Title"] = "Giày thể thao đa thương hiệu"; }
-
-<section class="hero-video-v7">
-    <video autoplay muted loop playsinline poster="/images/editorial/adidas-hero-poster.webp" data-autoplay-video data-hero-video>
-        <source src="/videos/adidas-hero.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-video-v7__shade"></div>
-    <div class="hero-video-v7__content container-wide reveal">
-        <span class="eyebrow">SPRING / SUMMER 2026</span>
-        <h1>CHOOSE YOUR SHOES.<br/><em>CHOOSE YOUR JOURNEY.</em></h1>
-        <p>Một đôi giày tốt không chỉ bảo vệ đôi chân, mà còn tự hào đồng hành cùng bạn vươn tới những thành công mới.</p>
-        <div class="hero-actions">
-            <a class="btn btn-light" asp-controller="Product" asp-action="Index" asp-route-gender="Nam">MUA NGAY →</a>
-            <a class="btn btn-ghost-light" asp-controller="Product" asp-action="Index" asp-route-gender="Nu">MUA NGAY →</a>
-        </div>
+@{
+    ViewData["Title"] = "Chuyển động theo cách của bạn";
+}
+<section class="cinema-hero" data-showcase aria-label="Giới thiệu bộ sưu tập giày">
+    <div class="cinema-hero__grain" aria-hidden="true"></div>
+    <div class="cinema-hero__intro">
+        <span class="cinema-kicker">SNEAKERHUB · THE CURATED EDIT</span>
+        <h1>Không chỉ một đôi giày.<br/><em>Một dấu ấn riêng.</em></h1>
+        <p>Cho những bước chân không ngừng khác biệt.</p>
     </div>
-    <div class="hero-video-v7__label"><b>BUILT FOR YOUR MOVE</b><span>RUN / TRAIN / MATCH / STREET</span></div>
-    <button class="video-sound" type="button" data-video-mute data-video-target="hero" aria-label="Bật âm thanh"><span>⌁</span><b>ÂM THANH</b></button>
-    <div class="hero-v2__ticker"><span>RUNNING</span><i>◆</i><span>FOOTBALL</span><i>◆</i><span>BASKETBALL</span><i>◆</i><span>LIFESTYLE</span><i>◆</i><span>TRAINING</span></div>
+    <div class="shoe-theatre" data-shoe-theatre>
+        <div class="shoe-theatre__halo" aria-hidden="true"></div>
+        <img class="theatre-shoe theatre-shoe--left" src="/images/showcase/air270.webp" alt="Nike Air Max 270 màu trắng" width="1600" height="2000" />
+        <img class="theatre-shoe theatre-shoe--right" src="/images/showcase/p6000.webp" alt="Nike P-6000 Metallic Silver" width="1600" height="2000" />
+        <img class="theatre-shoe theatre-shoe--main" src="/images/showcase/dn8.webp" alt="Nike Air Max Dn8 Black Hyper Crimson" width="1600" height="2000" fetchpriority="high" />
+        <span class="theatre-floor" aria-hidden="true"></span>
+    </div>
+    <div class="hero-edit-caption"><span data-edit-name>NIKE AIR MAX DN8</span><span>STUDIO SELECTION / 2026</span></div>
+    <div class="cinema-hero__actions">
+        <a class="cinema-button cinema-button--light" href="#shop">Khám phá cửa hàng</a>
+        <a class="cinema-text-link" asp-controller="Product" asp-action="Index">Xem tất cả giày <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cinema-hero__bottom"><span>Cuộn để khám phá <span aria-hidden="true">↓</span></span><div class="edit-picker" aria-label="Chọn mẫu trình diễn"><button type="button" class="is-active" data-edit="0" aria-pressed="true">Air Max Dn8</button><button type="button" data-edit="1" aria-pressed="false">Air Max 270</button><button type="button" data-edit="2" aria-pressed="false">P-6000</button></div><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Dừng chuyển động</button></div>
 </section>
-
-<section class="section section--products container-wide">
-    <div class="section-head section-head--large">
-        <div><span class="eyebrow eyebrow--dark">SHOP THE MOMENT</span><h2>HÀNG ĐANG NỔI</h2></div>
-        <a class="text-link" asp-controller="Product" asp-action="Index">XEM TẤT CẢ →</a>
-    </div>
-    <div class="chip-row chip-row--premium">
-        <a class="chip active" asp-controller="Product" asp-action="Index" asp-route-sort="best">BÁN CHẠY</a>
-        <a class="chip" asp-controller="Product" asp-action="Index" asp-route-category="running">RUNNING</a>
-        <a class="chip" asp-controller="Product" asp-action="Index" asp-route-category="football">FOOTBALL</a>
-        <a class="chip" asp-controller="Product" asp-action="Index" asp-route-category="lifestyle">LIFESTYLE</a>
-    </div>
-    <div class="product-rail product-rail--premium">
-        @foreach (var p in Model.FeaturedProducts) { @await Html.PartialAsync("_ProductCard", p) }
-    </div>
+<section class="cinema-manifesto" data-scene>
+    <span class="cinema-kicker">ĐƯỢC CHỌN CHO TỪNG CHUYỂN ĐỘNG</span>
+    <h2>Phong cách bắt đầu<br/>từ <em>bước chân của bạn.</em></h2>
+    <div class="manifesto-notes"><p>Chạy những cung đường mới.<br/>Bước ra phố với dấu ấn riêng.<br/>Tìm đôi giày dành cho nhịp sống của bạn.</p><a asp-controller="Product" asp-action="Index" class="cinema-outline-link">Tìm đôi giày của bạn</a></div>
 </section>
-
-<section class="section container-wide discover-v2">
-    <div class="section-head section-head--large"><div><span class="eyebrow eyebrow--dark">FIND YOUR GAME</span><h2>DISCOVER YOUR NEXT PAIR</h2></div></div>
-    <div class="discover-grid discover-grid--premium discover-real-v7">
-        <a class="discover-card--premium" asp-controller="Product" asp-action="Index" asp-route-category="running">
-            <img src="/images/products/real/multi-running.webp" alt="Giày chạy bộ" />
-            <span class="discover-season">SUMMER RUN 26</span><span class="discover-kicker">DAILY / SPEED / TRAIL</span><strong>RUNNING</strong><b>KHÁM PHÁ →</b>
-        </a>
-        <a class="discover-card--premium" asp-controller="Product" asp-action="Index" asp-route-category="football">
-            <img src="/images/products/real/black-orange.webp" alt="Giày bóng đá" />
-            <span class="discover-season">MATCH DAY 26</span><span class="discover-kicker">GRASS / TURF / FUTSAL</span><strong>FOOTBALL</strong><b>KHÁM PHÁ →</b>
-        </a>
-        <a class="discover-card--premium" asp-controller="Product" asp-action="Index" asp-route-category="basketball">
-            <img src="/images/products/real/nike-brand.webp" alt="Giày bóng rổ" />
-            <span class="discover-season">COURT NIGHT 26</span><span class="discover-kicker">COURT / PERFORMANCE</span><strong>BASKETBALL</strong><b>KHÁM PHÁ →</b>
-        </a>
-        <a class="discover-card--premium" asp-controller="Product" asp-action="Index" asp-route-category="lifestyle">
-            <img src="/images/products/real/adidas-brand.webp" alt="Giày lifestyle" />
-            <span class="discover-season">CITY ROTATION 26</span><span class="discover-kicker">EVERYDAY / STREET</span><strong>LIFESTYLE</strong><b>KHÁM PHÁ →</b>
-        </a>
+<section id="shop" class="cinema-shop container-wide" aria-labelledby="shop-heading">
+    <div class="cinema-section-heading"><div><span class="cinema-kicker">DÀNH CHO BẠN</span><h2 id="shop-heading">Chọn cách bạn bước.</h2></div><p>Mọi phong cách. Mọi chuyển động.</p></div>
+    <div class="audience-grid">
+        <a class="audience-card" asp-controller="Product" asp-action="Index" asp-route-gender="Nam"><img src="/images/products/real/nike-brand.webp" alt="Giày thể thao nam" loading="lazy"/><div><span>HIỆU NĂNG & PHONG CÁCH</span><h3>Nam</h3><b>Khám phá giày nam <i aria-hidden="true">↗</i></b></div></a>
+        <a class="audience-card" asp-controller="Product" asp-action="Index" asp-route-gender="Nu"><img src="/images/products/real/adidas-brand.webp" alt="Giày lifestyle nữ" loading="lazy"/><div><span>CHUYỂN ĐỘNG THEO CÁCH RIÊNG</span><h3>Nữ</h3><b>Khám phá giày nữ <i aria-hidden="true">↗</i></b></div></a>
+        <a class="audience-card audience-card--kids" asp-controller="Product" asp-action="Index" asp-route-gender="TreEm"><img src="/images/products/real/converse-brand.webp" alt="Bộ sưu tập giày dành cho trẻ em" loading="lazy"/><div><span>CHO NHỮNG BƯỚC KHÁM PHÁ</span><h3>Trẻ em</h3><b>Khám phá giày trẻ em <i aria-hidden="true">↗</i></b></div></a>
     </div>
 </section>
-
-<section class="video-campaign video-campaign--premium video-campaign-v7">
-    <video autoplay muted loop playsinline poster="/images/editorial/nike-campaign-poster.webp" data-autoplay-video data-campaign-video>
-        <source src="/videos/nike-campaign.mp4" type="video/mp4" />
-    </video>
-    <div class="video-shade"></div>
-    <div class="video-overlay container-wide">
-        <span class="eyebrow">SNEAKERHUB / CAMPAIGN 2026</span>
-        <h2>MOVE<br/>YOUR WAY.</h2>
-        <p>Từ chạy bộ hằng ngày đến luyện tập và thi đấu, luôn có một đôi giày phù hợp với cách bạn chuyển động.</p>
-        <a class="btn btn-light" asp-controller="Product" asp-action="Index">KHÁM PHÁ NGAY →</a>
+<section class="cinema-products container-wide">
+    <div class="cinema-section-heading"><div><span class="cinema-kicker">THE SELECTION</span><h2>Những đôi giày nổi bật.</h2></div><a asp-controller="Product" asp-action="Index" asp-route-sort="best">Xem bộ sưu tập <span aria-hidden="true">↗</span></a></div>
+    <div class="cinema-product-grid">@foreach(var p in Model.FeaturedProducts.Take(4)){@await Html.PartialAsync("_ProductCard", p)}</div>
+</section>
+<section class="cinema-film" data-scene>
+    <video muted loop playsinline preload="none" poster="/images/editorial/adidas-hero-poster.webp" data-cinema-video aria-label="Adidas lifestyle campaign"><source data-src="/videos/adidas-hero.mp4" type="video/mp4"/></video>
+    <div class="cinema-film__shade"></div><div class="cinema-film__copy"><span class="cinema-kicker">THE EVERYDAY MOVEMENT</span><h2>Từ sân đấu.<br/><em>Đến đường phố.</em></h2><a class="cinema-button cinema-button--light" asp-controller="Product" asp-action="Index" asp-route-category="lifestyle">Khám phá lifestyle</a></div><button type="button" class="film-toggle" data-film-toggle aria-pressed="false">Dừng video</button>
+</section>
+<section class="cinema-sports container-wide">
+    <div class="cinema-section-heading"><div><span class="cinema-kicker">FIND YOUR RHYTHM</span><h2>Mỗi cuộc chơi.<br/>Một lựa chọn.</h2></div><p>Tìm theo mục đích sử dụng.</p></div>
+    <div class="sport-links">
+        @foreach(var sport in new[]{("running","Chạy bộ","Running"),("football","Bóng đá","Football"),("basketball","Bóng rổ","Basketball"),("training","Tập luyện","Training"),("outdoor","Ngoài trời","Outdoor")}){
+            <a asp-controller="Product" asp-action="Index" asp-route-category="@sport.Item1"><span>@sport.Item3</span><h3>@sport.Item2</h3><b aria-hidden="true">↗</b></a>
+        }
     </div>
 </section>
-
-<section class="section container-wide hot-v2">
-    <div class="section-head section-head--large"><div><span class="eyebrow eyebrow--dark">PLAYER-INSPIRED / SEASONAL EDIT</span><h2>WHAT'S HOT</h2></div></div>
-    <div class="hot-grid hot-grid--premium hot-real-v7">
-        <article class="hot-card"><a asp-controller="Product" asp-action="Index" asp-route-brand="nike"><div class="hot-media"><img src="/images/products/real/nike-brand-2.webp" alt="Nike selection"/><span>01</span><i>ATHLETE PICK</i></div><h3>PACE MAKERS</h3><p>Những lựa chọn thiên về tốc độ, phản hồi nhanh và cảm giác thi đấu.</p><b>KHÁM PHÁ NIKE →</b></a></article>
-        <article class="hot-card"><a asp-controller="Product" asp-action="Index" asp-route-brand="adidas"><div class="hot-media"><img src="/images/products/real/adidas-brand-2.webp" alt="Adidas selection"/><span>02</span><i>SEASON EDIT</i></div><h3>ENERGY RETURN</h3><p>Êm, linh hoạt và dễ phối cho lịch chạy lẫn phong cách hằng ngày.</p><b>KHÁM PHÁ ADIDAS →</b></a></article>
-        <article class="hot-card"><a asp-controller="Product" asp-action="Index" asp-route-brand="puma"><div class="hot-media"><img src="/images/products/real/puma-brand.webp" alt="Puma selection"/><span>03</span><i>MATCH DAY</i></div><h3>PLAY FAST</h3><p>Độ bám và sự linh hoạt lấy cảm hứng từ những ngày thi đấu tốc độ cao.</p><b>KHÁM PHÁ PUMA →</b></a></article>
-        <article class="hot-card"><a asp-controller="Product" asp-action="Index" asp-route-brand="new-balance"><div class="hot-media"><img src="/images/products/real/newbalance-brand.webp" alt="New Balance selection"/><span>04</span><i>DAILY ROTATION</i></div><h3>SOFT LANDING</h3><p>Mềm, ổn định và dễ mang trong lịch vận động mỗi ngày.</p><b>KHÁM PHÁ NEW BALANCE →</b></a></article>
-    </div>
+<section class="cinema-detail-story" data-scene>
+    <div class="detail-story-art"><img src="/images/showcase/p6000.webp" alt="Thiết kế Nike P-6000 Metallic Silver" loading="lazy" width="1600" height="2000"/></div>
+    <div class="detail-story-copy"><span class="cinema-kicker">A CLOSER LOOK</span><h2>Khác biệt.<br/>Trong từng<br/><em>chi tiết.</em></h2><p>Đường nét, chất liệu và phối màu. Khám phá phong cách bạn muốn mang theo mỗi ngày.</p><a class="cinema-outline-link" asp-controller="Product" asp-action="Index" asp-route-category="lifestyle">Xem bộ sưu tập lifestyle</a></div>
 </section>
-
-<section class="editorial-split container-wide reveal">
-    <div class="editorial-split__copy">
-        <span class="eyebrow eyebrow--dark">DESIGNED TO MOVE</span>
-        <h2><span>MỘT ĐÔI GIÀY.</span><span>NHIỀU CÁCH</span><span>CHUYỂN ĐỘNG.</span></h2>
-        <p>Từ buổi chạy sáng đến đường phố buổi tối, chọn theo môn thể thao, thương hiệu, size và mức giá phù hợp.</p>
-        <a class="btn btn-dark" asp-controller="Product" asp-action="Index">SHOP ALL SHOES →</a>
-    </div>
-    <div class="editorial-split__visual"><img src="/images/products/real/white-navy.webp" alt="Giày chạy bộ"/><span>FRESH / FAST / EVERYDAY</span></div>
+<section class="cinema-products container-wide">
+    <div class="cinema-section-heading"><div><span class="cinema-kicker">JUST ARRIVED</span><h2>Mới trong bộ sưu tập.</h2></div><a asp-controller="Product" asp-action="Index" asp-route-sort="new">Xem hàng mới <span aria-hidden="true">↗</span></a></div>
+    <div class="cinema-product-grid">@foreach(var p in Model.NewProducts.Take(4)){@await Html.PartialAsync("_ProductCard", p)}</div>
 </section>
-
-<section class="section section--products container-wide">
-    <div class="section-head section-head--large"><div><span class="eyebrow eyebrow--dark">JUST LANDED</span><h2>HÀNG MỚI VỀ</h2></div><a class="text-link" asp-controller="Product" asp-action="Index" asp-route-sort="new">XEM TẤT CẢ →</a></div>
-    <div class="product-rail product-rail--premium">@foreach (var p in Model.NewProducts) { @await Html.PartialAsync("_ProductCard", p) }</div>
-</section>
-
-<section class="brand-band brand-band--premium container-wide">
-    <div class="section-head section-head--large"><div><span class="eyebrow eyebrow--dark">MULTI-BRAND STORE</span><h2>SHOP BY BRAND</h2></div></div>
-    <div class="brand-grid brand-grid--premium">
-        <a asp-controller="Product" asp-action="Index" asp-route-brand="nike"><span>01</span>NIKE</a>
-        <a asp-controller="Product" asp-action="Index" asp-route-brand="adidas"><span>02</span>ADIDAS</a>
-        <a asp-controller="Product" asp-action="Index" asp-route-brand="puma"><span>03</span>PUMA</a>
-        <a asp-controller="Product" asp-action="Index" asp-route-brand="new-balance"><span>04</span>NEW BALANCE</a>
-        <a asp-controller="Product" asp-action="Index" asp-route-brand="asics"><span>05</span>ASICS</a>
-        <a asp-controller="Product" asp-action="Index" asp-route-brand="converse"><span>06</span>CONVERSE</a>
-        <a asp-controller="Product" asp-action="Index" asp-route-brand="vans"><span>07</span>VANS</a>
-    </div>
-</section>
-
-<section class="about-band about-band--premium"><div class="about-inner"><span class="eyebrow">SNEAKERHUB / VIETNAM</span><h2>GIÀY THỂ THAO CHO MỌI CHUYỂN ĐỘNG</h2><p>Từ chạy bộ, bóng đá, bóng rổ đến lifestyle, SneakerHub đưa nhiều thương hiệu vào một trải nghiệm mua sắm duy nhất. Tìm theo hãng, mục đích sử dụng, size và mức giá; kiểm tra tồn kho từng biến thể trước khi thêm vào giỏ.</p><p>Khách vãng lai có thể mua nhanh và tra cứu đơn bằng mã đơn + số điện thoại; thành viên có thêm yêu thích, địa chỉ và lịch sử đơn.</p></div></section>
+<section class="cinema-brands container-wide"><span class="cinema-kicker">NHIỀU THƯƠNG HIỆU. MỘT ĐIỂM ĐẾN.</span><div>@foreach(var b in new[]{("nike","Nike"),("adidas","adidas"),("puma","PUMA"),("new-balance","New Balance"),("asics","ASICS"),("converse","Converse"),("vans","Vans")}){<a asp-controller="Product" asp-action="Index" asp-route-brand="@b.Item1">@b.Item2</a>}</div></section>
+<section class="cinema-film cinema-film--brand" data-scene><video muted loop playsinline preload="none" poster="/images/editorial/nike-campaign-poster.webp" data-cinema-video aria-label="Nike brand story"><source data-src="/videos/nike-campaign.mp4" type="video/mp4"/></video><div class="cinema-film__shade"></div><div class="cinema-film__copy"><span class="cinema-kicker">BEHIND THE MOVEMENT</span><h2>Một biểu tượng.<br/><em>Nhiều thế hệ.</em></h2><a class="cinema-button cinema-button--light" asp-controller="Product" asp-action="Index" asp-route-brand="nike">Khám phá Nike</a></div><button type="button" class="film-toggle" data-film-toggle aria-pressed="false">Dừng video</button></section>

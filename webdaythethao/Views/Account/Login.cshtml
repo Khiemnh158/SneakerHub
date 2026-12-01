@@ -1,25 +1,20 @@
 @model LoginViewModel
-@{ ViewData["Title"]="Đăng nhập"; }
-<section class="auth-v4">
-    <div class="auth-v4__form">
-        <div class="auth-form-inner">
-            <a class="auth-back" asp-controller="Home" asp-action="Index">← TRANG CHỦ</a>
-            <span class="eyebrow">SNEAKERHUB MEMBER</span>
-            <h1>CHÀO MỪNG<br/>TRỞ LẠI.</h1>
-            <p class="auth-lead">Đăng nhập để giữ giỏ hàng, lưu yêu thích và theo dõi đơn nhanh hơn.</p>
-            <form method="post" class="auth-form-v4">
-                <div asp-validation-summary="ModelOnly" class="validation"></div>
-                <input asp-for="ReturnUrl" type="hidden"/>
-                <label><span>EMAIL</span><input asp-for="Email" autocomplete="email" placeholder="you@example.com"/><small asp-validation-for="Email"></small></label>
-                <label><span>MẬT KHẨU</span><input asp-for="Password" autocomplete="current-password" placeholder="••••••••"/><small asp-validation-for="Password"></small></label>
-                <div class="auth-options"><label class="check-line"><input asp-for="RememberMe"/> Ghi nhớ đăng nhập</label><span>Bảo mật bằng cookie đăng nhập</span></div>
-                <button class="btn btn-dark auth-main-btn" type="submit">ĐĂNG NHẬP →</button>
-            </form>
-            <div class="auth-switch-v4"><span>CHƯA CÓ TÀI KHOẢN?</span><a asp-action="Register">TẠO TÀI KHOẢN MIỄN PHÍ →</a></div>
-        </div>
-    </div>
-    <div class="auth-v4__visual auth-login-visual">
-        <div class="auth-visual-copy"><span>MEMBER BENEFITS</span><h2>YOUR PAIR.<br/><em>YOUR MOVE.</em></h2><ul><li>Lưu sản phẩm yêu thích</li><li>Quản lý địa chỉ giao hàng</li><li>Xem & hủy đơn đủ điều kiện</li><li>Đánh giá sản phẩm đã mua</li></ul></div>
-        <img src="/images/campaigns/auth-shoe.svg" alt="SneakerHub shoe"/>
-    </div>
+@{ ViewData["Title"]="Đăng nhập"; var toCheckout = Model.ReturnUrl?.StartsWith("/Checkout", StringComparison.OrdinalIgnoreCase) == true; }
+<section class="member-scene">
+    <div class="member-scene__art"><div class="member-scene__headline"><span class="cinema-kicker">YOUR PAIR. YOUR STORY.</span><h2>Bước theo<br/><em>cách của bạn.</em></h2></div><img src="/images/showcase/p6000.webp" alt="Nike P-6000 Metallic Silver" width="1600" height="2000"/><div class="member-art-footer"><span>SNEAKERHUB / MEMBER</span><p>Một nơi cho những đôi yêu thích.</p></div></div>
+    <div class="member-scene__form"><div class="member-form-inner">
+        <a class="member-back" asp-controller="Product" asp-action="Index">Tiếp tục khám phá cửa hàng</a>
+        <nav class="member-tabs" aria-label="Tài khoản"><a class="active" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl" aria-current="page">Đăng nhập</a><a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Tạo tài khoản</a></nav>
+        <span class="cinema-kicker">CHÀO MỪNG TRỞ LẠI</span><h1>Đôi giày tiếp theo<br/>đang chờ bạn.</h1>
+        <p class="member-lead">@(toCheckout ? "Đăng nhập để thanh toán. Giỏ hàng của bạn vẫn được giữ nguyên." : "Lưu những đôi yêu thích, theo dõi đơn hàng và tiếp tục mua sắm.")</p>
+        <form asp-action="Login" method="post" class="member-form" data-member-form>
+            <input asp-for="ReturnUrl" type="hidden"/>
+            <div asp-validation-summary="ModelOnly" class="validation member-validation" role="alert"></div>
+            <div class="member-field"><label asp-for="Email">Email</label><input asp-for="Email" type="email" autocomplete="email" placeholder="ban@example.com" required/><span asp-validation-for="Email"></span></div>
+            <div class="member-field"><label asp-for="Password">Mật khẩu</label><div class="member-password"><input asp-for="Password" autocomplete="current-password" placeholder="Nhập mật khẩu của bạn" required/><button type="button" data-password-toggle="Password" aria-controls="Password" aria-pressed="false">Hiện</button></div><span asp-validation-for="Password"></span></div>
+            <label class="member-remember"><input asp-for="RememberMe"/> Ghi nhớ đăng nhập</label>
+            <button class="cinema-button cinema-button--light member-submit" type="submit" data-submit-label="Đang đăng nhập…">@(toCheckout ? "Đăng nhập & tiếp tục thanh toán" : "Đăng nhập")</button>
+        </form>
+        <p class="member-switch">Lần đầu đến SneakerHub? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Tạo tài khoản</a></p><a class="member-help" asp-controller="Support" asp-action="Index">Bạn cần hỗ trợ?</a>
+    </div></div>
 </section>

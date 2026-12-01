@@ -17,4 +17,5 @@
 **/appsettings.Local.json
 **/appsettings.*.Local.json
 artifacts/
+/work/
 

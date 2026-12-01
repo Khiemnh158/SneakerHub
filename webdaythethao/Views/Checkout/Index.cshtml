@@ -4,7 +4,6 @@
     <div class="checkout-v4__main">
         <div class="checkout-v4__top"><a asp-controller="Cart" asp-action="Index">← GIỎ HÀNG</a><span>SECURE CHECKOUT</span></div>
         <header class="checkout-title"><span class="eyebrow eyebrow--dark">FINAL STEP</span><h1>THANH<br/><em>TOÁN.</em></h1><p>Kiểm tra địa chỉ để hệ thống tự tính phí giao hàng, sau đó chọn phương thức thanh toán phù hợp.</p></header>
-        @if(User.Identity?.IsAuthenticated!=true){<div class="guest-checkout-banner"><div><span>GUEST CHECKOUT</span><strong>KHÔNG CẦN TÀI KHOẢN</strong></div><p>Sau khi đặt, dùng mã đơn + số điện thoại để tra cứu.</p><a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Checkout">ĐĂNG NHẬP →</a></div>}
         @if(User.Identity?.IsAuthenticated==true && Model.SavedAddresses.Any()){
             <section class="checkout-step checkout-address-picker"><div class="checkout-step__head"><span>01</span><div><small>SAVED DELIVERY</small><h2>CHỌN ĐỊA CHỈ ĐÃ LƯU</h2></div></div><div class="saved-address-picker">@foreach(var a in Model.SavedAddresses){<button type="button" class="saved-address-option @(a.IsDefault?"is-default":"")" data-name="@a.ReceiverName" data-phone="@a.Phone" data-street="@a.Street" data-ward="@a.Ward" data-district="@a.District" data-province="@a.Province"><span>@(a.IsDefault?"MẶC ĐỊNH":"ĐÃ LƯU")</span><strong>@a.ReceiverName</strong><small>@a.Phone</small><p>@a.Street, @a.Ward, @a.District, @a.Province</p></button>}</div></section>
         }
