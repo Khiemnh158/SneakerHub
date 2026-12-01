@@ -14,7 +14,7 @@ public class ProductController : Controller
     [HttpGet]
     public async Task<IActionResult> Index(string? search,string? gender,string? brand,string? category,string? sport,string? size,decimal? minPrice,decimal? maxPrice,string? sort,int page=1)
     {
-        const int pageSize=10;
+        const int pageSize=12;
         var q=db.Products.Where(p=>p.IsActive)
             .Include(p=>p.Brand).Include(p=>p.Category).Include(p=>p.Images).Include(p=>p.Variants).AsQueryable();
 
@@ -58,6 +58,9 @@ public class ProductController : Controller
             .Include(p=>p.Reviews).ThenInclude(r=>r.Customer).FirstOrDefaultAsync();
         if(p==null) return NotFound();
 
+        var colorways = await db.Products.Where(x=>x.IsActive&&x.Name==p.Name&&x.BrandId==p.BrandId&&x.Gender==p.Gender)
+            .Include(x=>x.Images).Include(x=>x.Variants).OrderBy(x=>x.Id).ToListAsync();
+
         var cid=int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),out var id)?id:(int?)null;
         var related=await db.Products.Where(x=>x.IsActive&&x.Id!=p.Id&&(x.CategoryId==p.CategoryId||x.BrandId==p.BrandId))
             .Include(x=>x.Brand).Include(x=>x.Category).Include(x=>x.Images).Include(x=>x.Variants)
@@ -82,7 +85,7 @@ public class ProductController : Controller
 
         return View(new ProductDetailViewModel
         {
-            Product=p,RelatedProducts=related,IsWishlisted=wish,CanReview=canReview,ExistingReview=existing,ReviewMessage=reviewMessage,
+            Product=p,Colorways=colorways,RelatedProducts=related,IsWishlisted=wish,CanReview=canReview,ExistingReview=existing,ReviewMessage=reviewMessage,
             ReturnUrl=!string.IsNullOrWhiteSpace(returnUrl)&&Url.IsLocalUrl(returnUrl)?returnUrl:null,PreviousProduct=previous,NextProduct=next
         });
     }

@@ -2,17 +2,13 @@
 
 Website bán giày thể thao đa thương hiệu, phát triển bằng ASP.NET Core MVC 9, Razor Views, Entity Framework Core 9 và SQL Server LocalDB. Bản nền nhập từ `webdaythethao_SneakerHub_V7_1_4_Hero_Zoom_FULL.zip`.
 
-## Trạng thái ngày 01/12/2026
+## Bản Gentle Step / 01-12-2026
 
-- Đã giải nén toàn bộ source cùng ảnh/video và mở dự án trong VS Code trên máy người dùng.
-- Restore bằng package cache có sẵn và build thành công với .NET SDK 9.0.316: **0 lỗi, 0 cảnh báo**.
-- Theo chủ dự án: hiện đã làm được luồng đăng nhập và UI phía khách hàng; đang tiếp tục phát triển website.
-- Source có thêm mã giỏ hàng, checkout, đơn hàng, wishlist và đánh giá; các luồng này chưa được nghiệm thu đầy đủ trong phiên kiểm tra này.
-- **Chưa có khu vực Admin và Staff**, chưa có tài khoản nội bộ, phân quyền quản trị hoặc màn hình vận hành đơn hàng/tồn kho.
-- Lần chạy thử trước gặp lỗi khởi tạo LocalDB tại `EnsureCreatedAsync()`; cần kiểm tra lại trong phiên Windows của người phát triển. Chưa có kết quả kiểm thử trình duyệt mới để kết luận lỗi đã được giải quyết.
-- Repository Private đã tạo: [Khiemnh158/SneakerHub](https://github.com/Khiemnh158/SneakerHub). Trạng thái đồng bộ cần đối chiếu với commit trên nhánh `main`.
+Slogan: **Not just shoes, but every gentle step.** UI Customer được thiết kế lại; giữ hai video gốc và tab Nam/Nữ/Trẻ em. Có 17 sản phẩm/phối màu mới cùng bộ ảnh khớp mã, thay danh mục demo dùng ảnh minh họa cũ.
 
-Chi tiết chức năng, bằng chứng và công việc tiếp theo nằm trong [TODO.md](TODO.md). Bàn giao tiếp tục phát triển ở [CODEX_HANDOFF.md](CODEX_HANDOFF.md).
+Repository hiện **public**: [Khiemnh158/SneakerHub](https://github.com/Khiemnh158/SneakerHub). Thay đổi nằm trên nhánh `feature/customer-gentle-step`; chưa gộp `main`.
+
+Build và kiểm thử HTTP trên SQL LocalDB đã thành công, gồm giỏ khách → đăng ký → checkout → đơn COD QA. Xem [bàn giao Gentle Step](docs/GENTLE_STEP_RELEASE.md) để biết phạm vi, nguồn ảnh, kiểm thử và hạn chế. Giá, size và tồn kho mới là dữ liệu demo; QR/MoMo/thẻ vẫn mô phỏng. Admin/Staff/AI chưa được triển khai.
 
 ## Hướng phát triển
 

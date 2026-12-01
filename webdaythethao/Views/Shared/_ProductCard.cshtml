@@ -46,7 +46,7 @@
             else { <strong>@Model.BasePrice.ToString("N0")đ</strong> }
         </div>
         <a class="product-card__name product-link" asp-controller="Product" asp-action="Detail" asp-route-slug="@Model.Slug" asp-route-returnUrl="@returnUrl">@Model.Name</a>
-        <div class="product-card__meta">@Model.Brand.Name · @Model.Category.Name</div>
-        <div class="product-card__foot"><span>@colors màu</span><span>@Model.Gender</span></div>
+        <div class="product-card__meta">@Model.Variants.FirstOrDefault()?.ColorName</div>
+        <div class="product-card__foot"><span>@Model.Category.Name</span><span>@(Model.Gender == ProductGender.Nu ? "Nữ" : Model.Gender == ProductGender.TreEm ? "Trẻ em" : Model.Gender == ProductGender.Nam ? "Nam" : "Unisex")</span></div>
     </div>
 </article>

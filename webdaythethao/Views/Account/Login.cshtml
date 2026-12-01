@@ -1,7 +1,7 @@
 @model LoginViewModel
 @{ ViewData["Title"]="Đăng nhập"; var toCheckout = Model.ReturnUrl?.StartsWith("/Checkout", StringComparison.OrdinalIgnoreCase) == true; }
 <section class="member-scene">
-    <div class="member-scene__art"><div class="member-scene__headline"><span class="cinema-kicker">YOUR PAIR. YOUR STORY.</span><h2>Bước theo<br/><em>cách của bạn.</em></h2></div><img src="/images/showcase/p6000.webp" alt="Nike P-6000 Metallic Silver" width="1600" height="2000"/><div class="member-art-footer"><span>SNEAKERHUB / MEMBER</span><p>Một nơi cho những đôi yêu thích.</p></div></div>
+    <div class="member-scene__art"><div class="member-scene__headline"><span class="cinema-kicker">YOUR PAIR. YOUR STORY.</span><h2>Not just shoes,<br/><em>but every<br/>gentle step.</em></h2></div><img src="/images/catalog/eg7597.png" alt="adidas Yeezy 700 Inertia" width="1600" height="2000"/><div class="member-art-footer"><span>SNEAKERHUB / MEMBER</span><p>Một nơi cho những đôi yêu thích.</p></div></div>
     <div class="member-scene__form"><div class="member-form-inner">
         <a class="member-back" asp-controller="Product" asp-action="Index">Tiếp tục khám phá cửa hàng</a>
         <nav class="member-tabs" aria-label="Tài khoản"><a class="active" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl" aria-current="page">Đăng nhập</a><a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Tạo tài khoản</a></nav>

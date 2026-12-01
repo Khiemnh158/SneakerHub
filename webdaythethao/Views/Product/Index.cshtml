@@ -1,7 +1,7 @@
 @model ProductListViewModel
 @{
     ViewData["Title"] = "Cửa hàng giày";
-    var title = string.IsNullOrWhiteSpace(Model.Gender) ? "TẤT CẢ GIÀY" : Model.Gender == "Nu" ? "GIÀY NỮ" : Model.Gender == "TreEm" ? "GIÀY TRẺ EM" : "GIÀY NAM";
+    var title = string.IsNullOrWhiteSpace(Model.Gender) ? "Tất cả giày" : Model.Gender == "Nu" ? "Giày nữ" : Model.Gender == "TreEm" ? "Giày trẻ em" : Model.Gender == "Unisex" ? "Giày unisex" : "Giày nam";
     var from = Model.TotalItems == 0 ? 0 : (Model.CurrentPage - 1) * Model.PageSize + 1;
     var to = Math.Min(Model.CurrentPage * Model.PageSize, Model.TotalItems);
 }

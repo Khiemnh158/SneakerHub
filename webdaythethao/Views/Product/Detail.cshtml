@@ -75,6 +75,14 @@
 
                 <div class="detail-divider"></div>
 
+                @if(Model.Colorways.Count>1){
+                    <nav class="catalog-colorways" aria-label="Chọn phối màu">
+                    @foreach(var colorway in Model.Colorways){
+                        <a class="@(colorway.Id==p.Id?"active":"")" asp-action="Detail" asp-route-slug="@colorway.Slug" asp-route-returnUrl="@Model.ReturnUrl" aria-current="@(colorway.Id==p.Id?"page":null)" aria-label="@colorway.Variants.FirstOrDefault()?.ColorName"><img src="@colorway.Images.OrderBy(i=>i.DisplayOrder).FirstOrDefault()?.ImageUrl" alt="@colorway.Variants.FirstOrDefault()?.ColorName"/></a>
+                    }
+                    </nav>
+                }
+
                 <div class="option-block option-block--color">
                     <div class="option-title"><span>MÀU SẮC</span><strong data-color-label>@defaultColor</strong></div>
                     <div class="color-options">

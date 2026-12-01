@@ -1,0 +1,285 @@
+[
+  {
+    "Name": "Nike Air Max Dn8",
+    "Code": "IH4119-011",
+    "Slug": "studio-ih4119-011",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nam",
+    "Color": "Black/Hyper Crimson/Laser Orange/Dark Copper",
+    "ColorHex": "#b9bcb6",
+    "Price": 4200000,
+    "Images": [
+      "/images/catalog/ih4119-011-0.webp",
+      "/images/catalog/ih4119-011-1.webp",
+      "/images/catalog/ih4119-011-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/air-max-dn8-mens-shoes-YPsmAOxu/IH4119-011"
+  },
+  {
+    "Name": "Nike Air Max Dn8",
+    "Code": "IH4119-010",
+    "Slug": "studio-ih4119-010",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nam",
+    "Color": "Black/Bright Violet/Pink Gaze/Black",
+    "ColorHex": "#b9bcb6",
+    "Price": 4200000,
+    "Images": [
+      "/images/catalog/ih4119-010-0.webp",
+      "/images/catalog/ih4119-010-1.webp",
+      "/images/catalog/ih4119-010-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/air-max-dn8-mens-shoes-YPsmAOxu/IH4119-010"
+  },
+  {
+    "Name": "Nike Air Force 1 '07",
+    "Code": "IX4837-253",
+    "Slug": "studio-ix4837-253",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nam",
+    "Color": "Desert Khaki/Summit White/Metallic Silver/Black",
+    "ColorHex": "#b9bcb6",
+    "Price": 2900000,
+    "Images": [
+      "/images/catalog/ix4837-253-0.webp",
+      "/images/catalog/ix4837-253-1.webp",
+      "/images/catalog/ix4837-253-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/IX4837-253"
+  },
+  {
+    "Name": "Nike Air Force 1 '07",
+    "Code": "IX7257-133",
+    "Slug": "studio-ix7257-133",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nam",
+    "Color": "Summit White/Yellow Ochre/Midnight Navy",
+    "ColorHex": "#b9bcb6",
+    "Price": 2900000,
+    "Images": [
+      "/images/catalog/ix7257-133-0.webp",
+      "/images/catalog/ix7257-133-1.webp",
+      "/images/catalog/ix7257-133-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/IX7257-133"
+  },
+  {
+    "Name": "Nike V2K Run",
+    "Code": "IH0388-001",
+    "Slug": "studio-ih0388-001",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nu",
+    "Color": "Black/Metallic Silver/Anthracite/Black",
+    "ColorHex": "#b9bcb6",
+    "Price": 3200000,
+    "Images": [
+      "/images/catalog/ih0388-001-0.webp",
+      "/images/catalog/ih0388-001-1.webp",
+      "/images/catalog/ih0388-001-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/v2k-run-womens-shoes-bVNxzR1U/IH0388-001"
+  },
+  {
+    "Name": "Nike V2K Run",
+    "Code": "FD0736-003",
+    "Slug": "studio-fd0736-003",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nu",
+    "Color": "Pure Platinum/Wolf Grey/Cool Grey/Metallic Cool Grey",
+    "ColorHex": "#b9bcb6",
+    "Price": 3200000,
+    "Images": [
+      "/images/catalog/fd0736-003-0.webp",
+      "/images/catalog/fd0736-003-1.webp",
+      "/images/catalog/fd0736-003-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/v2k-run-womens-shoes-bVNxzR1U/FD0736-003"
+  },
+  {
+    "Name": "Nike V2K Run",
+    "Code": "FD0736-118",
+    "Slug": "studio-fd0736-118",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nu",
+    "Color": "Summit White/Sail/Pink Smoke/Pink Smoke",
+    "ColorHex": "#b9bcb6",
+    "Price": 3200000,
+    "Images": [
+      "/images/catalog/fd0736-118-0.webp",
+      "/images/catalog/fd0736-118-1.webp",
+      "/images/catalog/fd0736-118-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/v2k-run-womens-shoes-bVNxzR1U/FD0736-118"
+  },
+  {
+    "Name": "Nike V2K Run",
+    "Code": "FD0736-119",
+    "Slug": "studio-fd0736-119",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nu",
+    "Color": "White/Metallic Silver/Hydrogen Blue/White",
+    "ColorHex": "#b9bcb6",
+    "Price": 3200000,
+    "Images": [
+      "/images/catalog/fd0736-119-0.webp",
+      "/images/catalog/fd0736-119-1.webp",
+      "/images/catalog/fd0736-119-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/v2k-run-womens-shoes-bVNxzR1U/FD0736-119"
+  },
+  {
+    "Name": "Nike Star Runner Utility",
+    "Code": "IO2338-002",
+    "Slug": "studio-io2338-002",
+    "Brand": "Nike",
+    "Category": "running",
+    "Gender": "TreEm",
+    "Color": "Black/Anthracite/White",
+    "ColorHex": "#b9bcb6",
+    "Price": 1500000,
+    "Images": [
+      "/images/catalog/io2338-002-0.webp",
+      "/images/catalog/io2338-002-1.webp",
+      "/images/catalog/io2338-002-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/star-runner-utility-big-kids-running-shoes-LfxvHb1X/IO2338-002"
+  },
+  {
+    "Name": "Nike Star Runner Utility",
+    "Code": "IO2338-616",
+    "Slug": "studio-io2338-616",
+    "Brand": "Nike",
+    "Category": "running",
+    "Gender": "TreEm",
+    "Color": "Mystic Dates/Tattoo/Crimson Bliss/Pink Rise",
+    "ColorHex": "#b9bcb6",
+    "Price": 1500000,
+    "Images": [
+      "/images/catalog/io2338-616-0.webp",
+      "/images/catalog/io2338-616-1.webp",
+      "/images/catalog/io2338-616-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/star-runner-utility-big-kids-running-shoes-LfxvHb1X/IO2338-616"
+  },
+  {
+    "Name": "Nike Dunk Low",
+    "Code": "IU7765-009",
+    "Slug": "studio-iu7765-009",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "TreEm",
+    "Color": "Black/Black/Black",
+    "ColorHex": "#b9bcb6",
+    "Price": 1800000,
+    "Images": [
+      "/images/catalog/iu7765-009-0.webp",
+      "/images/catalog/iu7765-009-1.webp",
+      "/images/catalog/iu7765-009-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/dunk-low-little-kids-shoes-C6spohtb/IU7765-009"
+  },
+  {
+    "Name": "Nike Dunk Low",
+    "Code": "IM7171-301",
+    "Slug": "studio-im7171-301",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "TreEm",
+    "Color": "Green Abyss/White/Celestine Blue",
+    "ColorHex": "#b9bcb6",
+    "Price": 1800000,
+    "Images": [
+      "/images/catalog/im7171-301-0.webp",
+      "/images/catalog/im7171-301-1.webp",
+      "/images/catalog/im7171-301-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/dunk-low-little-kids-shoes-C6spohtb/IM7171-301"
+  },
+  {
+    "Name": "Nike P-6000",
+    "Code": "CN0149-001",
+    "Slug": "studio-cn0149-001",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Unisex",
+    "Color": "Metallic Silver/Sail/Black/Metallic Silver",
+    "ColorHex": "#b9bcb6",
+    "Price": 3100000,
+    "Images": [
+      "/images/catalog/cn0149-001-0.webp",
+      "/images/catalog/cn0149-001-1.webp",
+      "/images/catalog/cn0149-001-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/p-6000-shoes-nX3hJMZg/CN0149-001"
+  },
+  {
+    "Name": "Nike P-6000",
+    "Code": "IX7928-486",
+    "Slug": "studio-ix7928-486",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Unisex",
+    "Color": "Work Blue/Anthracite/Pure Platinum/Pure Platinum",
+    "ColorHex": "#b9bcb6",
+    "Price": 3100000,
+    "Images": [
+      "/images/catalog/ix7928-486-0.webp",
+      "/images/catalog/ix7928-486-1.webp",
+      "/images/catalog/ix7928-486-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/p-6000-shoes-nX3hJMZg/IX7928-486"
+  },
+  {
+    "Name": "adidas Yeezy Boost 700",
+    "Code": "EG7597",
+    "Slug": "studio-eg7597",
+    "Brand": "Adidas",
+    "Category": "lifestyle",
+    "Gender": "Unisex",
+    "Color": "Inertia",
+    "ColorHex": "#8e9a9f",
+    "Price": 5800000,
+    "Images": [
+      "/images/catalog/eg7597.png"
+    ],
+    "Source": "https://kream.co.kr/products/19596"
+  },
+  {
+    "Name": "adidas Yeezy Boost 700",
+    "Code": "GW0296",
+    "Slug": "studio-gw0296",
+    "Brand": "Adidas",
+    "Category": "lifestyle",
+    "Gender": "Unisex",
+    "Color": "Wash Orange",
+    "ColorHex": "#db8541",
+    "Price": 5800000,
+    "Images": [
+      "/images/catalog/gw0296.png"
+    ],
+    "Source": "https://wethenew.com/products/adidas-yeezy-boost-700-wash-orange"
+  },
+  {
+    "Name": "adidas Yeezy Boost 700",
+    "Code": "FV5304",
+    "Slug": "studio-fv5304",
+    "Brand": "Adidas",
+    "Category": "lifestyle",
+    "Gender": "Unisex",
+    "Color": "Black / Gum",
+    "ColorHex": "#252525",
+    "Price": 5800000,
+    "Images": [
+      "/images/catalog/fv5304.png"
+    ],
+    "Source": "https://yesoriginal.com.ua/uk/krossovki-adidas-yeezy-boost-700-black-fv5304"
+  }
+]

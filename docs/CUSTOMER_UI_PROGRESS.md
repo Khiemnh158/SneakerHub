@@ -1,3 +1,5 @@
+> Bản nền cũ. Trạng thái hiện tại: [Gentle Step](GENTLE_STEP_RELEASE.md), slogan mới, hai video gốc và 17 phối màu có ảnh khớp mã.
+
 # Customer UI — bản đầu tiên, 01/12/2026
 
 ## Hướng đã chốt

@@ -66,15 +66,25 @@
   const mobileMenu = q('[data-mobile-menu]');
   const mobileToggle = q('[data-mobile-menu-toggle]');
   const setMobileMenu = open => {
+    if (!open && mobileMenu?.contains(document.activeElement)) mobileToggle?.focus({ preventScroll: true });
     document.body.classList.toggle('mobile-menu-open', open);
     mobileToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
     mobileMenu?.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (mobileMenu) mobileMenu.inert = !open;
+    if (open) q('[data-mobile-menu-close]', mobileMenu)?.focus({ preventScroll: true });
   };
+  setMobileMenu(false);
   mobileToggle?.addEventListener('click', () => setMobileMenu(!document.body.classList.contains('mobile-menu-open')));
   qa('[data-mobile-menu-close]').forEach(el => el.addEventListener('click', () => setMobileMenu(false)));
   qa('.mobile-menu a').forEach(a => a.addEventListener('click', () => setMobileMenu(false)));
 
   document.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && document.body.classList.contains('mobile-menu-open')) {
+      const focusable = qa('a[href],button,input', mobileMenu).filter(el => !el.disabled && el.getClientRects().length);
+      const first = focusable[0], last = focusable.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+    }
     if (e.key !== 'Escape') return;
     closeFilter();
     setMobileMenu(false);

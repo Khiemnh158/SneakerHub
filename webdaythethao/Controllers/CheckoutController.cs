@@ -83,6 +83,11 @@ public class CheckoutController : Controller
 
         foreach (var item in summary.Cart.Items)
         {
+            if (!item.ProductVariant.Product.IsActive)
+            {
+                ModelState.AddModelError("", $"{item.ProductVariant.Product.Name} đã ngừng bán. Vui lòng bỏ sản phẩm này khỏi giỏ trước khi thanh toán.");
+                return View(model);
+            }
             if (item.Quantity > item.ProductVariant.StockQuantity)
             {
                 ModelState.AddModelError("", $"{item.ProductVariant.Product.Name} - size {item.ProductVariant.Size} không đủ tồn kho.");
@@ -152,9 +157,11 @@ public class CheckoutController : Controller
         return RedirectToAction(nameof(Success), new { code = order.OrderCode });
     }
 
+    [Authorize(Roles = "Customer")]
     public async Task<IActionResult> Success(string code)
     {
-        var order = await db.Orders.Include(x => x.Items).FirstOrDefaultAsync(x => x.OrderCode == code);
+        var customerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var order = await db.Orders.Include(x => x.Items).FirstOrDefaultAsync(x => x.OrderCode == code && x.CustomerId == customerId);
         return order == null ? NotFound() : View(order);
     }
 

@@ -1,7 +1,7 @@
 @model RegisterViewModel
 @{ ViewData["Title"]="Tạo tài khoản"; }
 <section class="member-scene member-scene--register">
-    <div class="member-scene__art"><div class="member-scene__headline"><span class="cinema-kicker">EVERY STEP IS A NEW STORY</span><h2>Phong cách riêng.<br/><em>Bắt đầu từ đây.</em></h2></div><img src="/images/showcase/air270.webp" alt="Nike Air Max 270 White" width="1600" height="2000"/><div class="member-art-footer"><span>SNEAKERHUB / MEMBER</span><p>Yêu thích. Lưu lại. Tiếp tục chuyển động.</p></div></div>
+    <div class="member-scene__art"><div class="member-scene__headline"><span class="cinema-kicker">EVERY STEP IS A NEW STORY</span><h2>Not just shoes,<br/><em>but every<br/>gentle step.</em></h2></div><img src="/images/catalog/gw0296.png" alt="adidas Yeezy 700 Wash Orange" width="1600" height="2000"/><div class="member-art-footer"><span>SNEAKERHUB / MEMBER</span><p>Yêu thích. Lưu lại. Tiếp tục chuyển động.</p></div></div>
     <div class="member-scene__form"><div class="member-form-inner">
         <a class="member-back" asp-controller="Product" asp-action="Index">Tiếp tục khám phá cửa hàng</a>
         <nav class="member-tabs" aria-label="Tài khoản"><a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Đăng nhập</a><a class="active" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl" aria-current="page">Tạo tài khoản</a></nav>

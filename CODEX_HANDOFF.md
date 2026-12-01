@@ -1,3 +1,14 @@
+# Cập nhật bàn giao Gentle Step
+
+- Nhánh hiện tại: `feature/customer-gentle-step`; repo đã public.
+- Local app chính: `http://localhost:5073` / WebDayTheThaoDb. QA: `http://localhost:5074` / SneakerHubGentleUiQa.
+- UI dùng `gentle-step.css` và `gentle-step.js`, giữ nền cấu trúc MVC cùng JS nghiệp vụ cũ.
+- Xem [GENTLE_STEP_RELEASE.md](docs/GENTLE_STEP_RELEASE.md) cho nguồn media, dữ liệu demo, phạm vi và kiểm thử.
+- Hai video cũ giữ nguyên. Không đổi slogan: “Not just shoes, but every gentle step.” Giữ Nam/Nữ/Trẻ em.
+- Seed mới dùng Data/customer-catalog.json, không ghi đè giá/tồn kho đã tồn tại; ngừng hiển thị một lần các slug demo cũ có ảnh không khớp, không xóa lịch sử.
+
+---
+
 # Bàn giao phát triển SneakerHub
 
 Cập nhật 01/12/2026. Repository Private: https://github.com/Khiemnh158/SneakerHub, nhánh `main`.
