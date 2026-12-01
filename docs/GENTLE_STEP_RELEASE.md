@@ -2,6 +2,8 @@
 
 Slogan: **Not just shoes, but every gentle step.**
 
+Source bàn giao ngày 01/12/2026 nằm trên **`main`** của repository public. Toàn bộ lịch sử từ `feature/customer-gentle-step` đã được đưa vào `main`; trạng thái công việc hiện tại xem [TODO](../TODO.md). Các kết quả kiểm thử dưới đây đã thực hiện trong các phiên phát triển; lần bàn giao lên main cập nhật tài liệu, không tuyên bố kiểm thử lại toàn bộ nghiệp vụ.
+
 ## Đã triển khai
 
 - Trang chủ có carousel ba giày, chuyển vị trí/độ mờ/kích cỡ, chuyển chữ đồng bộ, kéo ngang, nút dừng và giảm chuyển động. Chuyển sang chi tiết dùng View Transitions ở trình duyệt hỗ trợ, trình duyệt khác vẫn điều hướng bình thường.

@@ -1,124 +1,94 @@
-# TODO và kết quả kiểm chứng
+# TODO và trạng thái thực tế SneakerHub
 
-Cập nhật: 01/12/2026 (giờ Việt Nam). `[x]` ở phần chức năng chỉ xác nhận có triển khai trong source; chỉ các mục kiểm chứng mới xác nhận đã thực thi.
+Cập nhật: **01/12/2026, giờ Việt Nam**. Nhánh bàn giao chính: **`main`**, repository public [Khiemnh158/SneakerHub](https://github.com/Khiemnh158/SneakerHub).
 
-## Cập nhật Gentle Step
+`[x]` nghĩa là đã thực hiện đúng nội dung của mục đó. Chức năng có code không đồng nghĩa đã nghiệm thu mọi tình huống. Kết quả chạy thực tế được tách riêng ở phần kiểm thử; những kiểm thử đó thực hiện trong các phiên phát triển trước lần đồng bộ tài liệu này.
 
-- [x] Sửa lệch menu, mở rộng tìm kiếm desktop/mobile, nút sáng/tối lưu lựa chọn.
-- [x] Giữ độ sáng ảnh trong dark mode; sửa màu chữ tên sản phẩm/link chi tiết.
-- [x] Tách bộ lọc đối tượng/loại giày; thay mẫu đại diện ba nhóm, thêm mẫu thật cho nữ/trẻ em.
+## 1. Đã làm — UI và dữ liệu Customer
 
-- [x] Thiết kế lại hệ UI Customer, slogan mới, giữ hai video cũ và Nam/Nữ/Trẻ em.
-- [x] 26 phối màu thuộc 16 mẫu, 6 loại giày, 72 ảnh có đối chiếu; loại danh mục minh họa sai khỏi kết quả mua sắm.
-- [x] Kiểm thử đơn COD trên database QA, giỏ khách và quyền xem trang thành công.
-- [x] Seed không ghi đè giá hoặc tự tăng lại tồn kho khi khởi động.
-- [ ] Nhập giá, size và tồn kho thật; kiểm tra quyền media và thiết bị thật trước phát hành.
+- [x] Xây lại giao diện Customer: trang chủ, danh sách, chi tiết, giỏ, checkout, đăng nhập/đăng ký, hồ sơ/địa chỉ/mật khẩu, wishlist, đơn hàng, tra cứu và hỗ trợ.
+- [x] Giữ slogan chính xác: **Not just shoes, but every gentle step.**
+- [x] Trang mở đầu giới thiệu giày bằng carousel ba mẫu, chuyển vị trí/kích thước/độ mờ và chữ đồng bộ; có kéo ngang, điều khiển thủ công, dừng tự chuyển và giảm chuyển động.
+- [x] Khách bấm “Tham khảo shop trước” để xem cửa hàng tự do; checkout yêu cầu đăng nhập/tạo tài khoản, giữ giỏ và quay lại checkout sau xác thực.
+- [x] Giữ nguyên hai video Adidas/Nike đã có trong shop; không thay file. Có poster, tải khi cần, dừng/phát và bật/tắt âm.
+- [x] Giữ tab Nam, Nữ, Trẻ em; thêm tab Unisex riêng. Hai hàng bộ lọc tách đối tượng và công năng.
+- [x] Có 6 loại: đi hằng ngày, chạy bộ, tập luyện, bóng đá, bóng rổ, địa hình; giữ tìm kiếm, lọc thương hiệu/size/giá, sắp xếp và phân trang **12 sản phẩm/trang**.
+- [x] Danh mục đang hiển thị 26 phối màu thuộc 16 mẫu, 72 ảnh: 5 nam, 8 nữ, 6 trẻ em, 7 unisex. Có nguồn đối chiếu từng mã trong [release notes](docs/GENTLE_STEP_RELEASE.md).
+- [x] Đổi ảnh đại diện Nam/Nữ/Trẻ em sang ba mẫu khác nhau; thêm mẫu nữ và trẻ em đúng đối tượng, không dùng một ảnh lặp cho cả ba nhóm.
+- [x] Card ghi nhãn đối tượng; trang chủ nhóm theo tên mẫu để giảm lặp các phối màu; trang chi tiết đổi màu bằng record thực.
+- [x] Căn thẳng nhãn menu; ô tìm kiếm rộng hơn trên desktop, có hàng riêng ở màn hình nhỏ.
+- [x] Nút sáng/tối lưu lựa chọn, mặc định theo hệ thống. Sửa ảnh bị đen do hòa màu trong dark mode; giữ ảnh sáng và sửa chữ/link chìm trên nền tối.
+- [x] Ngừng hiển thị danh mục demo cũ có ảnh không khớp một lần; không xóa đơn, biến thể hoặc lịch sử. Chặn checkout sản phẩm đã ngừng bán.
+- [x] Seed bổ sung dữ liệu mới, không ghi đè giá/tồn đã chỉnh và không tự nạp lại tồn kho khi khởi động.
+- [x] Bảo vệ trang đặt hàng thành công bằng đăng nhập Customer và kiểm tra chủ sở hữu đơn.
+- [x] Đưa các commit UI/catalog/theme từ nhánh tính năng vào lịch sử `main` bằng fast-forward; giữ lịch sử Git.
 
-Xem [GENTLE_STEP_RELEASE.md](docs/GENTLE_STEP_RELEASE.md) cho trạng thái hiện tại. Các phần bên dưới giữ làm lịch sử bàn giao.
+## 2. Chức năng đã có code — cần nghiệm thu thêm
 
-## Đã chuẩn bị source và môi trường (lịch sử bàn giao)
+| Nhóm | Đã có trong source | Phần còn phải kiểm tra |
+|---|---|---|
+| Tài khoản | Đăng ký/đăng nhập/đăng xuất, hash mật khẩu, cookie, returnUrl nội bộ, merge giỏ | Lỗi nhập liệu, nhớ đăng nhập, phiên hết hạn, chống thử mật khẩu |
+| Hồ sơ | Cập nhật thông tin, thêm/xóa/đặt địa chỉ mặc định, đổi mật khẩu | Kiểm thử đầy đủ các POST và giới hạn dữ liệu theo tài khoản |
+| Giỏ/voucher | Thêm/xóa/đổi số lượng/biến thể, tính tiền và áp voucher | Hết hàng, đổi giá, giới hạn voucher, thao tác đồng thời |
+| Đặt hàng | Checkout thành viên, tính lại tiền, tạo đơn, trừ tồn | Gửi lặp, hai khách mua SKU cuối, lỗi giữa quá trình lưu |
+| Đơn hàng | Lịch sử/chi tiết cá nhân, hủy đơn chờ xác nhận, hoàn tồn, tra cứu mã + điện thoại | Hủy đồng thời, hoàn tồn đúng một lần, rate limit tra cứu, truy cập chéo tài khoản |
+| Wishlist/review | Lưu yêu thích; đánh giá khi đã mua và đơn hoàn thành | Toàn bộ thao tác ghi, kiểm duyệt; chưa có Staff hoàn thành đơn bằng luồng vận hành |
+| Vận chuyển | Ước tính bằng bảng quy ước và ngưỡng freeship | Chốt phí thật hoặc tích hợp đơn vị vận chuyển |
+| Hỗ trợ | Các trang chính sách/hướng dẫn tĩnh | Chưa có hội thoại trực tiếp hoặc AI |
 
-- [x] Tìm đúng archive V7.1.4 trên máy và giải nén sang thư mục riêng, không ghi đè các bản cũ.
-- [x] Đọc csproj, Program.cs, cấu hình khởi chạy và chuỗi kết nối mặc định.
-- [x] Mở thư mục SneakerHub_V7_1_4 và file `Views/Home/Index.cshtml` trong VS Code; xác nhận qua giao diện.
-- [x] Xác định SDK mặc định dẫn đến yêu cầu reference pack không có trong cache.
-- [x] Thêm `global.json` chọn SDK 9.0.316 và dùng thư mục CLI home cục bộ để tránh lỗi ghi vào thư mục người dùng.
-- [x] Restore từ package cache sẵn có trên máy; build thành công: 0 warning, 0 error.
-- [x] Thử chạy profile HTTP; ghi nhận lỗi SQL Network Interfaces 50 / LocalDB không tạo được automatic instance, tại Program.cs dòng khởi tạo database.
-- [x] Tạo `RUN-SneakerHub.cmd` để người dùng chạy trong phiên Windows; chưa xác nhận launcher chạy thành công.
-- [x] Chuẩn bị `.gitignore`, README, TODO và tài liệu bàn giao Codex.
-- [x] Tạo repo Private `Khiemnh158/SneakerHub` ngày 01/12/2026 trong tab GitHub của chủ dự án. Upload source được theo dõi bằng nhánh `main` và commit remote.
-- [x] Khởi tạo Git local nhánh `main`, kiểm tra `.gitignore` bỏ qua cache và build output.
+## 3. Đã kiểm thử thực tế
 
-## Tiến độ theo chủ dự án và kiểm tra source
+- [x] Restore/build bằng SDK 9.0.316: **0 lỗi, 0 cảnh báo** ở lần build source gần nhất. Kiểm tra cú pháp `gentle-step.js` thành công.
+- [x] Website chạy với SQL LocalDB, database chính `WebDayTheThaoDb`, địa chỉ `http://localhost:5073`.
+- [x] HTTP các trang Customer, phân trang/sắp xếp, tài nguyên trang chủ và hai video; xem desktop và responsive bằng Edge.
+- [x] Database riêng `SneakerHubGentleUiQa`: giỏ khách → đăng ký → quay về checkout → tạo đơn COD QA → trừ đúng số lượng tồn.
+- [x] Checkout của khách chuyển về login; returnUrl ngoài website bị từ chối; trang success yêu cầu xác thực. Điều kiện chủ đơn có trong code, vẫn cần bổ sung ca thử chéo hai tài khoản.
+- [x] Kết quả từng nhóm đối tượng/từng loại và các trang phân trang khớp JSON; tìm theo mã và link giữ size/giá/từ khóa khi đổi bộ lọc.
+- [x] 26 trang chi tiết trả về đúng mã/ảnh; 72 ảnh giải mã được, ảnh chính không trùng hash giữa Nam/Nữ/Trẻ em.
+- [x] Hash hai video gốc không thay đổi; seed đã kiểm tra không tự tăng lại tồn đã bị trừ sau khi khởi động lại.
+- [x] Kiểm tra trực quan header, ô tìm kiếm, nút theme/lưu sau tải lại, ảnh ba nhóm/card/gallery và form đăng nhập ở dark mode.
+- [ ] Chưa có bộ test tự động tái lập và CI trong repository; các script QA đã chạy cục bộ chưa phải test suite được bàn giao.
+- [ ] Chưa nghiệm thu toàn bộ nghiệp vụ, đa trình duyệt, thiết bị iOS/Safari thật hoặc đo hiệu năng đạt chỉ tiêu.
 
-- [x] Luồng đăng nhập và UI khách hàng: chủ dự án xác nhận đã làm được.
-- [x] Có mã chức năng khách hàng như bảng dưới; cần nghiệm thu thực tế trước khi đánh dấu hoàn thành nghiệp vụ.
-- [x] Rà lại `AccountController`, `CheckoutController`, `OrderController`, `ReviewController`, model, DbContext và cấu hình để lập kế hoạch phát triển.
-- [x] Viết `DEVELOPMENT_PLAN.md`: phạm vi Customer/Admin/Staff, ma trận quyền, thay đổi dữ liệu dự kiến, lộ trình và tiêu chí nghiệm thu.
-- [ ] Hoàn thiện toàn bộ hành trình khách hàng và kiểm thử end-to-end với database.
-- [ ] Admin: chưa có implementation.
-- [ ] Staff: chưa có implementation.
+## 4. Chưa làm — ưu tiên tiếp theo
 
-## TODO Admin/Staff ưu tiên
+### P0 — ổn định Customer và dữ liệu
 
-Checklist này là kế hoạch; xem [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) để biết chi tiết và điều kiện nghiệm thu từng mốc.
+- [ ] Nhập giá, dải size, tồn kho thật cho từng SKU; dữ liệu hiện tại là demo, không phải hàng đã được chủ shop xác nhận.
+- [ ] Hoàn thiện chống gửi đơn lặp và cạnh tranh tồn/voucher/hủy đơn; bảo đảm không bán vượt tồn hoặc hoàn tồn hai lần.
+- [ ] Bổ sung test quyền sở hữu đơn, CSRF và ID dữ liệu ở mọi thao tác ghi; rate limit đăng nhập/tra cứu.
+- [ ] Kiểm thử đầy đủ hồ sơ/địa chỉ/mật khẩu, voucher, wishlist, review, hủy đơn, lỗi hết hàng và lỗi dữ liệu.
+- [ ] Chuyển từ `EnsureCreated` sang migrations khi đổi schema, có backup/restore; không xóa database người dùng để cập nhật.
+- [ ] Kiểm tra thiết bị thật, bàn phím/focus, reduced-motion, video lỗi mạng và hiệu năng ảnh/video.
+- [ ] Xác nhận quyền sử dụng media và nội dung thương mại trước phát hành bán hàng.
 
-- [ ] P0: mô hình tài khoản nội bộ, role Customer/Admin/Staff, policy server, khóa tài khoản/thu hồi phiên và bootstrap Admin bằng secret.
-- [ ] P0: Area/route/layout riêng cho Admin và Staff; kiểm thử truy cập trực tiếp URL và gọi POST trái quyền.
-- [ ] P0: migration dữ liệu có backup; bảo vệ trang checkout success, cạnh tranh tồn/voucher và gửi đơn lặp.
-- [ ] P1 Admin: thương hiệu, danh mục, sản phẩm, giá, ảnh, SKU/size/màu, trạng thái bán.
-- [ ] P1 Admin: nhập/điều chỉnh tồn có lịch sử; quản lý đơn, khách, nhân viên và quyền.
-- [ ] P1 Admin: voucher, kiểm duyệt review, nội dung campaign, dashboard và audit log.
-- [ ] P1 Staff: hàng đợi đơn, tìm/lọc, xác nhận, đóng gói, giao, hoàn thành và ghi mã vận đơn.
-- [ ] P1 Staff: hủy theo quyền/trạng thái, hoàn tồn đúng một lần, ghi người thao tác/thời gian/lý do.
-- [ ] P2: trạng thái thanh toán riêng, cổng thanh toán sandbox/webhook, phí ship thực tế, hỗ trợ khách.
-- [ ] P2: integration test ba vai trò, CI, cấu hình staging, backup và chuẩn bị triển khai.
+### P1 — Admin, Staff và chat hỗ trợ
 
-## Chức năng đã có mã
+- [ ] Tài khoản nội bộ, role/policy Admin/Staff, route/layout riêng và kiểm tra quyền ở server. Hiện đăng nhập chỉ cấp role Customer.
+- [ ] Admin: quản lý danh mục, thương hiệu, sản phẩm/ảnh/biến thể/giá/tồn; khách hàng/nhân viên/quyền và nhật ký thay đổi. Chưa có màn hình hoặc API quản trị.
+- [ ] Chat Customer ↔ Staff: tạo hội thoại, hàng đợi nhận hỗ trợ, gửi/nhận/lưu tin, trạng thái xử lý và chuyển người phụ trách.
+- [ ] Giới hạn Staff vào nhiệm vụ hỗ trợ và dữ liệu cần thiết; Admin giám sát/chuyển hỗ trợ theo quyền, không tự mở thêm quyền sửa giá/tồn/tài khoản cho Staff.
+- [ ] Kiểm thử người dùng chỉ xem hội thoại của mình; nhân viên truy cập đúng phạm vi. Chưa có hệ thống chat/realtime.
+- [ ] Các nghiệp vụ Staff xử lý đơn/đóng gói/vận đơn trong [kế hoạch đề xuất](DEVELOPMENT_PLAN.md) chưa triển khai và cần chốt phạm vi trước khi làm.
 
-| Trạng thái | Chức năng | Bằng chứng | Mức xác minh |
-| --- | --- | --- | --- |
-| [x] | Hero/campaign video, khối nổi bật, sản phẩm mới, danh mục và thương hiệu | `Views/Home/Index.cshtml`, `Controllers/HomeController.cs` | Đã xem source trang chủ; chưa xem website chạy |
-| [x] | Bộ lọc, tìm kiếm, sắp xếp và phân trang 10 sản phẩm | `Controllers/ProductController.cs: Index` | Đã đọc logic; chưa chạy với DB |
-| [x] | Chi tiết, biến thể, sản phẩm liên quan, previous/next | `Controllers/ProductController.cs: Detail`, `Views/Product/Detail.cshtml` | Đã đọc controller; cần kiểm tra UI |
-| [x] | Đăng ký/đăng nhập, hash mật khẩu, cookie, merge giỏ khách | `Controllers/AccountController.cs`, `Program.cs` | Đã đọc logic; chưa kiểm thử |
-| [x] | Hồ sơ, địa chỉ mặc định, xóa địa chỉ, đổi mật khẩu | `Controllers/AccountController.cs` | Đã đọc logic; chưa kiểm thử |
-| [x] | Giỏ hàng, số lượng, đổi biến thể, xóa, voucher | `Controllers/CartController.cs`, `Services/CartService.cs` | Đã đọc controller; service cần kiểm thử sâu |
-| [x] | Checkout, tồn kho, tạo đơn, lưu địa chỉ | `Controllers/CheckoutController.cs` | Đã đọc logic; chưa kiểm thử cạnh tranh |
-| [x] | Ước tính phí ship và ngưỡng freeship | `Services/ShippingService.cs` | Đã đọc bảng quy ước và công thức |
-| [x] | Lịch sử, chi tiết theo chủ đơn, hủy đơn và tra cứu | `Controllers/OrderController.cs` | Đã đọc logic; chưa kiểm thử |
-| [x] | Đánh giá có điều kiện đã mua, cập nhật đánh giá | `Controllers/ReviewController.cs` | Đã đọc logic; chưa kiểm thử |
-| [x] | Wishlist và trang hỗ trợ | `Controllers/WishlistController.cs`, `Controllers/SupportController.cs` | Có controller; hỗ trợ là view tĩnh |
-| [x] | Entity, chỉ mục duy nhất, seed và tài nguyên CSS/JS/ảnh/video | `Data/`, `Models/`, `wwwroot/` | Đã build toàn dự án; chưa kiểm tra mọi asset trong trình duyệt |
+### P2 — AI Google trong phạm vi hỗ trợ
 
-## P0 — chạy được và bảo vệ dữ liệu trước khi mở rộng
+- [ ] Tích hợp Google/Gemini phía server; kiểm tra gói miễn phí, quota và giới hạn tại thời điểm triển khai, không cam kết miễn phí không giới hạn.
+- [ ] Chỉ trả lời theo sản phẩm/chính sách/dữ liệu được phép; thiếu thông tin thì nói rõ và chuyển Staff.
+- [ ] Không cho AI tự đổi giá, tồn kho, quyền, đơn hoặc quyết định hoàn tiền; không tự bịa tình trạng đơn hay khả năng còn hàng.
+- [ ] Giữ API key ngoài Git, kiểm soát dữ liệu cá nhân, rate limit và xử lý hết quota/mất dịch vụ.
 
-- [ ] Khởi chạy từ phiên Windows có quyền LocalDB; xác minh instance `MSSQLLocalDB`, database demo và lỗi cụ thể trước khi sửa cấu hình.
-- [ ] Xác nhận HTTP 200 ở trang chủ, sản phẩm, ảnh, CSS/JS, video; giữ log startup phục vụ chẩn đoán.
-- [ ] Kiểm thử đăng ký → đăng nhập → chọn size/màu → thêm giỏ → checkout → xem/tra cứu đơn.
-- [ ] Kiểm tra `CheckoutController.Success`: hiện tìm đơn bằng mã và trả nguyên order, chưa thấy điều kiện chủ sở hữu hoặc xác thực bổ sung. Thiết kế lại quyền xem và tránh lộ địa chỉ/điện thoại qua mã đơn.
-- [ ] Kiểm tra transaction/concurrency cho tồn kho, voucher, hủy đơn và mã đơn; bổ sung bảo vệ khỏi oversell, dùng voucher vượt giới hạn hoặc va chạm mã.
-- [ ] Kiểm tra CSRF và ràng buộc quyền ở mọi thao tác ghi; xác minh ID giỏ, item, biến thể và đơn đều thuộc phạm vi người dùng.
-- [ ] Kiểm tra UTF-8 thực tế bằng trình duyệt: một số nội dung tiếng Việt hiển thị sai trong đầu ra đọc file; phân biệt lỗi hiển thị terminal với byte nguồn trước khi chỉnh hàng loạt.
+### P2 — thanh toán, vận chuyển và phát hành
 
-## P1 — cải thiện thiết kế và trải nghiệm
+- [ ] QR/MoMo/thẻ/chuyển khoản: hiện là mô phỏng hoặc lựa chọn trong source, chưa tích hợp cổng giao dịch/đối soát thật. Luồng đã thử là **đặt đơn COD QA**, không phải giao nhận/thu tiền thật.
+- [ ] Tách trạng thái thanh toán, làm sandbox/webhook có kiểm chứng và chống xử lý lặp khi tích hợp cổng.
+- [ ] Phí ship/vận đơn thật, CI build/test, staging, cấu hình secrets/HTTPS/log/backup và triển khai production.
+- [ ] Chưa có model 3D xoay 360°; chuyển động hiện tại dùng ảnh 2D. Cần asset 3D hoặc chuỗi ảnh phù hợp nếu phát triển tiếp.
 
-- [ ] Chụp baseline trang chủ, listing, detail, giỏ, checkout ở desktop và mobile khi chạy được.
-- [ ] Chuẩn hóa token màu, font, spacing, radius, trạng thái nút và typography.
-- [ ] Cải thiện header/nav/search/menu mobile, vị trí giỏ hàng và tài khoản.
-- [ ] Điều chỉnh hero: crop/zoom theo breakpoint, độ tương phản chữ, CTA rõ mục đích, fallback poster, bật/tắt âm thanh và giảm chuyển động.
-- [ ] Chuẩn hóa product card: tỉ lệ ảnh, giá gốc/giá sale, nhãn, wishlist và trạng thái hết hàng.
-- [ ] Cải thiện bộ lọc mobile, chip bộ lọc đang áp dụng, reset, trạng thái không có kết quả và phân trang.
-- [ ] Trang detail: gallery/zoom, size/màu có tồn kho, bảng size, CTA và phản hồi thao tác.
-- [ ] Checkout: lỗi sát trường nhập, tổng tiền rõ, ước tính phí vận chuyển minh bạch, loading và chặn gửi lặp.
-- [ ] Hỗ trợ bàn phím, focus visible, label, alt text và reduced-motion.
-- [ ] Giảm CSS chồng lặp trong `premium.css`; xác minh thứ tự override trước khi tách file.
-- [ ] Tối ưu ảnh/video, lazy loading ngoài màn hình và tránh layout shift; đo thay vì tự công bố điểm hiệu năng.
+## 5. Tài liệu đi kèm
 
-## P2 — hoàn thiện nghiệp vụ và triển khai
-
-- [ ] Kiểm kê phương thức thanh toán đang có; phân biệt rõ QR demo với thanh toán thực. Chỉ tích hợp cổng thật khi có yêu cầu và môi trường sandbox phù hợp.
-- [ ] Xác định nhu cầu quản trị sản phẩm/tồn kho/đơn; chưa thấy Admin controller trong bộ source hiện tại.
-- [ ] Chuyển từ EnsureCreated sang EF migrations có kế hoạch khi schema cần nâng cấp; không xóa DB người dùng để áp dụng thay đổi.
-- [ ] Bổ sung test có ý nghĩa cho phí ship, voucher, phân quyền đơn và cạnh tranh tồn kho.
-- [ ] Thiết lập CI restore/build/test sau khi repo được tạo, không khai báo test pass khi chưa chạy.
-- [ ] Chuẩn bị cấu hình deploy, HTTPS, secret và database production; thực hiện deploy khi người dùng yêu cầu.
-
-## Tiêu chí hoàn thành vòng cải thiện đầu
-
-- Build thành công và website chạy được với database demo.
-- Có ảnh trước/sau ở desktop/mobile và kết quả kiểm tra luồng mua hàng.
-- Không làm mất ảnh/video, không thay cấu trúc backend ngoài phạm vi cần thiết.
-- README/TODO phản ánh đúng kết quả; các mục chưa chạy giữ trạng thái chưa kiểm chứng.
-- Source trên GitHub khớp commit local; chỉ đánh dấu sau khi kiểm tra remote thành công.
-
-
-
-## Kiểm tra trước upload GitHub — 01/12/2026
-
-- [x] Build lại `dotnet build .\webdaythethao.sln --no-restore --nologo` với SDK đã ghim: **0 lỗi, 0 cảnh báo**.
-- [x] Rà các mẫu private key/token GitHub/mật khẩu trong chuỗi kết nối: không có kết quả khớp ở source được kiểm tra; đây là kiểm tra mẫu, không phải kiểm toán bảo mật toàn diện.
-- [x] Kiểm tra danh sách file Git: source và asset có trong Git; không có file trên 50 MB trong danh sách tracked đã kiểm tra.
-- [ ] Chưa chạy kiểm thử trình duyệt hoặc nghiệm thu database trong phiên upload này; thông tin đăng nhập/UI hoạt động là xác nhận của chủ dự án.
-- [x] Upload đầy đủ source/assets và tài liệu lên repo Private `Khiemnh158/SneakerHub`, nhánh `main`; đã xác minh SHA remote khớp HEAD local bằng `git ls-remote`.
+- [README](README.md): cách chạy, nội dung hiện tại trên `main`.
+- [Release Gentle Step](docs/GENTLE_STEP_RELEASE.md): UI, nguồn ảnh, kiểm tra và giới hạn.
+- [Kế hoạch phát triển](DEVELOPMENT_PLAN.md): đề xuất chi tiết; mục chưa đánh dấu chưa được triển khai, quyền ngoài support cần chốt trước.
+- [Bàn giao kỹ thuật](CODEX_HANDOFF.md): vị trí source, môi trường và lưu ý khi tiếp tục.
+- [Lịch sử UI đầu tiên](docs/CUSTOMER_UI_PROGRESS.md): chỉ là bản ghi giai đoạn trước, không thay cho trạng thái hiện tại ở đây.

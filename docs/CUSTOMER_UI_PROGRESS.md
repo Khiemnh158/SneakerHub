@@ -1,4 +1,4 @@
-> Bản nền cũ. Trạng thái hiện tại: [Gentle Step](GENTLE_STEP_RELEASE.md), slogan mới, hai video gốc và 17 phối màu có ảnh khớp mã.
+> **Bản ghi lịch sử UI đầu tiên**, không phải TODO hiện tại. Trạng thái mới trên `main`: [Gentle Step](GENTLE_STEP_RELEASE.md), slogan mới, hai video gốc và 26 phối màu/16 mẫu/72 ảnh. Xem [TODO hiện tại](../TODO.md) cho phần đã làm và còn thiếu; các checklist bên dưới mô tả thời điểm cũ.
 
 # Customer UI — bản đầu tiên, 01/12/2026
 

@@ -8,13 +8,13 @@ Slogan: **Not just shoes, but every gentle step.** UI Customer được thiết 
 
 Header đã được căn lại, ô tìm kiếm rộng hơn; nút sáng/tối lưu lựa chọn và giữ màu ảnh giày. Bộ lọc tách đối tượng và loại giày, có tab Unisex riêng.
 
-Repository hiện **public**: [Khiemnh158/SneakerHub](https://github.com/Khiemnh158/SneakerHub). Thay đổi nằm trên nhánh `feature/customer-gentle-step`; chưa gộp `main`.
+Repository hiện **public**: [Khiemnh158/SneakerHub](https://github.com/Khiemnh158/SneakerHub). **Source mới nhất được bàn giao trên nhánh `main`**, gồm toàn bộ bản Gentle Step và sửa header/dark mode/catalog. Nhánh `feature/customer-gentle-step` được giữ làm tham chiếu lịch sử.
 
-Build và kiểm thử HTTP trên SQL LocalDB đã thành công, gồm giỏ khách → đăng ký → checkout → đơn COD QA. Xem [bàn giao Gentle Step](docs/GENTLE_STEP_RELEASE.md) để biết phạm vi, nguồn ảnh, kiểm thử và hạn chế. Giá, size và tồn kho mới là dữ liệu demo; QR/MoMo/thẻ vẫn mô phỏng. Admin/Staff/AI chưa được triển khai.
+Build và kiểm thử HTTP trên SQL LocalDB đã thành công, gồm giỏ khách → đăng ký → checkout → đơn COD QA. Xem [TODO đã làm/chưa làm và mức kiểm chứng](TODO.md), [bàn giao kỹ thuật](CODEX_HANDOFF.md) và [release Gentle Step](docs/GENTLE_STEP_RELEASE.md). Giá, size và tồn kho mới là dữ liệu demo; QR/MoMo/thẻ vẫn mô phỏng. Admin/Staff, chat trực tiếp và AI Google chưa được triển khai. Chưa nghiệm thu toàn bộ nghiệp vụ hoặc triển khai production.
 
 ## Hướng phát triển
 
-Ưu tiên hoàn thiện nền tảng tài khoản và phân quyền Customer/Admin/Staff, sau đó làm Admin quản lý danh mục/sản phẩm/biến thể/tồn kho/tài khoản; làm Staff xác nhận, xử lý và giao đơn. Tiếp theo hoàn thiện checkout, trạng thái thanh toán, kiểm thử toàn bộ hành trình và chuẩn bị triển khai. Các đề xuất này là kế hoạch, chưa được triển khai.
+Ưu tiên ổn định Customer/checkout và dữ liệu thật; xây nền tảng tài khoản và phân quyền Customer/Admin/Staff. Admin quản lý cửa hàng theo quyền; Staff nhận và xử lý hỗ trợ khách. Tiếp theo là chat trực tiếp và AI Google/Gemini chỉ hỏi đáp theo dữ liệu shop, chuyển Staff khi không đủ thông tin. Quota/gói miễn phí cần kiểm tra lúc tích hợp. Các nghiệp vụ nhân viên vận hành đơn trong kế hoạch chi tiết còn là đề xuất cần chốt; toàn bộ phần Admin/Staff/chat/AI chưa triển khai.
 
 Xem [kế hoạch Admin, Staff và phân quyền](DEVELOPMENT_PLAN.md) để biết phạm vi từng vai trò, thay đổi dữ liệu dự kiến, thứ tự triển khai và tiêu chí nghiệm thu.
 
@@ -22,15 +22,15 @@ Xem [kế hoạch Admin, Staff và phân quyền](DEVELOPMENT_PLAN.md) để bi�
 
 | Nhóm | Nội dung |
 | --- | --- |
-| Trang chủ | Hero video, nhóm sản phẩm nổi bật/mới, danh mục, thương hiệu và nội dung campaign |
+| Trang chủ | Carousel giày 2D, nhóm sản phẩm nổi bật/mới, đối tượng/loại giày và hai campaign video gốc |
 | Sản phẩm | Tìm kiếm, lọc thương hiệu/danh mục/giới tính/môn thể thao/size/giá, sắp xếp, phân trang; trang chi tiết và sản phẩm liên quan |
 | Giỏ hàng | Thêm/xóa/cập nhật số lượng, đổi biến thể, voucher và hợp nhất giỏ khách vào giỏ thành viên |
 | Tài khoản | Đăng ký/đăng nhập/đăng xuất, cookie authentication, hash mật khẩu, hồ sơ, địa chỉ, đổi mật khẩu |
-| Checkout | Mua hàng khách hoặc thành viên, kiểm tra tồn kho, tạo đơn, trừ tồn, lưu địa chỉ tùy chọn |
+| Checkout | Khách xem shop/thêm giỏ; thanh toán yêu cầu đăng nhập Customer, giữ giỏ và returnUrl; kiểm tra tồn, tạo đơn, trừ tồn, lưu địa chỉ tùy chọn |
 | Vận chuyển | Ước tính theo bảng khoảng cách quy ước; miễn phí khi giá trị sau giảm đạt 2 triệu đồng; chưa phải API hãng vận chuyển |
 | Đơn hàng | Lịch sử, chi tiết theo tài khoản, hủy đơn chờ xác nhận có hoàn tồn, tra cứu bằng mã đơn + điện thoại |
 | Yêu thích/đánh giá | Wishlist cho thành viên; đánh giá yêu cầu có đơn hoàn thành chứa sản phẩm |
-| Hỗ trợ | Trang hỗ trợ tĩnh |
+| Hỗ trợ | Trang hỗ trợ tĩnh; chưa có chat Staff/Admin hoặc AI |
 
 ## Chạy trên Windows
 

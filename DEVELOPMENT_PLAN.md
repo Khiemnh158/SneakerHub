@@ -1,11 +1,13 @@
 # Kế hoạch phát triển SneakerHub
 
-Cập nhật ngày 01/12/2026. Đây là backlog đề xuất dựa trên source V7.1.4 và định hướng của chủ dự án. Các mục chưa đánh dấu hoàn thành đều chưa được triển khai/nghiệm thu.
+Cập nhật ngày 01/12/2026. Source hiện tại đã được bàn giao trên `main`; [TODO](TODO.md) là bảng trạng thái chính. Đây là backlog đề xuất dựa trên source V7.1.4 và định hướng của chủ dự án; không phải danh sách tính năng đã hoàn thành. Chức năng chưa đánh dấu chỉ là kế hoạch, chưa triển khai hoặc chưa nghiệm thu đúng phạm vi ghi trong mục đó.
+
+Phạm vi ưu tiên mới: Customer → phân quyền/Admin → chat Staff hỗ trợ đúng nhiệm vụ → AI Google hỏi đáp theo dữ liệu và chuyển Staff. Các mục nhân viên vận hành đơn dưới đây là đề xuất bổ sung cần chốt trước triển khai, không tự mở rộng quyền Staff từ vai trò support.
 
 ## 1. Điểm xuất phát
 
 - Chủ dự án xác nhận hiện có luồng đăng nhập và giao diện khách hàng.
-- Có mã khách hàng cho sản phẩm, giỏ, đặt hàng, lịch sử, địa chỉ, voucher, wishlist và đánh giá. Cần kiểm thử với database để xác nhận hoạt động thực tế.
+- Đã thiết kế lại UI Customer và bổ sung catalog đúng ảnh/đối tượng. Có mã sản phẩm, giỏ, đặt hàng, lịch sử, địa chỉ, voucher, wishlist và đánh giá. Đã thử luồng giỏ khách → đăng ký → COD QA với database riêng; vẫn cần nghiệm thu các tình huống lỗi, quyền và thao tác đồng thời.
 - `AccountController.SignIn` hiện luôn cấp role `Customer`. Chưa có tài khoản Admin/Staff, role store, policy cho nhân viên hoặc giao diện nội bộ.
 - `Program.cs` chỉ map route MVC mặc định; chưa cấu hình route Area quản trị.
 - `ApplicationDbContext` hiện chứa Customer, Address, Product, ProductVariant, ProductImage, Brand, Category, Cart, CartItem, Order, OrderItem, Wishlist, Review, Voucher.
@@ -79,12 +81,13 @@ Nghiệm thu: chuyển trạng thái sai bị từ chối ở server; hai nhân 
 - [ ] Kiểm thử đăng ký/đăng nhập/đăng xuất, returnUrl nội bộ, nhớ đăng nhập, cập nhật hồ sơ, địa chỉ và đổi mật khẩu.
 - [ ] Kiểm thử lọc kết hợp/phân trang, biến thể hết hàng, thay đổi giá/tồn sau khi thêm giỏ và merge giỏ khách khi đăng nhập.
 - [ ] Checkout: tính lại giá/voucher/ship ở server, xác thực dữ liệu, chống gửi lặp và xử lý cạnh tranh tồn kho.
-- [ ] Thiết kế bảo vệ `/Checkout/Success`: hiện chỉ truy vấn theo mã đơn; cần xác minh quyền hoặc token truy cập cho đơn khách và giới hạn thông tin trả về.
+- [x] `/Checkout/Success` yêu cầu role Customer và lọc theo chủ đơn; khách checkout được chuyển về đăng nhập. Đã kiểm tra chặn người chưa đăng nhập. Ca thử hai tài khoản xem đơn chéo còn nằm trong TODO kiểm thử quyền.
 - [ ] Đơn của Customer chỉ chủ sở hữu xem/hủy; tra cứu khách phải có xác minh và rate limit phù hợp.
 - [ ] Tách trạng thái thanh toán khỏi trạng thái đơn; bổ sung Payment/Transaction nếu cần, mã tham chiếu và đối soát.
 - [ ] Chọn cổng thanh toán và làm sandbox, webhook có kiểm chứng, idempotency, xử lý thất bại/hủy/hoàn tiền trước dùng thật.
 - [ ] Chốt bảng phí ship thực tế hoặc tích hợp đơn vị vận chuyển; bảng khoảng cách hiện tại chỉ là quy ước demo.
-- [ ] Trang hỗ trợ hiện tĩnh: chốt có cần ticket/liên hệ/email và màn hình Staff xử lý hay không.
+- [ ] Chat trực tiếp Customer–Staff/Admin: hội thoại/tin nhắn, hàng đợi nhận hỗ trợ, người phụ trách, trạng thái và phân quyền; hiện mới có trang hỗ trợ tĩnh.
+- [ ] Google/Gemini support: dùng dữ liệu sản phẩm/chính sách được phép, thiếu thông tin chuyển Staff; không tự thay đơn/giá/tồn hoặc bịa thông tin. Kiểm tra quota/gói miễn phí khi tích hợp; API key ở server, ngoài Git.
 - [ ] Kiểm thử mobile, bàn phím, thông báo lỗi, trạng thái rỗng/loading; tối ưu ảnh/video và reduced-motion.
 
 ## 7. Dữ liệu và kỹ thuật cần bổ sung
