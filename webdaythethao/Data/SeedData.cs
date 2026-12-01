@@ -6,7 +6,7 @@ namespace webdaythethao.Data;
 public static class SeedData
 {
     private sealed record CatalogEntry(string Name, string Code, string Slug, string Brand, string Category,
-        string Gender, string Color, string ColorHex, decimal Price, string[] Images, string Source);
+        string Gender, string Color, string ColorHex, decimal Price, string[] Images, string Source, string? Fit = null);
 
     public static async Task InitializeAsync(ApplicationDbContext db)
     {
@@ -34,9 +34,9 @@ public static class SeedData
             var product = new Product
             {
                 Name = item.Name, Slug = item.Slug, BrandId = brands[item.Brand].Id, CategoryId = categories[item.Category].Id,
-                Gender = gender, Sport = item.Category == "running" ? "Running" : "Lifestyle", BasePrice = item.Price,
+                Gender = gender, Sport = item.Category switch { "running"=>"Running", "training"=>"Training", "football"=>"Football", "basketball"=>"Basketball", "outdoor"=>"Outdoor", _=>"Lifestyle" }, BasePrice = item.Price,
                 ShortDescription = $"{item.Code} · {item.Color}",
-                Description = $"{item.Name}. Mã phối màu: {item.Code}. Phối màu: {item.Color}. Đối chiếu số đo chân với bảng kích cỡ trước khi chọn size.",
+                Description = $"{item.Name}. {item.Fit} Mã phối màu: {item.Code}. Phối màu: {item.Color}. Đối chiếu số đo chân với bảng kích cỡ trước khi chọn size.",
                 IsFeatured = true, IsNew = true, IsBestSeller = false
             };
             var sizes = gender == ProductGender.TreEm ? new[] { "28", "29", "30", "31", "32", "33", "34", "35" }

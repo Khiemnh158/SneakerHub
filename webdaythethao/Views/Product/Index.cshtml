@@ -13,15 +13,18 @@
     </div>
 </section>
 
-<section class="shop-toolbar shop-toolbar--premium container-wide">
-    <div class="quick-links">
-        <a class="@(string.IsNullOrWhiteSpace(Model.Category) ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender">TẤT CẢ</a>
-        <a class="@(Model.Category == "running" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="running">CHẠY BỘ</a>
-        <a class="@(Model.Category == "football" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="football">BÓNG ĐÁ</a>
-        <a class="@(Model.Category == "basketball" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="basketball">BÓNG RỔ</a>
-        <a class="@(Model.Category == "lifestyle" ? "active" : "")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="lifestyle">LIFESTYLE</a>
-    </div>
-    <button class="filter-toggle filter-toggle--premium" type="button" data-filter-toggle><span>LỌC & SẮP XẾP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path></svg></button>
+<section class="catalog-classification container-wide" aria-label="Phân loại giày">
+ <div class="classification-row"><span class="classification-label">Dành cho</span><nav class="classification-links" aria-label="Đối tượng">
+ @foreach(var item in new[]{("","Tất cả"),("Nam","Nam"),("Nu","Nữ"),("TreEm","Trẻ em"),("Unisex","Unisex")}){
+  <a class="@(string.Equals(Model.Gender??"",item.Item1,StringComparison.OrdinalIgnoreCase)?"active":"")" asp-action="Index" asp-route-gender="@item.Item1" asp-route-category="@Model.Category" asp-route-search="@Model.Search" asp-route-brand="@Model.Brand" asp-route-sort="@Model.Sort" asp-route-size="@Model.Size" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" aria-current="@(string.Equals(Model.Gender??"",item.Item1,StringComparison.OrdinalIgnoreCase)?"page":null)">@item.Item2</a>
+ }
+ </nav></div>
+ <div class="classification-row"><span class="classification-label">Loại giày</span><nav class="classification-links" aria-label="Loại giày">
+ @foreach(var item in new[]{("","Tất cả loại"),("lifestyle","Đi hằng ngày"),("running","Chạy bộ"),("training","Tập luyện"),("football","Bóng đá"),("basketball","Bóng rổ"),("outdoor","Địa hình")}){
+  <a class="@(string.Equals(Model.Category??"",item.Item1,StringComparison.OrdinalIgnoreCase)?"active":"")" asp-action="Index" asp-route-gender="@Model.Gender" asp-route-category="@item.Item1" asp-route-search="@Model.Search" asp-route-brand="@Model.Brand" asp-route-sort="@Model.Sort" asp-route-size="@Model.Size" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" aria-current="@(string.Equals(Model.Category??"",item.Item1,StringComparison.OrdinalIgnoreCase)?"page":null)">@item.Item2</a>
+ }
+ </nav></div>
+ <div class="classification-bottom"><p>Nam, nữ và trẻ em có bộ riêng. Mẫu dùng chung nằm trong Unisex.</p><button class="filter-toggle filter-toggle--premium" type="button" data-filter-toggle>Lọc size, giá & thương hiệu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path></svg></button></div>
 </section>
 
 <div class="shop-layout shop-layout--premium container-wide">

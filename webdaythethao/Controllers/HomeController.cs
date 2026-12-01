@@ -13,11 +13,13 @@ public class HomeController:Controller
  {
      IQueryable<Product> Q()=>db.Products.Where(p=>p.IsActive).Include(p=>p.Brand).Include(p=>p.Category).Include(p=>p.Images).Include(p=>p.Variants).AsSplitQuery();
      var audience = await Q().Where(p=>p.Gender!=ProductGender.Unisex).OrderBy(p=>p.Id).ToListAsync();
+     var featured = await Q().Where(p=>p.IsFeatured).OrderByDescending(p=>p.Id).ToListAsync();
+     var representatives = new[] { audience.FirstOrDefault(p=>p.Slug=="studio-im2541-101") ?? audience.First(p=>p.Gender==ProductGender.Nam), audience.FirstOrDefault(p=>p.Slug=="studio-iv5682-001") ?? audience.First(p=>p.Gender==ProductGender.Nu), audience.FirstOrDefault(p=>p.Slug=="studio-if2893-607") ?? audience.First(p=>p.Gender==ProductGender.TreEm) };
      return View(new HomeViewModel {
          ShowcaseProducts=await Q().Where(p=>p.Slug=="studio-eg7597"||p.Slug=="studio-gw0296"||p.Slug=="studio-fv5304").OrderBy(p=>p.Id).ToListAsync(),
-         AudienceProducts=audience.GroupBy(p=>p.Gender).Select(g=>g.First()).ToList(),
-         FeaturedProducts=await Q().Where(p=>p.IsFeatured).OrderBy(p=>p.Id).Take(8).ToListAsync(),
-         NewProducts=await Q().Where(p=>p.IsNew).OrderByDescending(p=>p.CreatedAt).Take(8).ToListAsync()
+         AudienceProducts=representatives.ToList(),
+         FeaturedProducts=featured.GroupBy(p=>p.Name).Select(g=>g.First()).Take(8).ToList(),
+         NewProducts=featured.Where(p=>p.IsNew).GroupBy(p=>p.Name).Select(g=>g.First()).Take(8).ToList()
      });
  }
  public IActionResult Privacy()=>View();

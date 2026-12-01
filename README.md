@@ -4,7 +4,9 @@ Website bán giày thể thao đa thương hiệu, phát triển bằng ASP.NET 
 
 ## Bản Gentle Step / 01-12-2026
 
-Slogan: **Not just shoes, but every gentle step.** UI Customer được thiết kế lại; giữ hai video gốc và tab Nam/Nữ/Trẻ em. Có 17 sản phẩm/phối màu mới cùng bộ ảnh khớp mã, thay danh mục demo dùng ảnh minh họa cũ.
+Slogan: **Not just shoes, but every gentle step.** UI Customer được thiết kế lại; giữ hai video gốc và tab Nam/Nữ/Trẻ em. Có 26 sản phẩm/phối màu thuộc 16 mẫu, 6 loại giày và 72 ảnh khớp mã, thay danh mục demo dùng ảnh minh họa cũ.
+
+Header đã được căn lại, ô tìm kiếm rộng hơn; nút sáng/tối lưu lựa chọn và giữ màu ảnh giày. Bộ lọc tách đối tượng và loại giày, có tab Unisex riêng.
 
 Repository hiện **public**: [Khiemnh158/SneakerHub](https://github.com/Khiemnh158/SneakerHub). Thay đổi nằm trên nhánh `feature/customer-gentle-step`; chưa gộp `main`.
 

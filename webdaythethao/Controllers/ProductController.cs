@@ -18,8 +18,9 @@ public class ProductController : Controller
         var q=db.Products.Where(p=>p.IsActive)
             .Include(p=>p.Brand).Include(p=>p.Category).Include(p=>p.Images).Include(p=>p.Variants).AsQueryable();
 
-        if(!string.IsNullOrWhiteSpace(search)) q=q.Where(p=>p.Name.Contains(search)||p.Brand.Name.Contains(search)||p.Sport.Contains(search));
-        if(!string.IsNullOrWhiteSpace(gender)&&Enum.TryParse<ProductGender>(gender,true,out var g)) q=(g==ProductGender.Nam||g==ProductGender.Nu)?q.Where(p=>p.Gender==g||p.Gender==ProductGender.Unisex):q.Where(p=>p.Gender==g);
+        if(!string.IsNullOrWhiteSpace(search)) q=q.Where(p=>p.Name.Contains(search)||p.Brand.Name.Contains(search)||p.Sport.Contains(search)||p.ShortDescription.Contains(search));
+        // Unisex has its own explicit tab so the women's/men's edits do not repeat the same records.
+        if(!string.IsNullOrWhiteSpace(gender)&&Enum.TryParse<ProductGender>(gender,true,out var g)) q=q.Where(p=>p.Gender==g);
         if(!string.IsNullOrWhiteSpace(brand)) q=q.Where(p=>p.Brand.Slug==brand);
         if(!string.IsNullOrWhiteSpace(category)) q=q.Where(p=>p.Category.Slug==category);
         if(!string.IsNullOrWhiteSpace(sport)) q=q.Where(p=>p.Sport==sport);
@@ -43,7 +44,7 @@ public class ProductController : Controller
         return View(new ProductListViewModel
         {
             Products=products,
-            Brands=await db.Brands.Where(b=>b.IsActive).OrderBy(b=>b.Name).ToListAsync(),
+            Brands=await db.Brands.Where(b=>b.IsActive&&b.Products.Any(p=>p.IsActive)).OrderBy(b=>b.Name).ToListAsync(),
             Categories=await db.Categories.Where(c=>c.IsActive).OrderBy(c=>c.DisplayOrder).ToListAsync(),
             Search=search,Gender=gender,Brand=brand,Category=category,Sport=sport,Size=size,MinPrice=minPrice,MaxPrice=maxPrice,Sort=sort,
             CurrentPage=page,PageSize=pageSize,TotalItems=total

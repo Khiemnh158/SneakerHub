@@ -281,5 +281,167 @@
       "/images/catalog/fv5304.png"
     ],
     "Source": "https://yesoriginal.com.ua/uk/krossovki-adidas-yeezy-boost-700-black-fv5304"
+  },
+  {
+    "Name": "Nike Hybrid RN",
+    "Code": "IO3815-600",
+    "Slug": "studio-io3815-600",
+    "Brand": "Nike",
+    "Category": "training",
+    "Gender": "Nu",
+    "Fit": "Women's Training Shoes",
+    "Color": "Laser Crimson/Football Grey/Football Grey/Metallic Silver",
+    "ColorHex": "#9aab8c",
+    "Price": 2800000,
+    "Images": [
+      "/images/catalog/io3815-600-0.webp",
+      "/images/catalog/io3815-600-1.webp",
+      "/images/catalog/io3815-600-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/hybrid-rn-womens-training-shoes-gNDq4Wkp/IO3815-600"
+  },
+  {
+    "Name": "Nike Free Metcon 7",
+    "Code": "II7406-102",
+    "Slug": "studio-ii7406-102",
+    "Brand": "Nike",
+    "Category": "training",
+    "Gender": "Nu",
+    "Fit": "Women's Training Shoes",
+    "Color": "White/White/Metallic Silver",
+    "ColorHex": "#9aab8c",
+    "Price": 3300000,
+    "Images": [
+      "/images/catalog/ii7406-102-0.webp",
+      "/images/catalog/ii7406-102-1.webp",
+      "/images/catalog/ii7406-102-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/free-metcon-7-womens-training-shoes-HkPwGaq5/II7406-102"
+  },
+  {
+    "Name": "Nike Air Rift \"Florette\"",
+    "Code": "IV5682-001",
+    "Slug": "studio-iv5682-001",
+    "Brand": "Nike",
+    "Category": "lifestyle",
+    "Gender": "Nu",
+    "Fit": "Women's Shoes",
+    "Color": "Black/Wolf Grey/Metallic Silver",
+    "ColorHex": "#9aab8c",
+    "Price": 3100000,
+    "Images": [
+      "/images/catalog/iv5682-001-0.webp",
+      "/images/catalog/iv5682-001-1.webp",
+      "/images/catalog/iv5682-001-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/air-rift-womens-shoes-W0tQdkXd/IV5682-001"
+  },
+  {
+    "Name": "Nike ACG Pegasus Trail",
+    "Code": "HV8121-301",
+    "Slug": "studio-hv8121-301",
+    "Brand": "Nike",
+    "Category": "outdoor",
+    "Gender": "Nu",
+    "Fit": "Women's Trail Running Shoes",
+    "Color": "Spruce Fog/Sea Glass/Black Spruce",
+    "ColorHex": "#9aab8c",
+    "Price": 3900000,
+    "Images": [
+      "/images/catalog/hv8121-301-0.webp",
+      "/images/catalog/hv8121-301-1.webp",
+      "/images/catalog/hv8121-301-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/acg-pegasus-trail-womens-trail-running-shoes-KO1D9rNK/HV8121-301"
+  },
+  {
+    "Name": "Nike Mercurial Superfly 11 Academy",
+    "Code": "IO1485-100",
+    "Slug": "studio-io1485-100",
+    "Brand": "Nike",
+    "Category": "football",
+    "Gender": "Unisex",
+    "Fit": "Multi-Ground High-Top Soccer Cleats",
+    "Color": "White/Bright Crimson/Blur",
+    "ColorHex": "#9aab8c",
+    "Price": 2700000,
+    "Images": [
+      "/images/catalog/io1485-100-0.webp",
+      "/images/catalog/io1485-100-1.webp",
+      "/images/catalog/io1485-100-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/mercurial-superfly-11-academy-multi-ground-high-top-soccer-cleats-vT98pOK9/IO1485-100"
+  },
+  {
+    "Name": "Nike Pegasus Plus 2",
+    "Code": "IM2541-101",
+    "Slug": "studio-im2541-101",
+    "Brand": "Nike",
+    "Category": "running",
+    "Gender": "Nam",
+    "Fit": "Men's Road Running Shoes",
+    "Color": "White/Lemon Venom/Black",
+    "ColorHex": "#9aab8c",
+    "Price": 4100000,
+    "Images": [
+      "/images/catalog/im2541-101-0.webp",
+      "/images/catalog/im2541-101-1.webp",
+      "/images/catalog/im2541-101-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/pegasus-plus-2-mens-road-running-shoes-p9ePl101/IM2541-101"
+  },
+  {
+    "Name": "Nike Flex Runner 4",
+    "Code": "IF2893-607",
+    "Slug": "studio-if2893-607",
+    "Brand": "Nike",
+    "Category": "running",
+    "Gender": "TreEm",
+    "Fit": "Big Kids' Running Shoes",
+    "Color": "Pink Rise/Playful Pink/Pink Foam/Racer Blue",
+    "ColorHex": "#9aab8c",
+    "Price": 1200000,
+    "Images": [
+      "/images/catalog/if2893-607-0.webp",
+      "/images/catalog/if2893-607-1.webp",
+      "/images/catalog/if2893-607-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/flex-runner-little-kids-shoes-fhDFuBSM/IF2893-607"
+  },
+  {
+    "Name": "LeBron XXIII",
+    "Code": "IM5125-100",
+    "Slug": "studio-im5125-100",
+    "Brand": "Nike",
+    "Category": "basketball",
+    "Gender": "Unisex",
+    "Fit": "Basketball Shoes",
+    "Color": "White/Team Red/Metallic Silver",
+    "ColorHex": "#9aab8c",
+    "Price": 4900000,
+    "Images": [
+      "/images/catalog/im5125-100-0.webp",
+      "/images/catalog/im5125-100-1.webp",
+      "/images/catalog/im5125-100-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/lebron-xxiii-shut-up-and-dribble-basketball-shoes-1EPyFJde/IM5125-100"
+  },
+  {
+    "Name": "Giannis Immortality 4",
+    "Code": "IH7664-003",
+    "Slug": "studio-ih7664-003",
+    "Brand": "Nike",
+    "Category": "basketball",
+    "Gender": "TreEm",
+    "Fit": "Big Kids' Basketball Shoes",
+    "Color": "Black/White/Metallic Gold",
+    "ColorHex": "#9aab8c",
+    "Price": 1800000,
+    "Images": [
+      "/images/catalog/ih7664-003-0.webp",
+      "/images/catalog/ih7664-003-1.webp",
+      "/images/catalog/ih7664-003-2.webp"
+    ],
+    "Source": "https://www.nike.com/t/giannis-immortality-4-little-kids-shoes-oxI1QKUr/IH7664-003"
   }
 ]

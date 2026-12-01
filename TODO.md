@@ -4,8 +4,12 @@ Cập nhật: 01/12/2026 (giờ Việt Nam). `[x]` ở phần chức năng chỉ
 
 ## Cập nhật Gentle Step
 
+- [x] Sửa lệch menu, mở rộng tìm kiếm desktop/mobile, nút sáng/tối lưu lựa chọn.
+- [x] Giữ độ sáng ảnh trong dark mode; sửa màu chữ tên sản phẩm/link chi tiết.
+- [x] Tách bộ lọc đối tượng/loại giày; thay mẫu đại diện ba nhóm, thêm mẫu thật cho nữ/trẻ em.
+
 - [x] Thiết kế lại hệ UI Customer, slogan mới, giữ hai video cũ và Nam/Nữ/Trẻ em.
-- [x] 17 mẫu/phối màu có bộ ảnh đối chiếu; loại danh mục minh họa sai khỏi kết quả mua sắm.
+- [x] 26 phối màu thuộc 16 mẫu, 6 loại giày, 72 ảnh có đối chiếu; loại danh mục minh họa sai khỏi kết quả mua sắm.
 - [x] Kiểm thử đơn COD trên database QA, giỏ khách và quyền xem trang thành công.
 - [x] Seed không ghi đè giá hoặc tự tăng lại tồn kho khi khởi động.
 - [ ] Nhập giá, size và tồn kho thật; kiểm tra quyền media và thiết bị thật trước phát hành.

@@ -2,6 +2,35 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let themePreference;
+  try { themePreference = localStorage.getItem('sneakerhub-theme'); } catch { }
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    all('[data-theme-toggle]').forEach(button => {
+      const label = dark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = label;
+    });
+    $('meta[name="theme-color"]')?.setAttribute('content', dark ? '#171d16' : '#fafbf8');
+  }
+  all('[data-theme-toggle]').forEach(button => button.addEventListener('click', () => {
+    themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sneakerhub-theme', themePreference); } catch { }
+    applyTheme(themePreference);
+  }));
+  systemTheme.addEventListener('change', event => {
+    if (themePreference !== 'dark' && themePreference !== 'light') applyTheme(event.matches ? 'dark' : 'light');
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== 'sneakerhub-theme') return;
+    themePreference = event.newValue;
+    applyTheme(themePreference === 'dark' || (themePreference !== 'light' && systemTheme.matches) ? 'dark' : 'light');
+  });
+  applyTheme(document.documentElement.dataset.theme || 'light');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const shoes = all('[data-stage-shoe]');
   let current = 0, paused = reduced.matches, stageVisible = true, timer, captionAnimation, intent = 0;

@@ -17,6 +17,7 @@
 }
 <article id="product-@Model.Id" class="product-card product-card--premium reveal">
     <div class="product-card__media-wrap">
+        <span class="audience-badge">@(Model.Gender == ProductGender.Nu ? "Nữ" : Model.Gender == ProductGender.TreEm ? "Trẻ em" : Model.Gender == ProductGender.Nam ? "Nam" : "Unisex")</span>
         <a class="product-card__media product-link" asp-controller="Product" asp-action="Detail" asp-route-slug="@Model.Slug" asp-route-returnUrl="@returnUrl">
             @if (Model.IsNew) { <span class="product-badge">MỚI</span> }
             @if (Model.SalePrice.HasValue) { <span class="product-sale-badge">SALE</span> }
